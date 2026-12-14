@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: mart_money_view
-    description: One row per channel (paid and organic). Value = expected net revenue (rule 8).
+    description: Day x channel totals (paid and organic). Value = expected net revenue (rule 8).
     columns:
       - name: channel
-        data_tests: [unique, not_null]
+        data_tests: [not_null]
   - name: mart_funnel
-    description: Channel x stage, impressions to first advance funded.
+    description: Day x channel x stage, impressions to first advance funded.
     columns:
       - name: channel
         data_tests: [not_null]

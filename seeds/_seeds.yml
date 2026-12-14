@@ -1,0 +1,15 @@
+version: 2
+
+seeds:
+  - name: channels
+    description: Display name and table order per channel key.
+    columns:
+      - name: channel
+        data_tests: [unique, not_null]
+  - name: funnel_benchmarks
+    description: >
+      Normal range for each stage's step rate. Post-download rows are the Conservative and
+      Optimistic columns of the Benchmarks tab in docs/04-funnel-model.xlsx; install from Funnel.dc.html.
+    columns:
+      - name: stage
+        data_tests: [unique, not_null]

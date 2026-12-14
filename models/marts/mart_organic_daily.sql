@@ -116,7 +116,15 @@ select
     o.funded * s.share as funded,
     o.fees * s.share as fees,
     o.net_value * s.share as net_value,
-    true as conversions_modelled
+    true as conversions_modelled,
+    -- SEO cost sits on the seo_web rows only: SEO cost per funded = SUM(cost) / SUM(funded).
+    case when b.source = 'seo_web' then coalesce(c.cost, 0) else 0 end as cost
 from by_source as b
 inner join shares as s on b.source = s.source
 inner join organic_daily as o on b.date_day = o.date_day
+left join (
+    select d.date_day, sum(m.cost / d.days_in_month) as cost
+    from {{ ref('stg_seo_cost__monthly') }} as m
+    inner join {{ ref('int_month_days') }} as d on m.month_start = d.month_start
+    group by 1
+) as c on b.date_day = c.date_day

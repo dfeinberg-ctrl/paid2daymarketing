@@ -4,7 +4,8 @@
 -- Inputs are ledger persona fields only; no credit-bureau or bank (CDR) data (rule 3).
 {% set dims = ['age_band', 'sa4_name', 'anzsco_group', 'employer_industry', 'pay_cycle'] %}
 with cpf as (
-    select channel, cost_per_funded from {{ ref('mart_money_view') }} where not is_organic
+    select channel, sum(spend) / nullif(sum(funded), 0) as cost_per_funded
+    from {{ ref('mart_money_view') }} where is_paid group by 1
 ),
 
 b as (

@@ -10,11 +10,17 @@ with expected as (
         ('affiliates', 5302, 215, 142, 49, 1274),
         ('google_search', 15907, 577, 373, 127, 3302)
     ) as t (channel, spend, downloads, signed_up, funded, fees)
+),
+
+m as (
+    select channel, sum(spend) as spend, sum(downloads) as downloads,
+        sum(signed_up) as signed_up, sum(funded) as funded, sum(fees) as fees
+    from {{ ref('mart_money_view') }} group by 1
 )
 
 select e.channel, m.spend, m.downloads, m.signed_up, m.funded, m.fees
 from expected as e
-left join {{ ref('mart_money_view') }} as m on e.channel = m.channel
+left join m on e.channel = m.channel
 where m.channel is null
     or round(m.spend, 2) != e.spend
     or m.downloads != e.downloads

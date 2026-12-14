@@ -1,0 +1,10 @@
+channel,channel_name,sort_order,is_paid
+apple_search_ads,Apple Search Ads,1,true
+google_app,Google App / PMax / YouTube,2,true
+meta,Meta,3,true
+tiktok,TikTok,4,true
+snapchat,Snapchat,5,true
+affiliates,Affiliates & comparison,6,true
+google_search,Google Search,7,true
+organic,Organic,8,false
+unattributed,Unattributed,9,false

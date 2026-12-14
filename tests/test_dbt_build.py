@@ -7,6 +7,7 @@ import os
 import subprocess
 from pathlib import Path
 
+from app.looker import export
 from fixtures import generate
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,3 +27,22 @@ def test_dbt_build_passes_on_fixtures():
         ["dbt", "build", "--target", "local"], cwd=ROOT, env=env, capture_output=True, text=True
     )
     assert r.returncode == 0, r.stdout[-4000:]
+
+    # The Looker Studio export reads what dbt just built.
+    paths = export.export()
+    assert [p.stem for p in paths] == export.MARTS
+    header = paths[0].read_text().splitlines()[0].split(",")
+    assert {"date_day", "channel", "spend", "funded", "net_value_90d"} <= set(header)
+    # The exported CSV, not just the mart, must add up to the mockup's paid totals.
+    import duckdb
+
+    spend, funded, fees = (
+        duckdb.connect()
+        .execute(
+            "select round(sum(spend), 2), sum(funded), round(sum(fees), 2) "
+            "from read_csv(?) where is_paid",
+            [str(paths[0])],
+        )
+        .fetchone()
+    )
+    assert (spend, funded, fees) == (106048, 1875, 48750)

@@ -1,7 +1,7 @@
 -- Marts add back up to the raw sources: nothing dropped or double counted on the way.
 with checks as (
     select 'paid spend' as check_name,
-        (select sum(spend) from {{ ref('mart_money_view') }} where not is_organic) as mart,
+        (select sum(spend) from {{ ref('mart_money_view') }} where is_paid) as mart,
         (select sum(spend) from {{ ref('stg_google_ads__keyword_stats') }})
         + (select sum(s.spend) from {{ ref('stg_google_ads__ad_stats') }} as s
            inner join {{ ref('stg_google_ads__ads') }} as a on s.ad_id = a.ad_id
@@ -27,7 +27,7 @@ with checks as (
     union all
     select 'organic funded',
         (select sum(funded) from {{ ref('mart_organic_daily') }}),
-        (select funded from {{ ref('mart_money_view') }} where channel = 'organic')
+        (select sum(funded) from {{ ref('mart_money_view') }} where channel = 'organic')
     union all
     select 'seo page clicks',
         (select sum(clicks) from {{ ref('mart_seo_pages') }}),
@@ -36,6 +36,15 @@ with checks as (
     select 'blended spend',
         (select sum(paid_spend + seo_cost) from {{ ref('mart_blended_cac') }}),
         (select sum(spend) from {{ ref('mart_money_view') }})
+    union all
+    select 'funnel funded',
+        (select sum(people) from {{ ref('mart_funnel') }} where stage = 'first_advance_funded'),
+        (select count(*) from {{ ref('stg_singular__events') }}
+         where event_name = 'first_advance_funded')
+    union all
+    select 'funnel clicks',
+        (select sum(people) from {{ ref('mart_funnel') }} where stage = 'clicks'),
+        (select sum(clicks) from {{ ref('int_ad_performance_daily') }})
     union all
     select 'ads spend',
         (select sum(spend) from {{ ref('mart_ads') }}),

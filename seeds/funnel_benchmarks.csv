@@ -1,0 +1,11 @@
+stage,stage_label,benchmark_low,benchmark_high,note
+impressions,Impressions,,,
+clicks,Clicks,0.007,0.06,CTR by channel (Benchmarks tab)
+install,App downloads,0.25,0.55,25-30% cold social; about 55% search
+sign_up_started,Sign-up started,0.82,0.88,
+account_created,Form 1: account created,0.82,0.88,
+signed_up,Form 2: signed up,0.76,0.84,
+bank_connected,Bank connected,0.60,0.70,biggest leak
+approved,Approved,0.56,0.64,credit rules
+kyc_passed,KYC passed,0.91,0.93,
+first_advance_funded,First advance funded,0.81,0.88,

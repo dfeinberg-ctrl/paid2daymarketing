@@ -1,56 +1,49 @@
--- Money view: one row per channel, paid and organic. Organic spend = SEO cost.
--- Returns and payback use expected net revenue (rule 8); fees are shown alongside.
-with spend as (
-    select channel, sum(spend) as spend
+-- Money view: day x channel, paid and organic. Plain totals only, so any date range adds up;
+-- ratios (cost per funded, return, payback, status) are worked out in the dashboard.
+-- Downloads, sign-ups and funded count on the day they happened. Fees and net value belong to
+-- the day the borrower was first funded. Organic spend = SEO cost, spread over the month.
+-- Value = expected net revenue (rule 8); fees are shown alongside.
+with facts as (
+    select date_day, channel, spend, impressions, clicks,
+        0 as downloads, 0 as modelled_downloads, 0 as signed_up, 0 as funded,
+        0 as fees, 0 as net_value, 0 as fees_90d, 0 as net_value_90d,
+        0 as borrowers_in_arrears, 0 as borrowers_in_hardship
     from {{ ref('int_ad_performance_daily') }}
-    group by channel
+
     union all
-    select 'organic', sum(cost) from {{ ref('stg_seo_cost__monthly') }}
-),
+    select d.date_day, 'organic', s.cost / d.days_in_month, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    from {{ ref('stg_seo_cost__monthly') }} as s
+    inner join {{ ref('int_month_days') }} as d on s.month_start = d.month_start
 
-funnel as (
-    select
-        channel,
-        count(install_on) as downloads,
-        count(signed_up_on) as signed_up,
-        count(first_advance_funded_on) as funded,
-        sum(case when is_modelled and install_on is not null then 1 else 0 end) as modelled_downloads
-    from {{ ref('int_attribution') }}
-    group by channel
-),
+    union all
+    select install_on, channel, 0, 0, 0,
+        1, case when is_modelled then 1 else 0 end, 0, 0, 0, 0, 0, 0, 0, 0
+    from {{ ref('int_attribution') }} where install_on is not null
 
-value as (
-    select
-        channel,
-        sum(fees) as fees,
-        sum(net_value) as net_value,
-        sum(fees_90d) as fees_90d,
-        sum(net_value_90d) as net_value_90d,
-        sum(case when has_arrears then 1 else 0 end) as borrowers_in_arrears,
-        sum(case when is_hardship then 1 else 0 end) as borrowers_in_hardship
+    union all
+    select signed_up_on, channel, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0
+    from {{ ref('int_attribution') }} where signed_up_on is not null
+
+    union all
+    select funded_on, channel, 0, 0, 0, 0, 0, 0, 1,
+        fees, net_value, fees_90d, net_value_90d,
+        case when has_arrears then 1 else 0 end,
+        case when is_hardship then 1 else 0 end
     from {{ ref('int_borrowers') }}
-    group by channel
 )
 
 select
+    f.date_day,
     f.channel,
-    f.channel = 'organic' as is_organic,
-    s.spend,
-    f.downloads,
-    f.signed_up,
-    f.funded,
-    f.modelled_downloads,
-    s.spend / nullif(f.funded, 0) as cost_per_funded,
-    s.spend / nullif(f.funded, 0) <= {{ var('media_cac_allowance') }} as within_allowance,
-    v.fees,
-    v.net_value,
-    v.net_value_90d / nullif(s.spend, 0) as net_return_90d_per_aud,
-    -- shortcut: monthly fees per borrower is an assumption until cohorts are 3+ months old.
-    (s.spend / nullif(f.funded, 0))
-        / nullif({{ var('monthly_fees_per_funded') }} * v.net_value / nullif(v.fees, 0), 0)
-        as payback_months_net,
-    v.borrowers_in_arrears * 1.0 / nullif(f.funded, 0) as arrears_rate,
-    v.borrowers_in_hardship * 1.0 / nullif(f.funded, 0) as hardship_rate
-from funnel as f
-left join spend as s on f.channel = s.channel
-left join value as v on f.channel = v.channel
+    c.channel_name,
+    c.sort_order,
+    c.is_paid,
+    {% for col in ['spend', 'impressions', 'clicks', 'downloads', 'modelled_downloads',
+                   'signed_up', 'funded', 'fees', 'net_value', 'fees_90d', 'net_value_90d',
+                   'borrowers_in_arrears', 'borrowers_in_hardship'] %}
+    sum(f.{{ col }}) as {{ col }}{% if not loop.last %},{% endif %}
+    {% endfor %}
+from facts as f
+inner join {{ ref('channels') }} as c on f.channel = c.channel
+group by 1, 2, 3, 4, 5

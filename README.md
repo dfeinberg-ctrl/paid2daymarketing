@@ -16,6 +16,7 @@ uv run pre-commit install                          # secret scanning on every co
 uv run pytest
 uv run python -m fixtures.generate                 # fake data into fixtures/ (git-ignored)
 DBT_PROFILES_DIR=. uv run dbt build                # all models + tests on DuckDB; never connects
+uv run python -m app.looker.export                 # CSVs for Looker Studio; see docs/looker-studio.md
 ```
 
 ## Account checklist (start the slow ones today)

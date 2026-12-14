@@ -1,6 +1,6 @@
 -- Every paid channel in one shape, at the lowest grain where its spend is complete:
 -- Google Search by keyword, Google App by ad, social by ad, Apple Search Ads by keyword,
--- affiliates by partner (monthly, dated the 1st). Summing spend by channel never double counts.
+-- affiliates by partner (monthly statement spread evenly over the month's days). Summing spend by channel never double counts.
 with google_search as (
     select
         s.date_day, 'google_search' as channel, c.campaign_name,
@@ -59,9 +59,12 @@ select
 from {{ ref('stg_apple_search_ads__keyword_stats') }}
 union all
 select
-    month_start, 'affiliates', partner,
+    d.date_day, 'affiliates', a.partner,
     cast(null as {{ dbt.type_string() }}), cast(null as {{ dbt.type_string() }}),
     cast(null as {{ dbt.type_string() }}), cast(null as {{ dbt.type_string() }}),
     cast(null as {{ dbt.type_string() }}),
-    spend, impressions, clicks
-from {{ ref('stg_affiliates__monthly') }}
+    a.spend / d.days_in_month,
+    a.impressions * 1.0 / d.days_in_month,
+    a.clicks * 1.0 / d.days_in_month
+from {{ ref('stg_affiliates__monthly') }} as a
+inner join {{ ref('int_month_days') }} as d on a.month_start = d.month_start

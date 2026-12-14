@@ -2,6 +2,27 @@
 
 Newest first. One entry per PROMPTS.md step: what was built, what was tested, what's left.
 
+## 2026-12-14 · Step 3: first screens on fake data (data side done; Looker pages still to build)
+
+**Built**
+- Money view, Funnel and blended CAC marts reshaped to one row per day × channel (× stage for the funnel), holding plain totals only, so any date range adds up. Ratios are calculated in the dashboard.
+- Seeds: `seeds/channels.csv` (display names, order, paid flag) and `seeds/funnel_benchmarks.csv` (normal range per stage, from the funnel model).
+- `app/looker/export.py`: writes the five marts behind the three screens to `target/looker/*.csv` for Looker Studio file upload. In step 4 they're reconnected to the BigQuery marts of the same names.
+- `docs/looker-studio.md`: how to build the three pages, the calculated fields, and the figures each page should show.
+- Fixed money columns drifting by cents on DuckDB (32-bit FLOAT → DOUBLE, `macros/type_float.sql`).
+- dbt anonymous usage stats turned off (`flags` in `dbt_project.yml`). dbt had been trying to send them to dbt Labs on every run.
+
+**Tested**
+- `dbt build`: 53 pass, including the money view's per-channel match to Main.dc.html and one row per grain.
+- `pytest`: 41 pass. The exported CSV's paid rows add up to A$106,048 spend, 1,875 funded, A$48,750 fees.
+- Checked by hand: cost per funded A$56.56, payback 4.8 months, blended CAC A$48.69, SEO cost per SEO-funded borrower A$71.89.
+
+**Left**
+- Build the three Looker Studio pages from `docs/looker-studio.md` (needs David signed in to Google) and check them against the expected figures. Tick step 3 in PROMPTS.md after that.
+- 90-day return per A$1 shows A$0.23 against the mockup's A$0.88. Ours is net value at the placeholder rates; send the real credit loss, funding cost and payment fee rates.
+- Decide on Looker Studio data location before real data: it can't be pinned to Sydney.
+- Brand search trend against paid spend waits for real Search Console data (step 5).
+
 ## 2026-12-14 · Step 2: the data model (dbt)
 
 **Built**
