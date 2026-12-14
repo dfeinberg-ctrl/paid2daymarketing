@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paid2Day – Money view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.nav{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#CBD5E1;text-decoration:none;font-size:14px;box-sizing:border-box}
+.nav:hover{background:#1E293B;color:#FFFFFF}
+.navh{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;padding:14px 12px 4px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #E5E7EB;text-align:right;white-space:nowrap}
+.t thead th{white-space:normal;font-size:12px;font-weight:600;color:#475569;background:#F8FAFC}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:1px solid #CBD5E1}
+.t tfoot td,.t tfoot th{border-bottom:none;font-weight:700}
+.pill{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;font:500 13px Inter,sans-serif;color:#0F172A}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; font-family: Inter, sans-serif; color: #0F172A">
+<nav aria-label="Sections" style="flex: 1 1 232px; max-width: 260px; background: #0F172A; padding: 28px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF; padding: 0 12px">Paid2Day</div>
+<div style="font-size: 12px; color: #94A3B8; padding: 0 12px 8px">Growth intelligence</div>
+<div class="navh">Performance</div>
+<a class="nav" href="Main.dc.html" aria-current="page" style="background: #1E293B; color: #FFFFFF; font-weight: 600">Money view</a>
+<a class="nav" href="Funnel.dc.html">Funnel</a>
+<a class="nav" href="Payback.dc.html">Cohort payback</a>
+<a class="nav" href="Retention.dc.html">Retention</a>
+<div class="navh">Creative</div>
+<a class="nav" href="Ads.dc.html">Ads &amp; keywords</a>
+<a class="nav" href="Creatives.dc.html">Creative library</a>
+<a class="nav" href="Insights.dc.html">Monday AI insights</a>
+<div class="navh">Audience</div>
+<a class="nav" href="Personas.dc.html">Personas</a>
+<a class="nav" href="Journeys.dc.html">Borrower journeys</a>
+<div class="navh">Plan</div>
+<a class="nav" href="Planner.dc.html">Budget planner</a>
+<a class="nav" href="Experiments.dc.html">Experiments</a>
+<div class="navh">Operations</div>
+<a class="nav" href="Health.dc.html">Alerts &amp; data health</a>
+<a class="nav" href="Compliance.dc.html">Compliance queue</a>
+<a class="nav" href="Settings.dc.html">Settings</a>
+<div style="margin-top: auto; padding: 24px 12px 0; font-size: 12px; color: #94A3B8; line-height: 1.5">Data refreshed daily 6:00am<br>Sources: 5 ad platforms, attribution tool, loan ledger</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">Money view</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: #475569">Which channels are making us money – last 30 days, all paid channels</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button class="pill" type="button">Last 30 days</button>
+<button class="pill" type="button">All channels</button>
+<button class="pill" type="button">vs previous 30 days</button>
+</div>
+</div>
+<div role="note" style="padding: 10px 14px; border-radius: 8px; background: #FFF7ED; border: 1px solid #FED7AA; font-size: 13px; color: #7C2D12">Sample data from the funnel model's Base case.</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px">
+<div style="font-size: 13px; color: #475569">Media spend</div>
+<div style="font-size: 28px; font-weight: 700; margin-top: 6px">A$106,048</div>
+<div style="font-size: 12px; color: #475569; margin-top: 4px">7 channels</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px">
+<div style="font-size: 13px; color: #475569">Funded borrowers</div>
+<div style="font-size: 28px; font-weight: 700; margin-top: 6px">1,875</div>
+<div style="font-size: 12px; color: #475569; margin-top: 4px">from 12,017 downloads</div>
+</div>
+<div style="background: #EFF4FF; border: 2px solid #1D4ED8; border-radius: 12px; padding: 17px">
+<div style="font-size: 13px; color: #1E3A8A; font-weight: 600">Cost per funded borrower</div>
+<div style="font-size: 28px; font-weight: 700; margin-top: 6px">A$56.56</div>
+<div style="font-size: 12px; color: #1E3A8A; margin-top: 4px">Allowance A$59.67 · within</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px">
+<div style="font-size: 13px; color: #475569">Fee revenue to date</div>
+<div style="font-size: 28px; font-weight: 700; margin-top: 6px">A$48,750</div>
+<div style="font-size: 12px; color: #475569; margin-top: 4px">first advances + repeats</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px">
+<div style="font-size: 13px; color: #475569">Payback</div>
+<div style="font-size: 28px; font-weight: 700; margin-top: 6px">4.8 months</div>
+<div style="font-size: 12px; color: #475569; margin-top: 4px">A$0.88 back per A$1 in 90 days</div>
+</div>
+</div>
+<section aria-labelledby="ch-h" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 20px">
+<h2 id="ch-h" style="margin: 0 0 14px; font-size: 17px; font-weight: 600">By channel</h2>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; font-size: 14px">
+<thead><tr>
+<th scope="col" style="width: 20%; text-align: left">Channel</th>
+<th scope="col" style="width: 9%">Spend</th>
+<th scope="col" style="width: 9%">Downloads</th>
+<th scope="col" style="width: 9%">Signed up</th>
+<th scope="col" style="width: 8%">Funded</th>
+<th scope="col" style="width: 10%">Cost per funded</th>
+<th scope="col" style="width: 9%">Fees to date</th>
+<th scope="col" style="width: 9%">90-day return per A$1</th>
+<th scope="col" style="width: 7%">Payback</th>
+<th scope="col" style="width: 10%; text-align: left">Status</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; font-weight: 600">Apple Search Ads</th><td>A$7,423</td><td>1,361</td><td>844</td><td>276</td><td style="font-weight: 700">A$26.91</td><td>A$7,176</td><td>A$1.86</td><td>2.3 mo</td><td style="text-align: left"><span style="padding: 3px 10px; border-radius: 999px; background: #DBEAFE; color: #1E3A8A; font-size: 12px; font-weight: 600">Within</span></td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600">Google App / PMax / YouTube</th><td>A$15,907</td><td>3,608</td><td>1,615</td><td>382</td><td style="font-weight: 700">A$41.69</td><td>A$9,932</td><td>A$1.20</td><td>3.6 mo</td><td style="text-align: left"><span style="padding: 3px 10px; border-radius: 999px; background: #DBEAFE; color: #1E3A8A; font-size: 12px; font-weight: 600">Within</span></td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600">Meta</th><td>A$44,541</td><td>4,521</td><td>2,613</td><td>797</td><td style="font-weight: 700">A$55.88</td><td>A$20,722</td><td>A$0.89</td><td>4.8 mo</td><td style="text-align: left"><span style="padding: 3px 10px; border-radius: 999px; background: #DBEAFE; color: #1E3A8A; font-size: 12px; font-weight: 600">Within</span></td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600">TikTok</th><td>A$8,484</td><td>833</td><td>444</td><td>125</td><td style="font-weight: 700">A$67.98</td><td>A$3,250</td><td>A$0.74</td><td>5.8 mo</td><td style="text-align: left"><span style="padding: 3px 10px; border-radius: 999px; background: #FEF3C7; color: #78350F; font-size: 12px; font-weight: 600">Up to 25% over</span></td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600">Snapchat</th><td>A$8,484</td><td>902</td><td>451</td><td>119</td><td style="font-weight: 700">A$71.12</td><td>A$3,094</td><td>A$0.70</td><td>6.1 mo</td><td style="text-align: left"><span style="padding: 3px 10px; border-radius: 999px; background: #FEF3C7; color: #78350F; font-size: 12px; font-weight: 600">Up to 25% over</span></td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600">Affiliates &amp; comparison</th><td>A$5,302</td><td>215</td><td>142</td><td>49</td><td style="font-weight: 700">A$107.75</td><td>A$1,274</td><td>A$0.46</td><td>9.2 mo</td><td style="text-align: left"><span style="padding: 3px 10px; border-radius: 999px; background: #FFEDD5; color: #7C2D12; font-size: 12px; font-weight: 600">Over</span></td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600">Google Search</th><td>A$15,907</td><td>577</td><td>373</td><td>127</td><td style="font-weight: 700">A$125.06</td><td>A$3,302</td><td>A$0.40</td><td>10.7 mo</td><td style="text-align: left"><span style="padding: 3px 10px; border-radius: 999px; background: #FFEDD5; color: #7C2D12; font-size: 12px; font-weight: 600">Over</span></td></tr>
+</tbody>
+<tfoot><tr><th scope="row" style="text-align: left">All channels</th><td>A$106,048</td><td>12,017</td><td>6,482</td><td>1,875</td><td>A$56.56</td><td>A$48,750</td><td>A$0.88</td><td>4.8 mo</td><td style="text-align: left">Within</td></tr></tfoot>
+</table>
+</div>
+</section>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+<section aria-labelledby="bar-h" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 20px">
+<h2 id="bar-h" style="margin: 0 0 4px; font-size: 17px; font-weight: 600">Cost per funded borrower vs allowance</h2>
+<p style="margin: 0 0 16px; font-size: 13px; color: #475569">Dashed line = A$59.67 media allowance (A$65 target less fixed costs)</p>
+<div style="position: relative; display: flex; flex-direction: column; gap: 10px">
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: calc(130px + (100% - 196px) * 0.426); border-left: 2px dashed #0F172A"></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="flex: 0 0 120px">Apple Search</span><div style="flex: 1"><div style="width: 19.2%; height: 18px; border-radius: 4px; background: #1D4ED8"></div></div><span style="flex: 0 0 56px; text-align: right">A$27</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="flex: 0 0 120px">Google App</span><div style="flex: 1"><div style="width: 29.8%; height: 18px; border-radius: 4px; background: #1D4ED8"></div></div><span style="flex: 0 0 56px; text-align: right">A$42</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="flex: 0 0 120px">Meta</span><div style="flex: 1"><div style="width: 39.9%; height: 18px; border-radius: 4px; background: #1D4ED8"></div></div><span style="flex: 0 0 56px; text-align: right">A$56</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="flex: 0 0 120px">TikTok</span><div style="flex: 1"><div style="width: 48.6%; height: 18px; border-radius: 4px; background: #D97706"></div></div><span style="flex: 0 0 56px; text-align: right">A$68</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="flex: 0 0 120px">Snapchat</span><div style="flex: 1"><div style="width: 50.8%; height: 18px; border-radius: 4px; background: #D97706"></div></div><span style="flex: 0 0 56px; text-align: right">A$71</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="flex: 0 0 120px">Affiliates</span><div style="flex: 1"><div style="width: 77%; height: 18px; border-radius: 4px; background: #9A3412"></div></div><span style="flex: 0 0 56px; text-align: right">A$108</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="flex: 0 0 120px">Google Search</span><div style="flex: 1"><div style="width: 89.3%; height: 18px; border-radius: 4px; background: #9A3412"></div></div><span style="flex: 0 0 56px; text-align: right">A$125</span></div>
+</div>
+</section>
+<section aria-labelledby="next-h" style="background: #0F172A; color: #E2E8F0; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #93C5FD">From this week's AI insights</div>
+<h2 id="next-h" style="margin: 0; font-size: 20px; font-weight: 600; color: #FFFFFF">Where the next A$10,000 should go</h2>
+<ol style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6">
+<li>Move A$6,000 from Google Search generic terms to Apple Search Ads and Google App campaigns (A$27 and A$42 per funded vs A$125).</li>
+<li>Keep Snapchat as a capped test with 21+ employed targeting until 30 funded borrowers.</li>
+<li>Brief 3 new nurse-persona videos on the "bills before payday" angle.</li>
+</ol>
+<a href="Insights.dc.html" style="align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 8px; background: #FFFFFF; color: #0F172A; font-weight: 600; font-size: 14px; text-decoration: none">Open Monday insights</a>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

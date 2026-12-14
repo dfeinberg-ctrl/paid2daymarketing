@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paid2Day – Alerts &amp; data health</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.nav{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#CBD5E1;text-decoration:none;font-size:14px;box-sizing:border-box}
+.nav:hover{background:#1E293B;color:#FFFFFF}
+.navh{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;padding:14px 12px 4px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #E5E7EB;text-align:right;white-space:nowrap;vertical-align:top}
+.t thead th{white-space:normal;font-size:12px;font-weight:600;color:#475569;background:#F8FAFC;vertical-align:bottom}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+.pill{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;font:500 13px Inter,sans-serif;color:#0F172A}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;background:#F1F5F9;color:#334155;font-size:11px;font-weight:500;margin:4px 4px 0 0}
+.v{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.al{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:14px 0;border-top:1px solid #E5E7EB;font-size:14px}
+.al:first-child{border-top:none}
+.sev{min-width:64px;text-align:center}
+.mu{font-size:13px;color:#475569;margin-top:2px}
+.ok{background:#DBEAFE;color:#1E3A8A}
+.card{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:12px;padding:20px}
+.st{background:#F8FAFC;border:1px solid #E5E7EB;border-radius:10px;padding:14px}
+.big{font-size:26px;font-weight:700;margin:4px 0 2px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.pill{cursor:pointer}
+.al .pill{min-height:44px}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; font-family: Inter, sans-serif; color: #0F172A">
+<nav aria-label="Sections" style="flex: 1 1 232px; max-width: 260px; background: #0F172A; padding: 28px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF; padding: 0 12px">Paid2Day</div>
+<div style="font-size: 12px; color: #94A3B8; padding: 0 12px 8px">Growth intelligence</div>
+<div class="navh">Performance</div>
+<a class="nav" href="Main.dc.html">Money view</a>
+<a class="nav" href="Funnel.dc.html">Funnel</a>
+<a class="nav" href="Payback.dc.html">Cohort payback</a>
+<a class="nav" href="Retention.dc.html">Retention</a>
+<div class="navh">Creative</div>
+<a class="nav" href="Ads.dc.html">Ads &amp; keywords</a>
+<a class="nav" href="Creatives.dc.html">Creative library</a>
+<a class="nav" href="Insights.dc.html">Monday AI insights</a>
+<div class="navh">Audience</div>
+<a class="nav" href="Personas.dc.html">Personas</a>
+<a class="nav" href="Journeys.dc.html">Borrower journeys</a>
+<div class="navh">Plan</div>
+<a class="nav" href="Planner.dc.html">Budget planner</a>
+<a class="nav" href="Experiments.dc.html">Experiments</a>
+<div class="navh">Operations</div>
+<a class="nav" href="Health.dc.html" aria-current="page" style="background: #1E293B; color: #FFFFFF; font-weight: 600">Alerts &amp; data health</a>
+<a class="nav" href="Compliance.dc.html">Compliance queue</a>
+<a class="nav" href="Settings.dc.html">Settings</a>
+<div style="margin-top: auto; padding: 24px 12px 0; font-size: 12px; color: #94A3B8; line-height: 1.5">Data refreshed daily 6:00am<br>Sources: 5 ad platforms, attribution tool, loan ledger</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">Alerts &amp; data health</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: #475569">Can we trust today's numbers, and what needs attention – checked 14 Dec, 6:00am</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="v" style="background: #FFEDD5; color: #7C2D12">2 critical</span>
+<span class="v" style="background: #FEF3C7; color: #78350F">3 warnings</span>
+<span class="v" style="background: #DBEAFE; color: #1E3A8A">1 info</span>
+</div>
+</div>
+<section aria-labelledby="al-h" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 20px">
+<h2 id="al-h" style="margin: 0 0 4px; font-size: 17px; font-weight: 600">Alerts</h2>
+<p style="margin: 0 0 8px; font-size: 13px; color: #475569">Newest first. Budget changes from an alert still need human approval.</p>
+<ul style="list-style: none; margin: 0; padding: 0">
+<li class="al"><span class="v sev" style="background: #FFEDD5; color: #7C2D12">Critical</span><div style="flex: 1 1 320px"><div style="font-weight: 600">Meta cost per funded up 32% in 3 days (CPM spike)</div><div class="mu">A$55.88 → A$73.76 · CPM up 41% across nurse and aged-care ad sets · 2 hours ago</div></div><button class="pill" type="button">Review Meta ad sets</button></li>
+<li class="al"><span class="v sev" style="background: #FFEDD5; color: #7C2D12">Critical</span><div style="flex: 1 1 320px"><div style="font-weight: 600">Snapchat 'funded' events not received for 26 hours</div><div class="mu">Send-back token expired – Snapchat is optimising on sign-ups only · 4 hours ago</div></div><button class="pill" type="button">Reconnect Snapchat</button></li>
+<li class="al"><span class="v sev" style="background: #FEF3C7; color: #78350F">Warning</span><div style="flex: 1 1 320px"><div style="font-weight: 600">Possible install fraud: affiliate source X – 140 installs, 0 sign-ups, same device model</div><div class="mu">All installs from one device model in a 6-hour window · 9 hours ago</div></div><button class="pill" type="button">Pause source X</button></li>
+<li class="al"><span class="v sev" style="background: #FEF3C7; color: #78350F">Warning</span><div style="flex: 1 1 320px"><div style="font-weight: 600">Creative fatigue: 'Car broke down before payday' frequency 4.1</div><div class="mu">Click rate down 28% this week · cost per funded drifting up · yesterday</div></div><button class="pill" type="button">Brief new variant</button></li>
+<li class="al"><span class="v sev" style="background: #FEF3C7; color: #78350F">Warning</span><div style="flex: 1 1 320px"><div style="font-weight: 600">Budget pacing: Google App 18% over plan</div><div class="mu">A$15,907 spent vs A$13,480 planned to date · yesterday</div></div><button class="pill" type="button">Open budget planner</button></li>
+<li class="al"><span class="v sev" style="background: #DBEAFE; color: #1E3A8A">Info</span><div style="flex: 1 1 320px"><div style="font-weight: 600">Arrears in Month-1 cohort 2.1% (limit 3%)</div><div class="mu">Within limit; blended arrears 1.9% · 2 days ago</div></div><button class="pill" type="button">View cohort</button></li>
+</ul>
+</section>
+<section aria-labelledby="cn-h" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 20px">
+<h2 id="cn-h" style="margin: 0 0 4px; font-size: 17px; font-weight: 600">Connector status</h2>
+<p style="margin: 0 0 14px; font-size: 13px; color: #475569">Spend reconciliation compares each platform's own UI with our data store. Over 2% difference is flagged.</p>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; font-size: 14px">
+<thead><tr>
+<th scope="col" style="width: 17%; text-align: left">Source</th>
+<th scope="col" style="width: 19%; text-align: left">Method</th>
+<th scope="col" style="width: 12%">Last sync</th>
+<th scope="col" style="width: 10%">Rows synced</th>
+<th scope="col" style="width: 12%; text-align: left">Freshness</th>
+<th scope="col" style="width: 11%">Spend in platform UI</th>
+<th scope="col" style="width: 11%">Spend in data store</th>
+<th scope="col" style="width: 8%">Difference</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left">Meta</th><td style="text-align: left">Fivetran</td><td>5:42am</td><td>48,210</td><td style="text-align: left"><span class="v ok">Fresh</span></td><td>A$44,712</td><td>A$44,541</td><td>−0.4%</td></tr>
+<tr><th scope="row" style="text-align: left">Google Ads</th><td style="text-align: left">Google BigQuery transfer</td><td>4:10am</td><td>91,436</td><td style="text-align: left"><span class="v ok">Fresh</span></td><td>A$31,902</td><td>A$31,814</td><td>−0.3%</td></tr>
+<tr><th scope="row" style="text-align: left">TikTok</th><td style="text-align: left">Fivetran</td><td>5:38am</td><td>12,904</td><td style="text-align: left"><span class="v ok">Fresh</span></td><td>A$8,520</td><td>A$8,484</td><td>−0.4%</td></tr>
+<tr><th scope="row" style="text-align: left">Snapchat</th><td style="text-align: left">Fivetran</td><td>5:40am</td><td>10,388</td><td style="text-align: left"><span class="v ok">Fresh</span></td><td>A$8,511</td><td>A$8,484</td><td>−0.3%</td></tr>
+<tr><th scope="row" style="text-align: left">Apple Search Ads</th><td style="text-align: left">API</td><td>5:15am</td><td>6,742</td><td style="text-align: left"><span class="v ok">Fresh</span></td><td>A$7,423</td><td>A$7,423</td><td>0.0%</td></tr>
+<tr><th scope="row" style="text-align: left">Affiliates</th><td style="text-align: left">CSV upload</td><td>12 Dec</td><td>418</td><td style="text-align: left"><span class="v" style="background: #FEF3C7; color: #78350F">Stale · 2 days</span></td><td>A$5,610</td><td>A$5,302</td><td style="color: #7C2D12; font-weight: 700">−5.5%</td></tr>
+<tr><th scope="row" style="text-align: left">Singular attribution</th><td style="text-align: left">API</td><td>5:50am</td><td>154,880</td><td style="text-align: left"><span class="v ok">Fresh</span></td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row" style="text-align: left">Loan ledger</th><td style="text-align: left">Server events</td><td>Live</td><td>23,617</td><td style="text-align: left"><span class="v ok">Fresh</span></td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row" style="text-align: left">HubSpot</th><td style="text-align: left">API</td><td>3:00am</td><td>8,103</td><td style="text-align: left"><span class="v ok">Fresh</span></td><td>–</td><td>–</td><td>–</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+<section aria-labelledby="at-h" class="card">
+<h2 id="at-h" style="margin: 0 0 4px; font-size: 17px; font-weight: 600">Attribution quality</h2>
+<p style="margin: 0 0 14px; font-size: 13px; color: #475569">How the 1,875 funded borrowers were tied to a source</p>
+<div role="img" aria-label="61% deterministic, 27% modelled, 12% unattributed" style="display: flex; height: 28px; border-radius: 6px; overflow: hidden">
+<div style="width: 61%; background: #1D4ED8"></div><div style="width: 27%; background: #93C5FD"></div><div style="width: 12%; background: #CBD5E1"></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-size: 13px">
+<span><span class="sw" style="background: #1D4ED8"></span><b>61%</b> deterministic</span>
+<span><span class="sw" style="background: #93C5FD"></span><b>27%</b> modelled</span>
+<span><span class="sw" style="background: #CBD5E1"></span><b>12%</b> unattributed</span>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px">
+<div class="st"><div class="mu">iOS tracking opt-in</div><div class="big">35%</div><div class="mu">Rest modelled via SKAdNetwork</div></div>
+<div class="st"><div class="mu">Web click-ID capture</div><div class="big">94%</div><div class="mu">gclid / fbclid / ttclid kept to sign-up</div></div>
+</div>
+</section>
+<section aria-labelledby="fr-h" class="card">
+<h2 id="fr-h" style="margin: 0 0 4px; font-size: 17px; font-weight: 600">Fraud &amp; quality</h2>
+<p style="margin: 0 0 14px; font-size: 13px; color: #475569">Last 30 days, before spend is credited to a source</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<div class="st"><div class="mu">Suspicious installs blocked</div><div class="big">312</div><div class="mu">2.6% of downloads</div></div>
+<div class="st"><div class="mu">Duplicate devices</div><div class="big">47</div><div class="mu">Same device, 2+ accounts</div></div>
+<div class="st"><div class="mu">Sign-ups from flagged IPs</div><div class="big">23</div><div class="mu">VPN / data-centre ranges</div></div>
+<div class="st"><div class="mu">Affiliate sources on watch</div><div class="big" style="color: #78350F">2</div><div class="mu">Source X, source K</div></div>
+</div>
+</section>
+</div>
+<section aria-labelledby="sb-h" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 20px">
+<h2 id="sb-h" style="margin: 0 0 4px; font-size: 17px; font-weight: 600">'Funded' send-back health</h2>
+<p style="margin: 0 0 14px; font-size: 13px; color: #475569">Funded events and their value (A$50 in 90-day fees) sent back so each platform optimises for borrowers, not installs</p>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; font-size: 14px">
+<thead><tr>
+<th scope="col" style="width: 16%; text-align: left">Platform</th>
+<th scope="col" style="width: 12%">Events sent</th>
+<th scope="col" style="width: 12%">Accepted</th>
+<th scope="col" style="width: 18%">Match quality</th>
+<th scope="col" style="width: 30%; text-align: left">Last error</th>
+<th scope="col" style="width: 12%; text-align: left">Status</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left">Meta (Conversions API)</th><td>1,875</td><td>1,861</td><td>Event match 7.8/10</td><td style="text-align: left">None in 7 days</td><td style="text-align: left"><span class="v ok">Healthy</span></td></tr>
+<tr><th scope="row" style="text-align: left">Google Ads (offline conversions)</th><td>1,875</td><td>1,706</td><td>Match rate 91%</td><td style="text-align: left">12 Dec · 14 events with expired click ID</td><td style="text-align: left"><span class="v ok">Healthy</span></td></tr>
+<tr><th scope="row" style="text-align: left">TikTok (Events API)</th><td>1,875</td><td>1,792</td><td>Match rate 6.9/10</td><td style="text-align: left">None in 7 days</td><td style="text-align: left"><span class="v ok">Healthy</span></td></tr>
+<tr><th scope="row" style="text-align: left">Snapchat (Conversions API)</th><td>1,748</td><td>1,748</td><td>Match rate 6.1/10</td><td style="text-align: left; white-space: normal">13 Dec 4:12am · 401 access token expired · 127 events queued</td><td style="text-align: left"><span class="v" style="background: #FFEDD5; color: #7C2D12">Failing</span></td></tr>
+<tr><th scope="row" style="text-align: left">Apple Search Ads</th><td>–</td><td>–</td><td>–</td><td style="text-align: left; white-space: normal">No send-back; attribution via AdServices</td><td style="text-align: left"><span class="v" style="background: #F1F5F9; color: #334155">Not supported</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2150}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paid2Day – Budget planner</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.nav{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#CBD5E1;text-decoration:none;font-size:14px;box-sizing:border-box}
+.nav:hover{background:#1E293B;color:#FFFFFF}
+.navh{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;padding:14px 12px 4px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #E5E7EB;text-align:right;white-space:nowrap;vertical-align:top}
+.t thead th{white-space:normal;font-size:12px;font-weight:600;color:#475569;background:#F8FAFC;vertical-align:bottom}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+.pill{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;font:500 13px Inter,sans-serif;color:#0F172A}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;background:#F1F5F9;color:#334155;font-size:11px;font-weight:500;margin:4px 4px 0 0}
+.t tfoot td,.t tfoot th{border-top:1px solid #CBD5E1;border-bottom:none;font-weight:700}
+.pb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:#475569}
+.pk{color:#0F172A;font-weight:600}
+.v{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; font-family: Inter, sans-serif; color: #0F172A">
+<nav aria-label="Sections" style="flex: 1 1 232px; max-width: 260px; background: #0F172A; padding: 28px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF; padding: 0 12px">Paid2Day</div>
+<div style="font-size: 12px; color: #94A3B8; padding: 0 12px 8px">Growth intelligence</div>
+<div class="navh">Performance</div>
+<a class="nav" href="Main.dc.html">Money view</a>
+<a class="nav" href="Funnel.dc.html">Funnel</a>
+<a class="nav" href="Payback.dc.html">Cohort payback</a>
+<a class="nav" href="Retention.dc.html">Retention</a>
+<div class="navh">Creative</div>
+<a class="nav" href="Ads.dc.html">Ads &amp; keywords</a>
+<a class="nav" href="Creatives.dc.html">Creative library</a>
+<a class="nav" href="Insights.dc.html">Monday AI insights</a>
+<div class="navh">Audience</div>
+<a class="nav" href="Personas.dc.html">Personas</a>
+<a class="nav" href="Journeys.dc.html">Borrower journeys</a>
+<div class="navh">Plan</div>
+<a class="nav" href="Planner.dc.html" aria-current="page" style="background: #1E293B; color: #FFFFFF; font-weight: 600">Budget planner</a>
+<a class="nav" href="Experiments.dc.html">Experiments</a>
+<div class="navh">Operations</div>
+<a class="nav" href="Health.dc.html">Alerts &amp; data health</a>
+<a class="nav" href="Compliance.dc.html">Compliance queue</a>
+<a class="nav" href="Settings.dc.html">Settings</a>
+<div style="margin-top: auto; padding: 24px 12px 0; font-size: 12px; color: #94A3B8; line-height: 1.5">Data refreshed daily 6:00am<br>Sources: 5 ad platforms, attribution tool, loan ledger</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">Budget planner</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: #475569">What if we moved next month's media budget? Cost per funded rises as a channel gets more spend, so the plan accounts for diminishing returns.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button class="pill" type="button" onClick="{{ suggest }}" style="min-height: 44px; background: #0F172A; color: #FFFFFF; border-color: #0F172A">Suggested mix</button>
+<button class="pill" type="button" onClick="{{ reset }}" style="min-height: 44px">Reset to current mix</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; align-items: start">
+<section aria-labelledby="mix-h" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 20px">
+<h2 id="mix-h" style="margin: 0 0 4px; font-size: 17px; font-weight: 600">Next month's mix</h2>
+<p style="margin: 0 0 16px; font-size: 13px; color: #475569">Start point is the last 30 days' spend shares. Each channel 0–60% in 1% steps.</p>
+<label style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; margin-bottom: 12px">Total media budget (A$)
+<input type="number" min="0" step="1000" value="{{ budget }}" onInput="{{ setBudget }}" style="min-height: 44px; width: 160px; padding: 0 12px; border: 1px solid #CBD5E1; border-radius: 8px; font: 600 15px Inter, sans-serif; color: #0F172A; box-sizing: border-box">
+</label>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{ rows }}" as="ch" hint-placeholder-count="7">
+<label style="display: grid; grid-template-columns: minmax(110px, 140px) minmax(100px, 1fr) 44px 84px; align-items: center; gap: 12px; min-height: 44px; font-size: 14px">
+<span style="font-weight: 600">{{ ch.name }}</span>
+<input type="range" min="0" max="60" step="1" value="{{ ch.pct }}" onInput="{{ ch.onSlide }}" style="width: 100%; accent-color: #1D4ED8">
+<span style="text-align: right; font-weight: 700">{{ ch.pctLabel }}</span>
+<span style="text-align: right; color: #475569">{{ ch.spend }}</span>
+</label>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #E5E7EB; margin-top: 10px; padding-top: 12px; font-size: 14px; font-weight: 700"><span>Mix total</span><span>{{ totalPct }} · {{ totalSpend }}</span></div>
+<sc-if value="{{ mixOff }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: #FEF3C7; color: #78350F; font-size: 13px; line-height: 1.5"><strong>Mix totals {{ totalPct }}, not 100%.</strong> {{ mixMsg }}</div>
+</sc-if>
+<div style="margin-top: 14px; padding: 12px 14px; border-radius: 8px; background: #EFF4FF; color: #1E3A8A; font-size: 13px; line-height: 1.5"><strong>AI suggestion:</strong> move 6% out of Google Search (A$125 per funded) into Apple Search Ads +3% and Google App +3%. Both are the cheapest channels and still have headroom before costs climb.</div>
+</section>
+<section aria-labelledby="res-h" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 20px">
+<h2 id="res-h" style="margin: 0 0 4px; font-size: 17px; font-weight: 600">Projected result</h2>
+<p style="margin: 0 0 16px; font-size: 13px; color: #475569">Updates as you move the sliders. Compared with keeping the current mix.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+<div style="border: 1px solid #E5E7EB; border-radius: 10px; padding: 14px"><div style="font-size: 12px; font-weight: 600; color: #475569">Funded borrowers</div><div style="font-size: 26px; font-weight: 700; margin-top: 4px">{{ funded }}</div><div style="font-size: 13px; color: #475569; margin-top: 2px">{{ fundedDelta }} vs current mix</div></div>
+<div style="border: 1px solid #E5E7EB; border-radius: 10px; padding: 14px"><div style="font-size: 12px; font-weight: 600; color: #475569">Blended cost per funded</div><div style="font-size: 26px; font-weight: 700; margin-top: 4px">{{ blended }}</div>
+<sc-if value="{{ cpfOk }}" hint-placeholder-val="{{ true }}"><span class="v" style="margin-top: 6px; background: #DBEAFE; color: #1E3A8A">Within A$59.67 allowance</span></sc-if>
+<sc-if value="{{ cpfAmber }}" hint-placeholder-val="{{ false }}"><span class="v" style="margin-top: 6px; background: #FEF3C7; color: #78350F">Over A$59.67 allowance</span></sc-if>
+<sc-if value="{{ cpfRed }}" hint-placeholder-val="{{ false }}"><span class="v" style="margin-top: 6px; background: #FFEDD5; color: #7C2D12">Over A$65 all-in target</span></sc-if>
+</div>
+<div style="border: 1px solid #E5E7EB; border-radius: 10px; padding: 14px"><div style="font-size: 12px; font-weight: 600; color: #475569">90-day fees</div><div style="font-size: 26px; font-weight: 700; margin-top: 4px">{{ fees }}</div><div style="font-size: 13px; color: #475569; margin-top: 2px">funded × A$50</div></div>
+<div style="border: 1px solid #E5E7EB; border-radius: 10px; padding: 14px"><div style="font-size: 12px; font-weight: 600; color: #475569">Payback</div><div style="font-size: 26px; font-weight: 700; margin-top: 4px">{{ payback }}</div><div style="font-size: 13px; color: #475569; margin-top: 2px">cost per funded ÷ A$11.67 a month</div></div>
+</div>
+<p style="margin: 14px 0 0; font-size: 12px; color: #475569; line-height: 1.5">Model: cost per funded = last-30-day cost per funded × (new spend ÷ last-30-day spend)<sup>0.25</sup>. Doubling a channel raises its cost per funded about 19%. Platform-reported conversions; see Experiments for Meta's incremental figure.</p>
+</section>
+</div>
+<section aria-labelledby="tbl-h" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 20px">
+<h2 id="tbl-h" style="margin: 0 0 14px; font-size: 17px; font-weight: 600">By channel</h2>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; font-size: 14px">
+<thead><tr>
+<th scope="col" style="width: 24%; text-align: left">Channel</th>
+<th scope="col" style="width: 12%">Share</th>
+<th scope="col" style="width: 16%">Spend</th>
+<th scope="col" style="width: 16%">Cost per funded</th>
+<th scope="col" style="width: 16%">Funded</th>
+<th scope="col" style="width: 16%">vs current mix</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+<tr><th scope="row" style="text-align: left; font-weight: 600">{{ r.name }}</th><td>{{ r.pctLabel }}</td><td>{{ r.spend }}</td><td style="font-weight: 700">{{ r.cpf }}</td><td>{{ r.funded }}</td><td>{{ r.delta }}</td></tr>
+</sc-for>
+</tbody>
+<tfoot><tr><th scope="row" style="text-align: left">All channels</th><td>{{ totalPct }}</td><td>{{ totalSpend }}</td><td>{{ blended }}</td><td>{{ funded }}</td><td>{{ fundedDelta }}</td></tr></tfoot>
+</table>
+</div>
+</section>
+<section aria-labelledby="pace-h" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 20px">
+<h2 id="pace-h" style="margin: 0 0 4px; font-size: 17px; font-weight: 600">Pay-cycle pacing</h2>
+<p style="margin: 0 0 16px; font-size: 13px; color: #475569">Suggested daily weighting across a fortnight (1.0× = average day, {{ daily }} at this budget). Demand for advances peaks in the 2–3 days before payday, so spend leans into Wednesday and Thursday, most of all in pay week.</p>
+<div role="img" aria-label="Daily spend weighting over 14 days: highest on Wednesday and Thursday of each week, peaking at 1.5 times average on pay-week Thursday; lowest at weekends" style="display: flex; align-items: flex-end; gap: 8px; height: 170px; padding: 0 4px">
+<div class="pb"><span>0.8×</span><div style="width: 100%; height: 64px; background: #DBEAFE; border-radius: 4px 4px 0 0"></div><span>M</span></div>
+<div class="pb"><span>1.0×</span><div style="width: 100%; height: 80px; background: #DBEAFE; border-radius: 4px 4px 0 0"></div><span>T</span></div>
+<div class="pb pk"><span>1.3×</span><div style="width: 100%; height: 104px; background: #1D4ED8; border-radius: 4px 4px 0 0"></div><span>W</span></div>
+<div class="pb pk"><span>1.35×</span><div style="width: 100%; height: 108px; background: #1D4ED8; border-radius: 4px 4px 0 0"></div><span>T</span></div>
+<div class="pb"><span>0.8×</span><div style="width: 100%; height: 64px; background: #DBEAFE; border-radius: 4px 4px 0 0"></div><span>F</span></div>
+<div class="pb"><span>0.6×</span><div style="width: 100%; height: 48px; background: #DBEAFE; border-radius: 4px 4px 0 0"></div><span>S</span></div>
+<div class="pb"><span>0.7×</span><div style="width: 100%; height: 56px; background: #DBEAFE; border-radius: 4px 4px 0 0"></div><span>S</span></div>
+<div style="width: 1px; align-self: stretch; background: #CBD5E1"></div>
+<div class="pb"><span>0.9×</span><div style="width: 100%; height: 72px; background: #DBEAFE; border-radius: 4px 4px 0 0"></div><span>M</span></div>
+<div class="pb"><span>1.15×</span><div style="width: 100%; height: 92px; background: #DBEAFE; border-radius: 4px 4px 0 0"></div><span>T</span></div>
+<div class="pb pk"><span>1.45×</span><div style="width: 100%; height: 116px; background: #1D4ED8; border-radius: 4px 4px 0 0"></div><span>W</span></div>
+<div class="pb pk"><span>1.5×</span><div style="width: 100%; height: 120px; background: #1D4ED8; border-radius: 4px 4px 0 0"></div><span>T</span></div>
+<div class="pb"><span>0.8×</span><div style="width: 100%; height: 64px; background: #DBEAFE; border-radius: 4px 4px 0 0"></div><span>F</span></div>
+<div class="pb"><span>0.6×</span><div style="width: 100%; height: 48px; background: #DBEAFE; border-radius: 4px 4px 0 0"></div><span>S</span></div>
+<div class="pb"><span>0.7×</span><div style="width: 100%; height: 56px; background: #DBEAFE; border-radius: 4px 4px 0 0"></div><span>S</span></div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 16px; margin-top: 8px; font-size: 12px; color: #475569"><span>Week 1 · off week</span><span>Week 2 · pay week (fortnightly Thursday/Friday paydays)</span></div>
+<p style="margin: 14px 0 0; font-size: 13px; color: #475569; line-height: 1.5">Most target borrowers (nurses, teachers, public servants) are paid fortnightly on Thursday or Friday. Weekly-paid borrowers flatten the off-week dip, so it is kept to 0.8–1.0× rather than switched off.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+// base = last 30 days per channel (spend A$, cost per funded A$)
+this.ch = [
+{id: 'meta', name: 'Meta', spend: 44541, cpf: 55.88},
+{id: 'gapp', name: 'Google App', spend: 15907, cpf: 41.69},
+{id: 'gsearch', name: 'Google Search', spend: 15907, cpf: 125.06},
+{id: 'tiktok', name: 'TikTok', spend: 8484, cpf: 67.98},
+{id: 'snap', name: 'Snapchat', spend: 8484, cpf: 71.12},
+{id: 'asa', name: 'Apple Search Ads', spend: 7423, cpf: 26.91},
+{id: 'aff', name: 'Affiliates', spend: 5302, cpf: 107.75}
+];
+this.current = {meta: 42, gapp: 15, gsearch: 15, tiktok: 8, snap: 8, asa: 7, aff: 5};
+this.suggested = {meta: 42, gapp: 18, gsearch: 9, tiktok: 8, snap: 8, asa: 10, aff: 5};
+this.state = {budget: 106048, mix: {...this.current}};
+}
+renderVals() {
+const val = e => (e && e.target ? e.target.value : e);
+const fmt = n => Math.round(n).toLocaleString('en-AU');
+const money = n => 'A$' + fmt(n);
+const signed = n => (Math.round(n) >= 0 ? '+' : '−') + fmt(Math.abs(n));
+const {budget, mix} = this.state;
+let tSpend = 0, tFunded = 0, tPct = 0, baseFunded = 0;
+const rows = this.ch.map(c => {
+const pct = mix[c.id];
+const spend = budget * pct / 100;
+const cpf = spend > 0 ? c.cpf * Math.pow(spend / c.spend, 0.25) : 0;
+const funded = cpf > 0 ? spend / cpf : 0;
+const base = c.spend / c.cpf;
+tSpend += spend; tFunded += funded; tPct += pct; baseFunded += base;
+return {
+name: c.name, pct: pct, pctLabel: pct + '%', spend: money(spend),
+cpf: spend > 0 ? 'A$' + cpf.toFixed(2) : '–', funded: fmt(funded), delta: signed(funded - base),
+onSlide: e => this.setState({mix: {...this.state.mix, [c.id]: Number(val(e)) || 0}})
+};
+});
+const blended = tFunded > 0 ? tSpend / tFunded : 0;
+const gap = 100 - tPct;
+return {
+rows: rows, budget: budget,
+totalPct: tPct + '%', totalSpend: money(tSpend),
+mixOff: tPct !== 100,
+mixMsg: gap > 0 ? gap + '% of the budget (' + money(budget * gap / 100) + ') is unallocated.' : 'Spend is ' + money(budget * -gap / 100) + ' over the budget.',
+funded: fmt(tFunded), fundedDelta: signed(tFunded - baseFunded),
+blended: blended > 0 ? 'A$' + blended.toFixed(2) : '–',
+cpfOk: blended <= 59.67, cpfAmber: blended > 59.67 ? blended <= 65 : false, cpfRed: blended > 65,
+fees: money(tFunded * 50),
+payback: blended > 0 ? (blended / 11.67).toFixed(1) + ' months' : '–',
+daily: money(budget / 30),
+setBudget: e => this.setState({budget: Math.max(0, Number(val(e)) || 0)}),
+suggest: () => this.setState({mix: {...this.suggested}}),
+reset: () => this.setState({budget: 106048, mix: {...this.current}})
+};
+}
+}
+</script>
+</body>
+</html>

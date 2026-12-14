@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paid2Day – Cohort payback</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.nav{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#CBD5E1;text-decoration:none;font-size:14px;box-sizing:border-box}
+.nav:hover{background:#1E293B;color:#FFFFFF}
+.navh{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;padding:14px 12px 4px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #E5E7EB;text-align:right;white-space:nowrap}
+.t thead th{white-space:normal;font-size:12px;font-weight:600;color:#475569;background:#F8FAFC}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+.pill{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;font:500 13px Inter,sans-serif;color:#0F172A}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; font-family: Inter, sans-serif; color: #0F172A">
+<nav aria-label="Sections" style="flex: 1 1 232px; max-width: 260px; background: #0F172A; padding: 28px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF; padding: 0 12px">Paid2Day</div>
+<div style="font-size: 12px; color: #94A3B8; padding: 0 12px 8px">Growth intelligence</div>
+<div class="navh">Performance</div>
+<a class="nav" href="Main.dc.html">Money view</a>
+<a class="nav" href="Funnel.dc.html">Funnel</a>
+<a class="nav" href="Payback.dc.html" aria-current="page" style="background: #1E293B; color: #FFFFFF; font-weight: 600">Cohort payback</a>
+<a class="nav" href="Retention.dc.html">Retention</a>
+<div class="navh">Creative</div>
+<a class="nav" href="Ads.dc.html">Ads &amp; keywords</a>
+<a class="nav" href="Creatives.dc.html">Creative library</a>
+<a class="nav" href="Insights.dc.html">Monday AI insights</a>
+<div class="navh">Audience</div>
+<a class="nav" href="Personas.dc.html">Personas</a>
+<a class="nav" href="Journeys.dc.html">Borrower journeys</a>
+<div class="navh">Plan</div>
+<a class="nav" href="Planner.dc.html">Budget planner</a>
+<a class="nav" href="Experiments.dc.html">Experiments</a>
+<div class="navh">Operations</div>
+<a class="nav" href="Health.dc.html">Alerts &amp; data health</a>
+<a class="nav" href="Compliance.dc.html">Compliance queue</a>
+<a class="nav" href="Settings.dc.html">Settings</a>
+<div style="margin-top: auto; padding: 24px 12px 0; font-size: 12px; color: #94A3B8; line-height: 1.5">Data refreshed daily 6:00am<br>Sources: 5 ad platforms, attribution tool, loan ledger</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">Cohort payback</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: #475569">When does a borrower pay back what we spent to get them? Borrowers grouped by the month they were first funded.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button class="pill" type="button" style="background: #0F172A; color: #FFFFFF; border-color: #0F172A">All channels</button>
+<button class="pill" type="button">By channel</button>
+<button class="pill" type="button">Fees</button>
+<button class="pill" type="button">Fees net of losses</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px"><div style="font-size: 13px; color: #475569">Fees per borrower, first 90 days</div><div style="font-size: 26px; font-weight: 700; margin-top: 6px">A$50</div><div style="font-size: 12px; color: #475569; margin-top: 4px">~2.5 advances × A$20 fee</div></div>
+<div style="background: #EFF4FF; border: 2px solid #1D4ED8; border-radius: 12px; padding: 17px"><div style="font-size: 13px; color: #1E3A8A; font-weight: 600">Payback, steady state</div><div style="font-size: 26px; font-weight: 700; margin-top: 6px">4.8 months</div><div style="font-size: 12px; color: #1E3A8A; margin-top: 4px">A$56.56 media CAC ÷ A$11.67 fees a month</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px"><div style="font-size: 13px; color: #475569">Took a 2nd advance</div><div style="font-size: 26px; font-weight: 700; margin-top: 6px">74%</div><div style="font-size: 12px; color: #475569; margin-top: 4px">within 60 days of the first</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px"><div style="font-size: 13px; color: #475569">In arrears (guardrail)</div><div style="font-size: 26px; font-weight: 700; margin-top: 6px">1.9%</div><div style="font-size: 12px; color: #475569; margin-top: 4px">alert if any cohort passes 3%</div></div>
+</div>
+<section aria-labelledby="co-h" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 20px">
+<h2 id="co-h" style="margin: 0 0 4px; font-size: 17px; font-weight: 600">Cumulative fees per funded borrower, by cohort</h2>
+<p style="margin: 0 0 14px; font-size: 13px; color: #475569">Blue = paid back its all-in cost. Dash = cohort not old enough yet. Launch cohorts cost more while campaigns learn.</p>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; font-size: 14px">
+<thead><tr>
+<th scope="col" style="width: 16%; text-align: left">Cohort</th>
+<th scope="col" style="width: 10%">Funded</th>
+<th scope="col" style="width: 12%">All-in cost each</th>
+<th scope="col" style="width: 10%">30 days</th>
+<th scope="col" style="width: 10%">60 days</th>
+<th scope="col" style="width: 10%">90 days</th>
+<th scope="col" style="width: 10%">180 days</th>
+<th scope="col" style="width: 11%">2nd advance</th>
+<th scope="col" style="width: 11%">In arrears</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; font-weight: 600">Month 1 · launch</th><td>1,186</td><td>A$87.62</td><td>A$26</td><td>A$38</td><td>A$50</td><td style="background: #DBEAFE; color: #1E3A8A; font-weight: 700">A$85</td><td>71%</td><td>2.1%</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600">Month 2 · launch</th><td>1,280</td><td>A$86.99</td><td>A$26</td><td>A$38</td><td>A$50</td><td style="color: #64748B">–</td><td>72%</td><td>2.0%</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600">Month 3 · launch</th><td>1,383</td><td>A$86.41</td><td>A$26</td><td>A$38</td><td>A$50</td><td style="color: #64748B">–</td><td>74%</td><td>1.9%</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600">Month 4 · optimise</th><td>1,494</td><td>A$71.74</td><td>A$26</td><td>A$38</td><td>A$50</td><td style="color: #64748B">–</td><td>73%</td><td>1.8%</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600">Month 5 · optimise</th><td>1,613</td><td>A$71.24</td><td>A$26</td><td>A$38</td><td style="color: #64748B">–</td><td style="color: #64748B">–</td><td>75%</td><td>1.8%</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600">Month 6 · optimise</th><td>1,742</td><td>A$70.78</td><td>A$26</td><td style="color: #64748B">–</td><td style="color: #64748B">–</td><td style="color: #64748B">–</td><td style="color: #64748B">–</td><td>1.6%</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="pb-h" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 20px">
+<h2 id="pb-h" style="margin: 0 0 4px; font-size: 17px; font-weight: 600">Months to pay back, by channel</h2>
+<p style="margin: 0 0 16px; font-size: 13px; color: #475569">Media cost per funded borrower ÷ average fees a month (A$11.67)</p>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="flex: 0 0 160px">Apple Search Ads</span><div style="flex: 1"><div style="width: 21.5%; height: 18px; border-radius: 4px; background: #1D4ED8"></div></div><span style="flex: 0 0 70px; text-align: right; font-weight: 600">2.3 mo</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="flex: 0 0 160px">Google App</span><div style="flex: 1"><div style="width: 33.6%; height: 18px; border-radius: 4px; background: #1D4ED8"></div></div><span style="flex: 0 0 70px; text-align: right; font-weight: 600">3.6 mo</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="flex: 0 0 160px">Meta</span><div style="flex: 1"><div style="width: 44.9%; height: 18px; border-radius: 4px; background: #1D4ED8"></div></div><span style="flex: 0 0 70px; text-align: right; font-weight: 600">4.8 mo</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="flex: 0 0 160px">TikTok</span><div style="flex: 1"><div style="width: 54.2%; height: 18px; border-radius: 4px; background: #D97706"></div></div><span style="flex: 0 0 70px; text-align: right; font-weight: 600">5.8 mo</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="flex: 0 0 160px">Snapchat</span><div style="flex: 1"><div style="width: 57%; height: 18px; border-radius: 4px; background: #D97706"></div></div><span style="flex: 0 0 70px; text-align: right; font-weight: 600">6.1 mo</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="flex: 0 0 160px">Affiliates</span><div style="flex: 1"><div style="width: 86%; height: 18px; border-radius: 4px; background: #9A3412"></div></div><span style="flex: 0 0 70px; text-align: right; font-weight: 600">9.2 mo</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="flex: 0 0 160px">Google Search</span><div style="flex: 1"><div style="width: 100%; height: 18px; border-radius: 4px; background: #9A3412"></div></div><span style="flex: 0 0 70px; text-align: right; font-weight: 600">10.7 mo</span></div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

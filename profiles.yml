@@ -1,0 +1,13 @@
+# dbt profile. Env vars only: no credentials stored here. Use with DBT_PROFILES_DIR=.
+# Auth is your own gcloud login (method: oauth). Data stays in Sydney.
+paid2day:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID', 'set-me') }}"
+      dataset: "{{ env_var('DBT_DATASET', 'p2d_dev') }}"
+      location: australia-southeast1
+      threads: 4
+      job_execution_timeout_seconds: 300

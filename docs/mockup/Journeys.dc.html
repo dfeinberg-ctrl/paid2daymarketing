@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paid2Day – Borrower journeys</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.nav{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#CBD5E1;text-decoration:none;font-size:14px;box-sizing:border-box}
+.nav:hover{background:#1E293B;color:#FFFFFF}
+.navh{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;padding:14px 12px 4px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #E5E7EB;text-align:right;white-space:nowrap}
+.t thead th{white-space:normal;font-size:12px;font-weight:600;color:#475569;background:#F8FAFC}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:1px solid #CBD5E1}
+.t tfoot td,.t tfoot th{border-bottom:none;font-weight:700}
+.t tbody th{font-weight:600}
+.pill{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;font:500 13px Inter,sans-serif;color:#0F172A}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;background:#F1F5F9;color:#334155;font-size:11px;font-weight:500;margin:4px 4px 0 0}
+.v{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.sf{background:#DBEAFE;color:#1E3A8A}.sr{background:#1D4ED8;color:#FFFFFF}.ss{background:#FEF3C7;color:#78350F}.sd{background:#FFEDD5;color:#7C2D12}
+.card{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:12px;padding:20px}
+.h2{margin:0 0 4px;font-size:17px;font-weight:600}
+.row{display:block;width:100%;min-height:44px;text-align:left;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:10px;padding:10px 12px;font:400 13px Inter,sans-serif;color:#0F172A;cursor:pointer}
+.row:hover{border-color:#94A3B8}.row.on{border-color:#1D4ED8;background:#EFF4FF;box-shadow:inset 3px 0 0 #1D4ED8}
+.st{display:grid;grid-template-columns:96px 14px 1fr;gap:12px;padding-bottom:14px}
+.d{width:12px;height:12px;border-radius:999px;margin-top:3px}.d.ok{background:#1D4ED8}.d.warn{background:#D97706}.d.bad{background:#9A3412}.d.mu{background:#FFFFFF;border:2px dashed #64748B;box-sizing:border-box}
+.ln{width:2px;background:#E5E7EB;margin:4px auto 0;height:calc(100% - 12px)}
+.q{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:13px;padding:5px 0}
+.trk{height:10px;background:#E5E7EB;border-radius:999px;display:flex;overflow:hidden}.trk i{display:block;height:10px;background:#1D4ED8}.trk b{display:block;height:10px;background:#D97706}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; font-family: Inter, sans-serif; color: #0F172A">
+<nav aria-label="Sections" style="flex: 1 1 232px; max-width: 260px; background: #0F172A; padding: 28px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF; padding: 0 12px">Paid2Day</div>
+<div style="font-size: 12px; color: #94A3B8; padding: 0 12px 8px">Growth intelligence</div>
+<div class="navh">Performance</div>
+<a class="nav" href="Main.dc.html">Money view</a>
+<a class="nav" href="Funnel.dc.html">Funnel</a>
+<a class="nav" href="Payback.dc.html">Cohort payback</a>
+<a class="nav" href="Retention.dc.html">Retention</a>
+<div class="navh">Creative</div>
+<a class="nav" href="Ads.dc.html">Ads &amp; keywords</a>
+<a class="nav" href="Creatives.dc.html">Creative library</a>
+<a class="nav" href="Insights.dc.html">Monday AI insights</a>
+<div class="navh">Audience</div>
+<a class="nav" href="Personas.dc.html">Personas</a>
+<a class="nav" href="Journeys.dc.html" aria-current="page" style="background: #1E293B; color: #FFFFFF; font-weight: 600">Borrower journeys</a>
+<div class="navh">Plan</div>
+<a class="nav" href="Planner.dc.html">Budget planner</a>
+<a class="nav" href="Experiments.dc.html">Experiments</a>
+<div class="navh">Operations</div>
+<a class="nav" href="Health.dc.html">Alerts &amp; data health</a>
+<a class="nav" href="Compliance.dc.html">Compliance queue</a>
+<a class="nav" href="Settings.dc.html">Settings</a>
+<div style="margin-top: auto; padding: 24px 12px 0; font-size: 12px; color: #94A3B8; line-height: 1.5">Data refreshed daily 6:00am<br>Sources: 5 ad platforms, attribution tool, loan ledger</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">Borrower journeys</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: #475569">Trace one masked borrower from ad to repeat advances – for debugging attribution, not for marketing to individuals</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button class="pill" type="button">Last 30 days</button>
+<button class="pill" type="button">All channels</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section aria-labelledby="ls-h" class="card" style="flex: 1 1 300px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+<h2 id="ls-h" class="h2">Borrowers</h2>
+<label for="jq" style="font-size: 13px; font-weight: 600">Search by masked ID, region or occupation</label>
+<input id="jq" type="search" placeholder="e.g. P2D-48213 or nurse" style="min-height: 44px; padding: 0 12px; border: 1px solid #CBD5E1; border-radius: 8px; font: 400 14px Inter, sans-serif; color: #0F172A; box-sizing: border-box; width: 100%">
+<sc-for list="{{ people }}" as="p" hint-placeholder-count="8">
+<button type="button" class="{{ p.cls }}" aria-pressed="{{ p.pressed }}" onClick="{{ p.pick }}">
+<span style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span style="font-weight: 700; font-size: 14px">{{ p.id }}</span><span class="{{ p.sc }}">{{ p.status }}</span></span>
+<span style="display: block; margin-top: 4px; color: #475569">{{ p.age }} · {{ p.region }} · {{ p.occ }} · {{ p.channel }}</span>
+</button>
+</sc-for>
+<p style="margin: 4px 0 0; font-size: 12px; color: #475569; line-height: 1.5">Masked IDs, age band and suburb only. Names, dates of birth, addresses and contact details never appear here.</p>
+</section>
+<section aria-labelledby="jd-h" class="card" style="flex: 2 1 520px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start">
+<div>
+<div style="font-size: 12px; font-weight: 600; color: #1E3A8A">SELECTED JOURNEY</div>
+<h2 id="jd-h" style="margin: 4px 0 2px; font-family: 'Space Grotesk', sans-serif; font-size: 24px">{{ sel.id }}</h2>
+<p style="margin: 0; font-size: 13px; color: #475569">{{ sel.age }} · {{ sel.region }} · {{ sel.occ }} · {{ sel.device }}</p>
+</div>
+<span class="{{ sel.sc }}" style="font-size: 13px">{{ sel.status }}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0 20px; font-size: 12px; color: #475569">
+<div style="background: #F8FAFC; border-radius: 8px; padding: 10px 12px">First touch<div style="font-size: 15px; font-weight: 700; color: #0F172A; margin-top: 2px">{{ sel.channel }}</div></div>
+<div style="background: #F8FAFC; border-radius: 8px; padding: 10px 12px">Attribution<div style="font-size: 15px; font-weight: 700; color: #0F172A; margin-top: 2px">{{ sel.attr }}</div></div>
+<div style="background: #F8FAFC; border-radius: 8px; padding: 10px 12px">Ad to first advance<div style="font-size: 15px; font-weight: 700; color: #0F172A; margin-top: 2px">{{ sel.ttf }}</div></div>
+<div style="background: #F8FAFC; border-radius: 8px; padding: 10px 12px">Fees to date<div style="font-size: 15px; font-weight: 700; color: #0F172A; margin-top: 2px">{{ sel.fees }}</div></div>
+</div>
+<ol aria-label="Journey timeline" style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{ sel.steps }}" as="s" hint-placeholder-count="9">
+<li class="st">
+<div style="font-size: 12px; color: #475569; line-height: 1.4">{{ s.when }}<div style="font-weight: 600; color: #0F172A">{{ s.el }}</div></div>
+<div aria-hidden="true"><div class="{{ s.dot }}"></div><div class="ln"></div></div>
+<div><div style="font-size: 14px; font-weight: 600">{{ s.title }}</div><div style="font-size: 13px; color: #475569; margin-top: 2px; line-height: 1.45">{{ s.detail }}</div></div>
+</li>
+</sc-for>
+</ol>
+</section>
+</div>
+<section aria-labelledby="aq-h" class="card">
+<h2 id="aq-h" class="h2">Attribution quality</h2>
+<p style="margin: 0 0 14px; font-size: 13px; color: #475569">How each of the 12,017 downloads in the last 30 days was matched to an ad. Deterministic = click or token match; modelled = SKAdNetwork postback or statistical model.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px">
+<div>
+<div style="display: flex; gap: 16px; font-size: 12px; color: #475569; margin-bottom: 6px"><span><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #1D4ED8; margin-right: 6px"></span>Deterministic</span><span><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #D97706; margin-right: 6px"></span>Modelled</span></div>
+<div class="q"><span>All downloads</span><span class="trk"><i style="width: 70%"></i><b style="width: 30%"></b></span><span style="font-weight: 700">70%</span></div>
+<div class="q"><span>Android (5,890)</span><span class="trk"><i style="width: 94%"></i><b style="width: 6%"></b></span><span style="font-weight: 700">94%</span></div>
+<div class="q"><span>iOS (6,127)</span><span class="trk"><i style="width: 46%"></i><b style="width: 54%"></b></span><span style="font-weight: 700">46%</span></div>
+<p style="margin: 8px 0 0; font-size: 12px; color: #475569; line-height: 1.5">iOS: 35% of users allow tracking (ATT opt-in). Apple Search Ads is always deterministic through AdServices tokens, which lifts iOS to 46%.</p>
+</div>
+<div>
+<div style="font-size: 13px; font-weight: 600; margin-bottom: 6px">Click-ID capture on web landing pages</div>
+<div class="q"><span>Google (gclid)</span><span class="trk"><i style="width: 96%"></i></span><span style="font-weight: 700">96%</span></div>
+<div class="q"><span>Meta (fbclid)</span><span class="trk"><i style="width: 91%"></i></span><span style="font-weight: 700">91%</span></div>
+<div class="q"><span>TikTok (ttclid)</span><span class="trk"><i style="width: 78%"></i></span><span style="font-weight: 700; color: #78350F">78%</span></div>
+<p style="margin: 8px 0 0; font-size: 12px; color: #475569; line-height: 1.5">Blended 92%. TikTok's in-app browser drops the click ID on redirect – fix queued: pass it through the deep link. "How did you hear about us?" agrees with modelled channel 78% of the time.</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1620}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { sel: 'P2D-48213' }; }
+renderVals() {
+const P = [
+{ id: 'P2D-48213', age: '25–34', region: 'Parramatta NSW', occ: 'Registered nurse', channel: 'Meta', status: 'Repeat x3', device: 'Android', attr: 'Deterministic', ttf: '31 min', fees: 'A$80', steps: [
+['27 Oct 20:41', 'Start', 'Ad seen', 'Meta · Instagram Reels · Campaign "Nurses – NSW – fortnightly" · Ad "Rent\'s due Thursday, pay\'s Friday" (Creator 07)', 'ok'],
+['27 Oct 20:42', '+1 min', 'Click', 'Click ID (fbclid) captured', 'ok'],
+['27 Oct 20:42', '+1 min', 'Google Play listing', 'Store page viewed', 'ok'],
+['27 Oct 20:44', '+3 min', 'Download', 'Attribution: deterministic – Play Install Referrer matched the fbclid', 'ok'],
+['27 Oct 20:58', '+17 min', 'Sign-up', 'Started 20:46 · account created 20:51 · employer and fortnightly pay cycle confirmed 20:58', 'ok'],
+['27 Oct 21:03', '+22 min', 'Bank connected', 'Open Banking (CDR) consent, 90 days of transactions', 'ok'],
+['27 Oct 21:04', '+23 min', 'Approved', 'Limit A$400 · salary every second Thursday', 'ok'],
+['27 Oct 21:09', '+28 min', 'KYC passed', 'ID document and liveness check', 'ok'],
+['27 Oct 21:12', '+31 min', 'First advance', 'A$400 · fee A$20 · repaid 6 Nov on payday', 'ok'],
+['10 Nov 19:30', '+14 days', 'Repeat advance 2', 'A$400 · fee A$20 · repaid 20 Nov', 'ok'],
+['24 Nov 07:15', '+28 days', 'Repeat advance 3', 'A$400 · fee A$20 · repaid 4 Dec', 'ok'],
+['8 Dec 21:02', '+42 days', 'Repeat advance 4', 'A$400 · fee A$20 · due 18 Dec', 'ok']] },
+{ id: 'P2D-61907', age: '35–44', region: 'Ipswich QLD', occ: 'Teacher aide', channel: 'Google Search', status: 'Stalled at bank', device: 'Android', attr: 'Deterministic', ttf: 'Not funded yet', fees: 'A$0', steps: [
+['12 Dec 07:58', 'Start', 'Search ad seen', 'Google Search · Campaign "Generic – pay advance" · Ad "Bills before payday" · Keyword: pay advance app (phrase)', 'ok'],
+['12 Dec 07:58', '+0 min', 'Click', 'Click ID (gclid) captured', 'ok'],
+['12 Dec 07:59', '+1 min', 'Website', 'paid2day.com.au/pay-advance · app banner tapped', 'ok'],
+['12 Dec 08:01', '+3 min', 'Download', 'Attribution: deterministic – gclid passed through Play Install Referrer', 'ok'],
+['12 Dec 08:15', '+17 min', 'Sign-up', 'Account created 08:09 · signed up 08:15', 'ok'],
+['12 Dec 08:16', '+18 min', 'Bank connection started', 'Consent screen opened, left at the bank login step', 'warn'],
+['12 Dec 08:19', '2 days ago', 'Stalled at bank connection', 'No activity since', 'bad'],
+['13 Dec 09:00', '+1 day', 'HubSpot nudge sent', 'Email and push: "Finish connecting your bank – about 2 minutes" · opened 12:14, not yet returned', 'warn'],
+['15 Dec 09:00', 'Scheduled', 'Second nudge', 'Push with a short help article on bank login', 'mu']] },
+{ id: 'P2D-30558', age: '25–34', region: 'Brunswick VIC', occ: 'Early-childhood educator', channel: 'TikTok (modelled)', status: 'Funded', device: 'iOS', attr: 'Modelled', ttf: '13 hours', fees: 'A$20', steps: [
+['28 Nov 19:06', 'Start', 'Ad seen', 'TikTok · Campaign "Educators – VIC" · Ad "Cash in minutes" · opened in TikTok\'s in-app browser', 'ok'],
+['28 Nov 19:07', '+1 min', 'Click', 'No click ID – iOS user did not allow tracking (ATT)', 'warn'],
+['28 Nov 19:07', '+1 min', 'App Store page', 'Store page viewed', 'ok'],
+['28 Nov 19:09', '+3 min', 'Download', 'Attribution: modelled – SKAdNetwork postback (arrived 30 Nov) credited to TikTok with 0.62 confidence', 'warn'],
+['28 Nov 19:24', '+18 min', 'Sign-up', 'Account created 19:16 · signed up 19:24 · "How did you hear about us?" answered TikTok', 'ok'],
+['28 Nov 19:31', '+25 min', 'Bank connected', 'Open Banking (CDR) consent', 'ok'],
+['28 Nov 19:32', '+26 min', 'Approved', 'Limit A$400 · weekly pay', 'ok'],
+['29 Nov 08:10', '+13 hours', 'KYC passed', 'Licence photo re-taken after a blurry first upload', 'ok'],
+['29 Nov 08:14', '+13 hours', 'First advance', 'A$400 · fee A$20 · repaid 4 Dec', 'ok']] },
+{ id: 'P2D-52764', age: '45–54', region: 'Charlestown NSW', occ: 'Aged-care worker', channel: 'Meta', status: 'Funded', device: 'Android', attr: 'Deterministic', ttf: '32 min', fees: 'A$20', steps: [
+['5 Dec 18:20', 'Start', 'Ad seen', 'Meta · Facebook feed · Ad "Car broke down before payday"', 'ok'],
+['5 Dec 18:24', '+4 min', 'Download', 'Attribution: deterministic – Play Install Referrer', 'ok'],
+['5 Dec 18:41', '+21 min', 'Signed up, bank connected, approved', 'KYC passed 18:49', 'ok'],
+['5 Dec 18:52', '+32 min', 'First advance', 'A$400 · fee A$20 · repaid 12 Dec', 'ok']] },
+{ id: 'P2D-19340', age: '18–24', region: 'Penrith NSW', occ: 'Retail casual', channel: 'TikTok', status: 'Declined', device: 'iOS', attr: 'Modelled', ttf: '–', fees: 'A$0', steps: [
+['9 Dec 22:10', 'Start', 'Ad seen', 'TikTok · Ad "Cash in minutes"', 'ok'],
+['9 Dec 22:13', '+3 min', 'Download', 'Attribution: modelled – SKAdNetwork', 'warn'],
+['9 Dec 22:30', '+20 min', 'Signed up, bank connected', 'Salary credits irregular over 90 days', 'ok'],
+['9 Dec 22:31', '+21 min', 'Declined', 'Irregular income – excluded persona. Ad spend counted as waste for this ad.', 'bad']] },
+{ id: 'P2D-77125', age: '35–44', region: 'Joondalup WA', occ: 'Police officer', channel: 'Apple Search Ads', status: 'Funded', device: 'iOS', attr: 'Deterministic', ttf: '28 min', fees: 'A$20', steps: [
+['30 Nov 06:40', 'Start', 'Search ad seen', 'Apple Search Ads · Keyword: pay advance app', 'ok'],
+['30 Nov 06:42', '+2 min', 'Download', 'Attribution: deterministic – Apple AdServices token', 'ok'],
+['30 Nov 07:05', '+25 min', 'Signed up, bank connected, approved', 'KYC passed 07:06', 'ok'],
+['30 Nov 07:08', '+28 min', 'First advance', 'A$400 · fee A$20 · repaid 11 Dec', 'ok']] },
+{ id: 'P2D-44610', age: '25–34', region: 'Geelong VIC', occ: 'Bus driver', channel: 'Snapchat', status: 'Stalled at bank', device: 'iOS', attr: 'Modelled', ttf: 'Not funded yet', fees: 'A$0', steps: [
+['11 Dec 17:50', 'Start', 'Ad seen', 'Snapchat · Ad "Budget like a nurse"', 'ok'],
+['11 Dec 17:53', '+3 min', 'Download', 'Attribution: modelled – iOS user did not allow tracking', 'warn'],
+['11 Dec 18:04', '+14 min', 'Signed up', 'Pay cycle: weekly', 'ok'],
+['11 Dec 18:05', '3 days ago', 'Stalled at bank connection', 'Bank not yet on Open Banking – statement upload offered, HubSpot nudge sent 12 Dec', 'bad']] },
+{ id: 'P2D-85092', age: '55–64', region: 'Sandy Bay TAS', occ: 'Public servant', channel: 'Google App', status: 'Repeat x3', device: 'Android', attr: 'Deterministic', ttf: '28 min', fees: 'A$80', steps: [
+['29 Oct 12:30', 'Start', 'Ad seen', 'Google App campaign · YouTube · Asset group "Bills before payday"', 'ok'],
+['29 Oct 12:33', '+3 min', 'Download', 'Attribution: deterministic – Play Install Referrer', 'ok'],
+['29 Oct 12:58', '+28 min', 'First advance', 'A$400 · fee A$20 · repaid on payday', 'ok'],
+['12 Nov – 10 Dec', '+6 weeks', 'Repeat advances 2–4', '3 × A$400 · fees A$60 · all repaid on time', 'ok']] }
+];
+const SC = { 'Funded': 'v sf', 'Repeat x3': 'v sr', 'Stalled at bank': 'v ss', 'Declined': 'v sd' };
+const cur = P.find(p => p.id === this.state.sel) || P[0];
+return {
+people: P.map(p => ({ ...p, sc: SC[p.status], cls: p.id === cur.id ? 'row on' : 'row', pressed: p.id === cur.id ? 'true' : 'false', pick: () => this.setState({ sel: p.id }) })),
+sel: { ...cur, sc: SC[cur.status], steps: cur.steps.map(([when, el, title, detail, tone]) => ({ when, el, title, detail, dot: 'd ' + tone })) }
+};
+}
+}
+</script>
+</body>
+</html>

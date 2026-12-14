@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paid2Day – Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.nav{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#CBD5E1;text-decoration:none;font-size:14px;box-sizing:border-box}
+.nav:hover{background:#1E293B;color:#FFFFFF}
+.navh{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;padding:14px 12px 4px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #E5E7EB;text-align:right;white-space:nowrap;vertical-align:top}
+.t thead th{white-space:normal;font-size:12px;font-weight:600;color:#475569;background:#F8FAFC;vertical-align:bottom}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+.pill{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;font:500 13px Inter,sans-serif;color:#0F172A}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;background:#F1F5F9;color:#334155;font-size:11px;font-weight:500;margin:4px 4px 0 0}
+.v{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.pill{cursor:pointer}
+.card{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:12px;padding:20px}
+.h2{margin:0 0 4px;font-size:17px;font-weight:600}
+.mu{font-size:13px;color:#475569;margin-top:4px}
+.ok{background:#DBEAFE;color:#1E3A8A}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 20px}
+.lb{display:block;font-size:13px;font-weight:600;color:#0F172A;margin-bottom:6px;padding:0}
+.in{box-sizing:border-box;width:100%;min-height:44px;padding:0 12px;border:1px solid #CBD5E1;border-radius:8px;background:#FFFFFF;font:500 15px Inter,sans-serif;color:#0F172A}
+.calc{min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:8px;background:#EFF4FF;border:1px solid #DBEAFE;font-weight:700;font-size:15px;color:#1E3A8A}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}
+.chk input{width:18px;height:18px;accent-color:#1D4ED8}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #E5E7EB}
+.row:first-child{border-top:none}
+.sw{display:inline-flex;align-items:center;gap:10px;min-height:44px;min-width:150px;padding:0 6px;border:none;background:none;font:500 14px Inter,sans-serif;cursor:pointer}
+.trk{display:inline-flex;align-items:center;width:44px;height:24px;border-radius:999px;padding:2px;box-sizing:border-box}
+.knb{width:20px;height:20px;border-radius:50%;background:#FFFFFF}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; font-family: Inter, sans-serif; color: #0F172A">
+<nav aria-label="Sections" style="flex: 1 1 232px; max-width: 260px; background: #0F172A; padding: 28px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF; padding: 0 12px">Paid2Day</div>
+<div style="font-size: 12px; color: #94A3B8; padding: 0 12px 8px">Growth intelligence</div>
+<div class="navh">Performance</div>
+<a class="nav" href="Main.dc.html">Money view</a>
+<a class="nav" href="Funnel.dc.html">Funnel</a>
+<a class="nav" href="Payback.dc.html">Cohort payback</a>
+<a class="nav" href="Retention.dc.html">Retention</a>
+<div class="navh">Creative</div>
+<a class="nav" href="Ads.dc.html">Ads &amp; keywords</a>
+<a class="nav" href="Creatives.dc.html">Creative library</a>
+<a class="nav" href="Insights.dc.html">Monday AI insights</a>
+<div class="navh">Audience</div>
+<a class="nav" href="Personas.dc.html">Personas</a>
+<a class="nav" href="Journeys.dc.html">Borrower journeys</a>
+<div class="navh">Plan</div>
+<a class="nav" href="Planner.dc.html">Budget planner</a>
+<a class="nav" href="Experiments.dc.html">Experiments</a>
+<div class="navh">Operations</div>
+<a class="nav" href="Health.dc.html">Alerts &amp; data health</a>
+<a class="nav" href="Compliance.dc.html">Compliance queue</a>
+<a class="nav" href="Settings.dc.html" aria-current="page" style="background: #1E293B; color: #FFFFFF; font-weight: 600">Settings</a>
+<div style="margin-top: auto; padding: 24px 12px 0; font-size: 12px; color: #94A3B8; line-height: 1.5">Data refreshed daily 6:00am<br>Sources: 5 ad platforms, attribution tool, loan ledger</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">Settings</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: #475569">The levers every screen uses – targets, verdict rules, fee model, connections, privacy, people and AI</p>
+</div>
+<button class="pill" type="button" style="min-height: 44px; background: #1D4ED8; color: #FFFFFF; border-color: #1D4ED8">Save changes</button>
+</div>
+<div role="group" aria-label="Settings sections" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="6">
+<sc-if value="{{ tab.on }}" hint-placeholder-val="{{ false }}"><button class="pill" type="button" aria-pressed="true" style="min-height: 44px; background: #0F172A; color: #FFFFFF; border-color: #0F172A" onClick="{{ tab.pick }}">{{ tab.label }}</button></sc-if>
+<sc-if value="{{ tab.off }}" hint-placeholder-val="{{ true }}"><button class="pill" type="button" aria-pressed="false" style="min-height: 44px" onClick="{{ tab.pick }}">{{ tab.label }}</button></sc-if>
+</sc-for>
+</div>
+
+<sc-if value="{{ isTargets }}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="tg-h" class="card">
+<h2 id="tg-h" class="h2">Targets</h2>
+<p class="mu" style="margin: 0 0 16px">Every verdict and payback figure is measured against these.</p>
+<div class="grid">
+<div><label class="lb" for="cac">All-in CAC target</label><input class="in" id="cac" type="text" value="A$65.00"></div>
+<div><label class="lb" for="fix">Fixed cost per borrower</label><input class="in" id="fix" type="text" value="A$5.33"><div class="mu">KYC, bank-data and payment costs</div></div>
+<div><span class="lb">Media CAC allowance</span><div class="calc">A$59.67</div><div class="mu">Computed: A$65.00 − A$5.33</div></div>
+<div><label class="lb" for="pb">Payback target</label><input class="in" id="pb" type="text" value="6 months"><div class="mu">Current: 4.8 months</div></div>
+<div><label class="lb" for="arr">Arrears limit</label><input class="in" id="arr" type="text" value="3.0%"><div class="mu">Current: 1.9%</div></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isRules }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="ru-h" class="card">
+<h2 id="ru-h" class="h2">Verdict rules</h2>
+<p class="mu" style="margin: 0 0 16px">How ads, keywords and channels earn Scale, Keep or Stop.</p>
+<div class="grid">
+<div><label class="lb" for="minf">Minimum funded before a verdict</label><input class="in" id="minf" type="text" value="30"><div class="mu">Below this: "Not enough data"</div></div>
+<div><label class="lb" for="thr">Decision threshold (funded)</label><input class="in" id="thr" type="text" value="50"><div class="mu">Verdicts lock in from here</div></div>
+<div><label class="lb" for="sc">'Scale' if cost per funded is</label><input class="in" id="sc" type="text" value="≤ 100% of allowance"><div class="mu">≤ A$59.67</div></div>
+<div><label class="lb" for="st">'Stop' if cost per funded is</label><input class="in" id="st" type="text" value="&gt; 125% of allowance"><div class="mu">&gt; A$74.59; in between = Keep</div></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isTargets }}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="fee-h" class="card">
+<h2 id="fee-h" class="h2">Fee model</h2>
+<p class="mu" style="margin: 0 0 16px">Used for payback and for the value sent back to ad platforms with each funded event.</p>
+<div class="grid">
+<div><label class="lb" for="fpa">Fee per advance</label><input class="in" id="fpa" type="text" value="A$20.00"><div class="mu">Per A$400 advance</div></div>
+<div><label class="lb" for="apy">Advances per year</label><input class="in" id="apy" type="text" value="7"><div class="mu">≈ A$140 fees per borrower a year</div></div>
+<div><label class="lb" for="f90">90-day fees per borrower</label><input class="in" id="f90" type="text" value="A$50.00"><div class="mu">Sent as the 'funded' event value</div></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isPlatforms }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="pl-h" class="card">
+<h2 id="pl-h" class="h2">Platforms connected</h2>
+<p class="mu" style="margin: 0 0 8px">{{ connectedCount }} of 7 connected. Turning a platform off stops its data sync and funded send-back.</p>
+<ul style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{ platforms }}" as="p" hint-placeholder-count="7">
+<li class="row"><div style="flex: 1 1 240px"><div style="font-weight: 600">{{ p.name }}</div><div class="mu">{{ p.note }}</div></div>
+<sc-if value="{{ p.on }}" hint-placeholder-val="{{ true }}"><button type="button" role="switch" aria-checked="true" aria-label="{{ p.name }}" class="sw" onClick="{{ p.flip }}"><span class="trk" style="background: #1D4ED8"><span class="knb" style="margin-left: 20px"></span></span><span style="color: #1E3A8A; font-weight: 600">Connected</span></button></sc-if>
+<sc-if value="{{ p.off }}" hint-placeholder-val="{{ false }}"><button type="button" role="switch" aria-checked="false" aria-label="{{ p.name }}" class="sw" onClick="{{ p.flip }}"><span class="trk" style="background: #94A3B8"><span class="knb"></span></span><span style="color: #475569; font-weight: 600">Off</span></button></sc-if>
+</li>
+</sc-for>
+</ul>
+</section>
+</sc-if>
+
+<sc-if value="{{ isPrivacy }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="pv-h" class="card">
+<h2 id="pv-h" class="h2">Persona privacy</h2>
+<p class="mu" style="margin: 0 0 16px">Persona figures are aggregates only. Individual borrowers show as a masked ID, age band and suburb-level region.</p>
+<div class="grid">
+<div><label class="lb" for="cell">Minimum cell size (funded)</label><input class="in" id="cell" type="text" value="30"><div class="mu">Smaller cells show "&lt; 30 – hidden"</div></div>
+<div><label class="lb" for="reg">Data region</label><select class="in" id="reg"><option>Australia (Sydney)</option></select><div class="mu">All borrower data stays onshore</div></div>
+</div>
+<fieldset style="border: none; margin: 18px 0 0; padding: 0">
+<legend class="lb">Fields excluded from analysis</legend>
+<label class="chk"><input type="checkbox" checked="checked"> Bank-derived income (until borrower consents)</label>
+<label class="chk"><input type="checkbox" checked="checked"> Credit bureau data</label>
+<label class="chk"><input type="checkbox" checked="checked"> ID documents</label>
+</fieldset>
+</section>
+</sc-if>
+
+<sc-if value="{{ isUsers }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="us-h" class="card">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px">
+<div><h2 id="us-h" class="h2">Users and roles</h2><p class="mu" style="margin: 0">Approvers sign off budget changes and AI-drafted copy.</p></div>
+<button class="pill" type="button" style="min-height: 44px; background: #1D4ED8; color: #FFFFFF; border-color: #1D4ED8">Invite</button>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; font-size: 14px">
+<thead><tr>
+<th scope="col" style="width: 28%; text-align: left">User</th>
+<th scope="col" style="width: 16%; text-align: left">Role</th>
+<th scope="col" style="width: 40%; text-align: left">Access</th>
+<th scope="col" style="width: 16%">Last active</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left">David Feinberg</th><td style="text-align: left"><span class="v ok">Admin</span></td><td style="text-align: left">Everything, incl. settings and users</td><td>Today</td></tr>
+<tr><th scope="row" style="text-align: left">Steven</th><td style="text-align: left"><span class="v ok">Admin</span></td><td style="text-align: left">Everything, incl. settings and users</td><td>Yesterday</td></tr>
+<tr><th scope="row" style="text-align: left">Growth marketer</th><td style="text-align: left"><span class="v" style="background: #F1F5F9; color: #334155">Editor</span></td><td style="text-align: left">All screens; can propose budget changes</td><td>Today</td></tr>
+<tr><th scope="row" style="text-align: left">Agency (TDMC)</th><td style="text-align: left"><span class="v" style="background: #F1F5F9; color: #334155">Read-only</span></td><td style="text-align: left">Funded data only – no persona or borrower detail</td><td>2 days ago</td></tr>
+<tr><th scope="row" style="text-align: left">Compliance reviewer</th><td style="text-align: left"><span class="v" style="background: #FEF3C7; color: #78350F">Approver</span></td><td style="text-align: left">Compliance queue; approves copy and budget changes</td><td>Today</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isAi }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="ai-h" class="card">
+<h2 id="ai-h" class="h2">AI settings</h2>
+<p class="mu" style="margin: 0 0 16px">The AI tags creative and writes the weekly report. It never changes budgets or publishes copy on its own.</p>
+<div class="grid">
+<div><label class="lb" for="rday">Weekly report</label><select class="in" id="rday"><option>Monday, 7:00am</option></select><div class="mu">Appears in Monday AI insights</div></div>
+<div><span class="lb">Auto-tagging of new creative</span><div class="sw" style="min-height: 44px"><span class="trk" style="background: #1D4ED8"><span class="knb" style="margin-left: 20px"></span></span><span style="color: #1E3A8A; font-weight: 600">On</span></div><div class="mu">Tags checked weekly by the growth marketer</div></div>
+</div>
+<fieldset style="border: none; margin: 18px 0 0; padding: 0">
+<legend class="lb">Human approval required for</legend>
+<label class="chk"><input type="checkbox" checked="checked"> All budget changes</label>
+<label class="chk"><input type="checkbox" checked="checked"> All AI-drafted ad copy</label>
+</fieldset>
+</section>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { tab: 'targets', on: { meta: true, google: true, tiktok: true, snap: true, asa: true, singular: true, hubspot: true } };
+}
+renderVals() {
+const t = this.state.tab;
+const tabs = [['targets', 'Targets'], ['rules', 'Rules'], ['platforms', 'Platforms'], ['privacy', 'Privacy'], ['users', 'Users'], ['ai', 'AI']].map(([id, label]) => ({ label, on: t === id, off: t !== id, pick: () => this.setState({ tab: id }) }));
+const defs = [['meta', 'Meta', 'Fivetran sync · Conversions API send-back'], ['google', 'Google Ads', 'BigQuery transfer · offline conversions'], ['tiktok', 'TikTok', 'Fivetran sync · Events API send-back'], ['snap', 'Snapchat', 'Fivetran sync · Conversions API send-back'], ['asa', 'Apple Search Ads', 'API sync · AdServices attribution'], ['singular', 'Singular', 'Attribution · raw export API'], ['hubspot', 'HubSpot', 'Sign-up and lifecycle records · API']];
+const platforms = defs.map(([id, name, note]) => {
+const on = this.state.on[id];
+return { name, note, on, off: !on, flip: () => this.setState({ on: { ...this.state.on, [id]: !on } }) };
+});
+return {
+tabs, platforms,
+connectedCount: platforms.filter(p => p.on).length,
+isTargets: t === 'targets', isRules: t === 'rules', isPlatforms: t === 'platforms',
+isPrivacy: t === 'privacy', isUsers: t === 'users', isAi: t === 'ai'
+};
+}
+}
+</script>
+</body>
+</html>

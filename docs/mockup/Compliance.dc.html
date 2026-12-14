@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paid2Day – Compliance queue</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.nav{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#CBD5E1;text-decoration:none;font-size:14px;box-sizing:border-box}
+.nav:hover{background:#1E293B;color:#FFFFFF}
+.navh{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;padding:14px 12px 4px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #E5E7EB;text-align:right;white-space:nowrap;vertical-align:top}
+.t thead th{white-space:normal;font-size:12px;font-weight:600;color:#475569;background:#F8FAFC;vertical-align:bottom}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+.pill{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;font:500 13px Inter,sans-serif;color:#0F172A}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;background:#F1F5F9;color:#334155;font-size:11px;font-weight:500;margin:4px 4px 0 0}
+.v{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.s-aw{background:#FEF3C7;color:#78350F}.s-ch{background:#FFEDD5;color:#7C2D12}.s-ok{background:#DBEAFE;color:#1E3A8A}.s-bl{background:#0F172A;color:#FFFFFF}
+.t td,.t th{text-align:left;white-space:normal}
+.t tr.sel th,.t tr.sel td{background:#EFF4FF}
+.lnk{background:none;border:none;padding:0;min-height:44px;font:600 14px Inter,sans-serif;color:#1D4ED8;text-align:left;cursor:pointer;white-space:normal}
+.ck-ok{color:#1E3A8A;font-weight:600}.ck-bad{color:#7C2D12;font-weight:700}
+.card{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:12px;padding:20px}
+.kl{font-size:12px;font-weight:600;color:#475569}.kv{font-size:26px;font-weight:700;margin-top:4px}
+.hl{background:#FDE68A;color:#78350F;border-radius:3px;padding:1px 2px;font-weight:600}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font:600 14px Inter,sans-serif;cursor:pointer}
+.btn.ok{background:#1D4ED8;border-color:#1D4ED8;color:#FFFFFF}.btn.bad{background:#FFFFFF;border-color:#9A3412;color:#7C2D12}
+.ph{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border-radius:999px;background:#F1F5F9;color:#0F172A;font-size:13px;margin:6px 6px 0 0}
+.ph button{border:none;background:none;width:24px;height:24px;border-radius:999px;color:#475569;font-size:15px;cursor:pointer}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; font-family: Inter, sans-serif; color: #0F172A">
+<nav aria-label="Sections" style="flex: 1 1 232px; max-width: 260px; background: #0F172A; padding: 28px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF; padding: 0 12px">Paid2Day</div>
+<div style="font-size: 12px; color: #94A3B8; padding: 0 12px 8px">Growth intelligence</div>
+<div class="navh">Performance</div>
+<a class="nav" href="Main.dc.html">Money view</a>
+<a class="nav" href="Funnel.dc.html">Funnel</a>
+<a class="nav" href="Payback.dc.html">Cohort payback</a>
+<a class="nav" href="Retention.dc.html">Retention</a>
+<div class="navh">Creative</div>
+<a class="nav" href="Ads.dc.html">Ads &amp; keywords</a>
+<a class="nav" href="Creatives.dc.html">Creative library</a>
+<a class="nav" href="Insights.dc.html">Monday AI insights</a>
+<div class="navh">Audience</div>
+<a class="nav" href="Personas.dc.html">Personas</a>
+<a class="nav" href="Journeys.dc.html">Borrower journeys</a>
+<div class="navh">Plan</div>
+<a class="nav" href="Planner.dc.html">Budget planner</a>
+<a class="nav" href="Experiments.dc.html">Experiments</a>
+<div class="navh">Operations</div>
+<a class="nav" href="Health.dc.html">Alerts &amp; data health</a>
+<a class="nav" href="Compliance.dc.html" aria-current="page" style="background: #1E293B; color: #FFFFFF; font-weight: 600">Compliance queue</a>
+<a class="nav" href="Settings.dc.html">Settings</a>
+<div style="margin-top: auto; padding: 24px 12px 0; font-size: 12px; color: #94A3B8; line-height: 1.5">Data refreshed daily 6:00am<br>Sources: 5 ad platforms, attribution tool, loan ledger</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">Compliance queue</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: #475569">Every new creative, UGC video, search headline and AI-drafted brief is signed off here before it runs</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
+<div class="card"><div class="kl">Awaiting review</div><div class="kv">{{ n.aw }}</div></div>
+<div class="card"><div class="kl">Changes requested</div><div class="kv">{{ n.ch }}</div></div>
+<div class="card"><div class="kl">Approved (last 14 days)</div><div class="kv">{{ n.ok }}</div></div>
+<div class="card"><div class="kl">Blocked</div><div class="kv">{{ n.bl }}</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 3 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section aria-labelledby="q-h" class="card">
+<h2 id="q-h" style="margin: 0 0 4px; font-size: 17px; font-weight: 600">Queue</h2>
+<p style="margin: 0 0 14px; font-size: 13px; color: #475569">Automated checks run on upload. Nothing goes live until a reviewer approves it. Select an item to review.</p>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; font-size: 14px">
+<thead><tr>
+<th scope="col" style="width: 27%">Item</th>
+<th scope="col" style="width: 11%">Type</th>
+<th scope="col" style="width: 15%">Source</th>
+<th scope="col" style="width: 11%">Submitted</th>
+<th scope="col" style="width: 12%">Automated checks</th>
+<th scope="col" style="width: 9%">Reviewer</th>
+<th scope="col" style="width: 15%">Status</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+<tr class="{{ r.trCls }}"><th scope="row" style="padding-top: 2px; padding-bottom: 2px"><button type="button" class="lnk" aria-pressed="{{ r.on }}" onClick="{{ r.pick }}">{{ r.name }}</button></th><td>{{ r.type }}</td><td>{{ r.src }}</td><td>{{ r.when }}</td><td><span class="{{ r.ckCls }}">{{ r.ck }}</span></td><td>{{ r.rev }}</td><td><span class="{{ r.stCls }}">{{ r.st }}</span></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="r-h" class="card" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start">
+<div>
+<div style="font-size: 12px; font-weight: 600; color: #1E3A8A">REVIEW · {{ sel.type }} · {{ sel.src }}</div>
+<h2 id="r-h" style="margin: 4px 0 0; font-size: 18px; font-weight: 700">{{ sel.name }}</h2>
+</div>
+<div role="status" style="font-size: 13px; color: #475569">Status: <span class="{{ sel.stCls }}">{{ sel.st }}</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 320px">
+<h3 style="margin: 0 0 8px; font-size: 14px; font-weight: 600">Script / headline text</h3>
+<p style="margin: 0; padding: 14px; background: #F8FAFC; border: 1px solid #E5E7EB; border-radius: 10px; font-size: 14px; line-height: 1.7"><sc-for list="{{ sel.seg }}" as="s" hint-placeholder-count="3"><span class="{{ s.c }}">{{ s.x }}</span></sc-for></p>
+<p style="margin: 8px 0 0; font-size: 12px; color: #475569">Highlighted: phrases flagged by the automated checks ({{ sel.nFlags }}).</p>
+</div>
+<div style="flex: 1 1 300px">
+<h3 style="margin: 0 0 8px; font-size: 14px; font-weight: 600">Automated checks</h3>
+<ul style="list-style: none; margin: 0; padding: 0; font-size: 13px">
+<sc-for list="{{ sel.checks }}" as="k" hint-placeholder-count="5">
+<li style="display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #E5E7EB"><span class="{{ k.cls }}" style="width: 36px; flex: none">{{ k.res }}</span><span><strong style="font-weight: 600">{{ k.name }}</strong><br><span style="color: #475569">{{ k.note }}</span></span></li>
+</sc-for>
+</ul>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" class="btn ok" onClick="{{ approve }}">Approve</button>
+<button type="button" class="btn" onClick="{{ changes }}">Request changes</button>
+<button type="button" class="btn bad" onClick="{{ block }}">Block</button>
+</div>
+</section>
+</div>
+<aside aria-label="Rules and sign-off" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 20px">
+<section aria-labelledby="sla-h" class="card">
+<h2 id="sla-h" class="kl" style="margin: 0">REVIEW SLA</h2>
+<div class="kv">Avg 6h to review</div>
+<div style="font-size: 13px; color: #475569; margin-top: 4px">Target 24h · 0 items over SLA · oldest waiting 18h (Google Search headline)</div>
+</section>
+<section aria-labelledby="bp-h" class="card">
+<h2 id="bp-h" style="margin: 0 0 4px; font-size: 17px; font-weight: 600">Banned phrases</h2>
+<p style="margin: 0; font-size: 13px; color: #475569">Block on sight in scripts, captions, headlines and briefs.</p>
+<div><span class="ph">free money<button type="button" aria-label="Remove free money">×</button></span><span class="ph">no credit check<button type="button" aria-label="Remove no credit check">×</button></span><span class="ph">guaranteed approval<button type="button" aria-label="Remove guaranteed approval">×</button></span><span class="ph">instant approval<button type="button" aria-label="Remove instant approval">×</button></span></div>
+<p style="margin: 14px 0 0; font-size: 13px; color: #475569">Urgency / pressure (flag for review)</p>
+<div><span class="ph">act now<button type="button" aria-label="Remove act now">×</button></span><span class="ph">don't wait<button type="button" aria-label="Remove don't wait">×</button></span><span class="ph">before it's too late<button type="button" aria-label="Remove before it's too late">×</button></span><span class="ph">right now<button type="button" aria-label="Remove right now">×</button></span></div>
+<p style="margin: 14px 0 0; font-size: 13px; color: #475569">Required: "no interest" must sit with "fixed 5% fee".</p>
+<div style="display: flex; gap: 8px; margin-top: 12px; align-items: flex-end">
+<label for="bp-add" style="flex: 1; font-size: 12px; font-weight: 600; color: #475569">Add phrase<input id="bp-add" type="text" placeholder="e.g. last chance" style="display: block; width: 100%; box-sizing: border-box; min-height: 44px; margin-top: 4px; border: 1px solid #CBD5E1; border-radius: 8px; padding: 0 10px; font: 400 14px Inter, sans-serif"></label>
+<button type="button" class="btn">Add</button>
+</div>
+</section>
+<section aria-labelledby="log-h" class="card">
+<h2 id="log-h" style="margin: 0 0 8px; font-size: 17px; font-weight: 600">Sign-off log</h2>
+<ul style="list-style: none; margin: 0; padding: 0; font-size: 13px">
+<sc-for list="{{ log }}" as="l" hint-placeholder-count="4">
+<li style="padding: 8px 0; border-bottom: 1px solid #E5E7EB"><strong style="font-weight: 600">{{ l.who }}</strong> {{ l.what }}<br><span style="color: #475569">{{ l.when }}</span></li>
+</sc-for>
+</ul>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+constructor(props){ super(props); this.state = { sel: 'i2', st: {}, log: [
+{ who: 'M. Rossi', what: 'approved "Shift\'s done, pay\'s not" (image)', when: '11 Dec, 4:02pm' },
+{ who: 'A. Ng', what: 'requested changes on "Cash in minutes" v3', when: '12 Dec, 3:40pm' },
+{ who: 'M. Rossi', what: 'blocked "Free money before payday" (AI brief)', when: '10 Dec, 3:22pm' },
+{ who: 'A. Ng', what: 'approved "Get paid before payday" (headline)', when: '2 Dec, 1:05pm' }] }; }
+renderVals() {
+const CK = ['Fee wording: "fixed 5% fee" with any "no interest"', 'No banned phrases', 'No urgency or pressure language', 'Age 18+ targeting only', 'Claims match the target market'];
+const D = [
+['i1', '"Rent\'s due Thursday" v2 cut', 'UGC video', 'Influee · Creator 07', '14 Dec 9:10am', 'A. Ng', 'Awaiting review', "Rent's due Thursday. Pay's Friday. Shift done, rent out Thursday, pay lands Friday. A$400 of my earned pay now, a fixed 5% fee, no interest, repaid on payday.", [], {}],
+['i2', 'Aged-care night-shift brief', 'AI brief', 'AI draft', '14 Dec 7:45am', 'A. Ng', 'Awaiting review', "Hook: \"Car's dead and payday is a week away.\" Show the worker leaving a night shift. Line: \"Don't wait – get cash before it's too late.\" End card: no interest, download the app. Audience: 18–54, aged-care job titles.", ["Don't wait", "before it's too late", 'no interest'], { 0: '"No interest" shown without "fixed 5% fee"', 2: 'Pressure: "Don\'t wait", "before it\'s too late"' }],
+['i3', '"Instant approval, cash today"', 'Search headline', 'Agency', '13 Dec 4:20pm', 'M. Rossi', 'Awaiting review', 'Instant approval, cash today | No credit check pay advance | Apply in 2 minutes', ['Instant approval', 'No credit check'], { 0: 'No fee wording in any headline', 1: 'Banned: "instant approval", "no credit check"' }],
+['i4', '"Cash in minutes" v3', 'UGC video', 'Influee · Creator 05', '12 Dec 11:05am', 'A. Ng', 'Changes requested', "Cash in minutes. Need money right now? Tap, connect your bank, and it's yours. No interest, ever.", ['right now', 'No interest'], { 0: '"No interest" shown without "fixed 5% fee"', 2: 'Pressure: "right now"' }],
+['i5', '"Shift\'s done, pay\'s not"', 'Image', 'Agency', '11 Dec 2:30pm', 'M. Rossi', 'Approved', "Shift's done. Pay's not. Get part of your earned pay now – fixed 5% fee, repaid on payday.", [], {}],
+['i6', '"Get paid before payday"', 'Search headline', 'AI draft', '2 Dec 10:12am', 'A. Ng', 'Approved', 'Get paid before payday | Fixed 5% fee. No interest. | Up to A$400 of earned pay', [], {}],
+['i7', '"Payday maths, teacher aide edition"', 'UGC video', 'Influee · Creator 12', '13 Dec 6:40pm', 'Unassigned', 'Awaiting review', 'Payday maths, teacher aide edition. Between Centrelink and uni fees every dollar counts – a fixed 5% fee beats my credit card.', ['Centrelink', 'uni fees'], { 4: 'Mentions benefits and study – outside the target market' }],
+['i8', '"Free money before payday"', 'AI brief', 'AI draft', '10 Dec 3:00pm', 'M. Rossi', 'Blocked', 'Hook: "Free money before payday!" Targeting: ages 16–24, TikTok. CTA: "Guaranteed approval – grab it now."', ['Free money', '16–24', 'Guaranteed approval', 'grab it now'], { 0: 'No fee wording', 1: 'Banned: "free money", "guaranteed approval"', 2: 'Pressure: "grab it now"', 3: 'Targets ages 16–24 – includes under-18s' }]
+];
+const s = this.state;
+const SC = { 'Awaiting review': 'v s-aw', 'Changes requested': 'v s-ch', Approved: 'v s-ok', Blocked: 'v s-bl' };
+const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const rows = D.map(([id, name, type, src, when, rev, st0, text, flags, fails]) => {
+  const st = s.st[id] || st0, nf = Object.keys(fails).length;
+  const seg = flags.length ? text.split(new RegExp('(' + flags.map(esc).join('|') + ')', 'i')).filter(x => x).map(x => ({ x, c: flags.some(f => f.toLowerCase() === x.toLowerCase()) ? 'hl' : '' })) : [{ x: text, c: '' }];
+  return { id, name, type, src, when, rev, st, stCls: SC[st], seg, nFlags: flags.length ? flags.length + ' phrase' + (flags.length > 1 ? 's' : '') : 'none',
+    ck: nf ? nf + ' of 5 failed' : '5 of 5 passed', ckCls: nf ? 'ck-bad' : 'ck-ok',
+    checks: CK.map((n, i) => ({ name: n, res: fails[i] ? 'Fail' : 'Pass', cls: fails[i] ? 'ck-bad' : 'ck-ok', note: fails[i] || 'Passed' })),
+    on: s.sel === id, trCls: s.sel === id ? 'sel' : '', pick: () => this.setState({ sel: id }) };
+});
+const sel = rows.find(r => r.id === s.sel) || rows[0];
+const act = (st, verb) => () => this.setState({ st: { ...s.st, [sel.id]: st }, log: [{ who: 'You', what: verb + ' ' + sel.name + ' (' + sel.type + ')', when: 'Just now' }, ...s.log] });
+const count = st => rows.filter(r => r.st === st).length;
+return {
+  rows, sel, log: s.log,
+  n: { aw: count('Awaiting review'), ch: count('Changes requested'), ok: count('Approved'), bl: count('Blocked') },
+  approve: act('Approved', 'approved'), changes: act('Changes requested', 'requested changes on'), block: act('Blocked', 'blocked')
+};
+}
+}
+</script>
+</body>
+</html>

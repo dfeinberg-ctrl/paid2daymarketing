@@ -1,0 +1,21 @@
+name: paid2day
+version: "0.1.0"
+config-version: 2
+profile: paid2day
+
+model-paths: ["models"]
+test-paths: ["tests/dbt"]
+macro-paths: ["macros"]
+# seed-paths for fixtures/ is decided in step 2.
+
+target-path: target
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  paid2day:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
