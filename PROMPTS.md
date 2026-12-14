@@ -9,7 +9,7 @@ Steps 0–3 need **no API access**, so you can start today while the Google, Met
 - [x] **0. Set up the repo**
   > Read CLAUDE.md and everything in docs/. Then set up the repo: the folder layout in CLAUDE.md, a Python 3.12 project for connectors (uv), dbt-core with the BigQuery adapter, pre-commit with secret scanning, a .gitignore that covers .env, and docs/CHANGELOG.md. Plan first, then build. Don't connect to anything.
 
-- [ ] **1. Fake data that matches the mockup**
+- [x] **1. Fake data that matches the mockup**
   > Create fixtures/ with fake but realistic data for one month that reproduces the mockup's Base case: 7 paid channels with the spend, downloads, sign-ups and funded numbers in docs/mockup/Main.dc.html and Ads.dc.html; the funnel counts in Funnel.dc.html; a loan ledger of 1,875 funded borrowers with repeat advances, fees and arrears; masked borrower IDs; persona fields (age band, SA4 region, ANZSCO occupation group, employer industry, pay cycle); and organic sources from docs/03-seo-organic.md (Search Console queries, GA4 sessions, App Store and Play installs by source). No real people. Plan the tables and columns first.
 
 - [ ] **2. The data model (dbt)**
