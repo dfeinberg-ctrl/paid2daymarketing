@@ -19,7 +19,9 @@ Newest first. One entry per PROMPTS.md step: what was built, what was tested, wh
 
 **Left**
 - Build the three Looker Studio pages from `docs/looker-studio.md` (needs David signed in to Google) and check them against the expected figures. Tick step 3 in PROMPTS.md after that.
-- 90-day return per A$1 shows A$0.23 against the mockup's A$0.88. Ours is net value at the placeholder rates; send the real credit loss, funding cost and payment fee rates.
+- 90-day return per A$1 shows A$0.23 against the mockup's A$0.88. Ours is net value at the placeholder rates, and the 90-day window doesn't wait for borrowers to reach 90 days, so it is really a return over 28 days or less (review M3). Send the real credit loss, funding cost and payment fee rates.
+- Independent review of steps 1–3 found 4 must-fix issues before real data (spend double-counted on ad edits, borrowers double-counted across devices, the 90-day window, BigQuery syntax): `docs/plans/review-steps-1-3.md`. Not fixed yet; they wait for David's go-ahead.
+- Draft plans for steps 4–7 written for review: `docs/plans/`.
 - Decide on Looker Studio data location before real data: it can't be pinned to Sydney.
 - Brand search trend against paid spend waits for real Search Console data (step 5).
 
