@@ -5,8 +5,6 @@ profile: paid2day
 
 model-paths: ["models"]
 test-paths: ["tests/dbt"]
-macro-paths: ["macros"]
-# seed-paths for fixtures/ is decided in step 2.
 
 target-path: target
 clean-targets: ["target", "dbt_packages"]
@@ -19,3 +17,20 @@ models:
       +materialized: ephemeral
     marts:
       +materialized: table
+
+vars:
+  # PLACEHOLDERS until David confirms the real rates (CLAUDE.md rule 8: value = expected net revenue).
+  ecl_rate: 0.02              # expected credit loss, share of amount advanced
+  funding_cost_apr: 0.09      # cost of funds, a year, for the days an advance is outstanding
+  payment_fee_per_advance: 0.60  # A$, disbursement plus collection
+  # From the funnel model / mockup.
+  media_cac_allowance: 59.67     # A$, media cost per funded target
+  fixed_cost_per_funded: 5.33     # A$, all-in CAC minus media allowance (A$65 - A$59.67)
+  # shortcut: assumed monthly fees per funded borrower (A$140 a year / 12, Retention mockup)
+  # until 3+ months of cohort data exist; then derive it from mart_retention.
+  monthly_fees_per_funded: 11.67
+  brand_terms: ["paid2day", "paid 2 day", "paytime"]
+  # Search Console queries naming a kind of worker count as "persona" queries.
+  persona_terms: ["nurse", "teacher", "aged care", "carer", "tradie", "driver", "hospitality", "retail"]
+  persona_min_show: 30       # rule 2: hide groups under 30 funded borrowers
+  persona_min_recommend: 50  # rule 2: no recommendation under 50

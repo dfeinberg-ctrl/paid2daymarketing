@@ -14,7 +14,8 @@ curl -LsSf https://astral.sh/uv/install.sh | sh   # once; puts uv in ~/.local/bi
 uv sync                                            # Python 3.12, dbt, pre-commit, tests
 uv run pre-commit install                          # secret scanning on every commit
 uv run pytest
-DBT_PROFILES_DIR=. uv run dbt parse                # checks the dbt project without connecting
+uv run python -m fixtures.generate                 # fake data into fixtures/ (git-ignored)
+DBT_PROFILES_DIR=. uv run dbt build                # all models + tests on DuckDB; never connects
 ```
 
 ## Account checklist (start the slow ones today)

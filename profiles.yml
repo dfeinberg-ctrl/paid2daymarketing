@@ -1,8 +1,13 @@
 # dbt profile. Env vars only: no credentials stored here. Use with DBT_PROFILES_DIR=.
 # Auth is your own gcloud login (method: oauth). Data stays in Sydney.
 paid2day:
-  target: dev
+  # Default is local: DuckDB on fake fixtures, never connects anywhere. Use --target dev for BigQuery.
+  target: local
   outputs:
+    local:
+      type: duckdb
+      path: target/p2d_local.duckdb
+      threads: 4
     dev:
       type: bigquery
       method: oauth

@@ -15,6 +15,7 @@ dev = [
 dbt = [
     "dbt-core>=1.12,<1.13",
     "dbt-bigquery>=1.12,<1.13",
+    "dbt-duckdb>=1.10",
 ]
 
 [build-system]

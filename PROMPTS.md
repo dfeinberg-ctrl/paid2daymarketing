@@ -12,7 +12,7 @@ Steps 0–3 need **no API access**, so you can start today while the Google, Met
 - [x] **1. Fake data that matches the mockup**
   > Create fixtures/ with fake but realistic data for one month that reproduces the mockup's Base case: 7 paid channels with the spend, downloads, sign-ups and funded numbers in docs/mockup/Main.dc.html and Ads.dc.html; the funnel counts in Funnel.dc.html; a loan ledger of 1,875 funded borrowers with repeat advances, fees and arrears; masked borrower IDs; persona fields (age band, SA4 region, ANZSCO occupation group, employer industry, pay cycle); and organic sources from docs/03-seo-organic.md (Search Console queries, GA4 sessions, App Store and Play installs by source). No real people. Plan the tables and columns first.
 
-- [ ] **2. The data model (dbt)**
+- [x] **2. The data model (dbt)**
   > Build the dbt models on the fixtures: staging per source, then marts for the Money view, Funnel, Cohort payback, Ads & keywords, Retention, Personas (with the under-30 hiding rule) and the three organic marts in docs/03-seo-organic.md. Value each funded borrower by expected net revenue (CLAUDE.md rule 8). Add dbt tests: totals reconcile to the fixtures, no personal fields in any mart, persona cells under 30 hidden. Plan first.
 
 - [ ] **3. First screens on fake data**

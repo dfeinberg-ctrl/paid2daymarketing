@@ -2,6 +2,39 @@
 
 Newest first. One entry per PROMPTS.md step: what was built, what was tested, what's left.
 
+## 2026-12-14 · Step 2: the data model (dbt)
+
+**Built**
+- `dbt-duckdb` and a `local` target, now the default: `dbt build` runs on the fixture CSVs in a local DuckDB file (`target/p2d_local.duckdb`) and never connects anywhere. `--target dev` is BigQuery.
+- Sources (`models/staging/_sources.yml`) name the real landing tables; on DuckDB each points at its fixture CSV. Steps 5–7 repoint the schemas; staging SQL stays the same.
+- 20 staging models: rename, cast, micros to dollars, channel keys. Only tables a mart uses.
+- 4 intermediate models: `int_ad_performance_daily` (all paid channels, one shape, no double counting), `int_attribution` (one row per device, stage dates), `int_advance_value` (each advance at expected net revenue), `int_borrowers` (persona fields, channel, value, rule 6 exclusion flag).
+- 11 marts: `mart_money_view`, `mart_funnel`, `mart_cohort_payback`, `mart_retention`, `mart_ads`, `mart_keywords`, `mart_search_terms`, `mart_personas`, `mart_organic_daily`, `mart_seo_pages`, `mart_blended_cac`.
+- Value (rule 8): fee − expected credit loss − funding cost − payment fees, with rates as vars in `dbt_project.yml`. Returns and payback use net value; fees are shown next to them.
+- Personas (rule 2): groups under 30 funded borrowers show no figures (`is_hidden`); `can_recommend` needs 50+. Arrears and hardship by channel (money view) and persona (rule 6).
+
+**Tested**
+- `uv run pytest`: 41 pass in about 7 seconds. `tests/test_dbt_build.py` regenerates the fixtures and runs `dbt build --target local`.
+- `dbt build`: 47 models and tests pass. Paid channels match Main.dc.html exactly (spend, downloads, signed up, funded, fees). Funnel stages match Funnel.dc.html. Marts add back to staging (spend, fees, funded, organic installs and funded, SEO clicks, ads and keyword spend). No mart has a personal field or a borrower, device or user ID. Every borrower ID is `P2D-#####`. No hidden persona group shows a figure.
+- Checked that the tests fail when they should: a planted `phone_mobile` column failed the personal-field test. With the hiding threshold raised to 200, the hidden groups showed blanks and the persona test still passed.
+- The organic split recovers the fixtures' true installs per source exactly (600 SEO, 900 App Store search, 350 browse, 700 Play search, 250 explore, 150 referral, 150 direct).
+- `pre-commit run --all-files`: all pass.
+
+**Decisions and shortcuts**
+- **PLACEHOLDER value rates, to confirm with David:** expected credit loss 2% of amount, funding cost 9% a year, payment fees A$0.60 per advance. They make net value about half of fees, so every return and payback figure depends on them.
+- Payback uses an assumed A$11.67 monthly fees per borrower (Retention mockup) until cohorts are 3+ months old.
+- Organic sign-ups, funded and fees by source are a modelled split by install share (as `03-seo-organic.md` says). SEO pages split installs by GA4 store-badge clicks. Android SEO installs could be matched exactly by referrer; not done yet.
+- SQL uses dbt's cross-database macros so it should run on BigQuery, but it has not been compiled there yet (step 4). `assert_money_view_matches_mockup` uses DuckDB `values` syntax; it is fixture-only and goes when real data arrives.
+- Google Ads transfer tables carry a `_<customer_id>` suffix in real life; set identifiers in step 7.
+- Google Search RSAs are not in `mart_ads` (search is reported by keyword); Apple Search Ads search terms have no funded counts (Singular carries no ASA search term).
+- Dropped the redundant `macro-paths` line (step 0 review fix 2); `macros/` now holds `is_brand`.
+
+**Left**
+- David to confirm the three value rates.
+- Step 3: the first screens on these marts.
+- Step 0 review fix 1 (`uv run --env-file .env` for dbt) lands in step 4, when there is a real `.env`.
+- Push to the private GitHub repo when the URL is available.
+
 ## 2026-12-14 · Step 1: fake data that matches the mockup
 
 **Built**
@@ -41,8 +74,7 @@ Newest first. One entry per PROMPTS.md step: what was built, what was tested, wh
 - **Borrower IDs:** the ledger and Singular already use masked IDs. With real data, masking happens at staging (step 6).
 
 **Left**
-- Step 2: dbt models on these tables. It still needs a decision on the local engine (dbt-duckdb, or a BigQuery test dataset) to run the dbt tests without a live connection.
-- Two fixes from the step 0 review: load `.env` for dbt with `uv run --env-file .env`, and drop the redundant `macro-paths`.
+- Step 2: dbt models on these tables (done, see above).
 - Push to the private GitHub repo when the URL is available.
 
 ## 2026-12-14 · Step 0: repo setup

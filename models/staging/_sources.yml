@@ -1,0 +1,108 @@
+# Raw landing tables. On BigQuery (--target dev) these resolve to <project>.<schema>.<table>.
+# On DuckDB (--target local, the default) meta.external_location reads the fixture CSVs instead.
+# Step 5-7 swap: point each schema at the real dataset; staging SQL stays the same.
+version: 2
+
+sources:
+  - name: google_ads
+    description: Google Ads BigQuery Data Transfer.
+    # shortcut: real transfer tables carry a _<customer_id> suffix; set identifiers in step 7.
+    schema: google_ads
+    meta: {external_location: "fixtures/google_ads/{name}.csv"}
+    tables:
+      - name: ads_Campaign
+      - name: ads_Ad
+      - name: ads_AdBasicStats
+      - name: ads_Keyword
+      - name: ads_KeywordBasicStats
+      - name: ads_SearchQueryStats
+
+  - name: facebook_ads
+    description: Fivetran Facebook Ads connector.
+    schema: facebook_ads
+    meta: {external_location: "fixtures/facebook_ads/{name}.csv"}
+    tables:
+      - name: basic_ad
+      - name: ad_history
+
+  - name: tiktok_ads
+    description: Fivetran TikTok Ads connector.
+    schema: tiktok_ads
+    meta: {external_location: "fixtures/tiktok_ads/{name}.csv"}
+    tables:
+      - name: ad_report_daily
+      - name: ad_history
+
+  - name: snapchat_ads
+    description: Fivetran Snapchat Ads connector.
+    schema: snapchat_ads
+    meta: {external_location: "fixtures/snapchat_ads/{name}.csv"}
+    tables:
+      - name: ad_daily_report
+      - name: ad_history
+
+  - name: apple_search_ads
+    description: Fivetran Apple Search Ads connector.
+    schema: apple_search_ads
+    meta: {external_location: "fixtures/apple_search_ads/{name}.csv"}
+    tables:
+      - name: keyword_history
+      - name: keyword_report
+      - name: search_term_report
+
+  - name: affiliates
+    description: Monthly affiliate statement, uploaded by hand.
+    schema: affiliates
+    meta: {external_location: "fixtures/affiliates/{name}.csv"}
+    tables:
+      - name: monthly_upload
+
+  - name: singular
+    description: Singular attributed events (installs through first advance funded).
+    schema: singular
+    meta: {external_location: "fixtures/singular/{name}.csv"}
+    tables:
+      - name: attributed_events
+
+  - name: loan_ledger
+    description: Read-only daily export of the loan ledger. Borrower IDs already masked.
+    schema: loan_ledger
+    meta: {external_location: "fixtures/loan_ledger/{name}.csv"}
+    tables:
+      - name: borrowers
+      - name: advances
+
+  - name: search_console
+    description: Search Console bulk data export.
+    schema: searchconsole
+    meta: {external_location: "fixtures/search_console/{name}.csv"}
+    tables:
+      - name: searchdata_url_impression
+
+  - name: ga4
+    description: GA4 export. shortcut - flattened sessions; the real export is nested events (step 5).
+    schema: ga4
+    meta: {external_location: "fixtures/ga4/{name}.csv"}
+    tables:
+      - name: sessions
+
+  - name: app_store
+    description: App Store Connect Analytics Reports, App Downloads standard.
+    schema: app_store
+    meta: {external_location: "fixtures/app_store/{name}.csv"}
+    tables:
+      - name: app_downloads_standard
+
+  - name: google_play
+    description: Play Console monthly traffic-source CSVs, loaded from the pubsite bucket.
+    schema: google_play
+    tables:
+      - name: traffic_source
+        meta: {external_location: "fixtures/google_play/store_performance_*_traffic_source.csv"}
+
+  - name: seo_cost
+    description: Monthly SEO spend (content, agency, tools), entered by hand.
+    schema: seo_cost
+    meta: {external_location: "fixtures/seo_cost/{name}.csv"}
+    tables:
+      - name: monthly

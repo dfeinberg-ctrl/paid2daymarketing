@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: mart_money_view
+    description: One row per channel (paid and organic). Value = expected net revenue (rule 8).
+    columns:
+      - name: channel
+        data_tests: [unique, not_null]
+  - name: mart_funnel
+    description: Channel x stage, impressions to first advance funded.
+    columns:
+      - name: channel
+        data_tests: [not_null]
+      - name: stage
+        data_tests: [not_null]
+  - name: mart_cohort_payback
+    description: Funded month x channel. Window columns stay null until the cohort is old enough.
+  - name: mart_retention
+    description: Share of each cohort borrowing in each month after their first advance.
+  - name: mart_ads
+    description: One row per ad, Google App and social.
+    columns:
+      - name: ad_id
+        data_tests: [unique, not_null]
+  - name: mart_keywords
+    description: Google Search and Apple Search Ads keywords.
+    columns:
+      - name: keyword
+        data_tests: [not_null]
+  - name: mart_search_terms
+    description: Search terms per keyword. Funded known for Google Search only.
+  - name: mart_personas
+    description: >
+      Persona aggregates. Groups under 30 funded borrowers are hidden; under 50 not recommended.
+    columns:
+      - name: dimension
+        data_tests: [not_null]
+  - name: mart_organic_daily
+    description: Organic installs and modelled conversions by day and source.
+    columns:
+      - name: source
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [seo_web, app_store_search, app_store_browse, play_search,
+                         play_explore, referral, direct]
+  - name: mart_seo_pages
+    description: Landing page x query group, with modelled installs, funded and fees.
+  - name: mart_blended_cac
+    description: Paid and blended CAC by day.
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
