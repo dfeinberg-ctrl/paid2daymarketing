@@ -13,7 +13,8 @@ Newest first. One entry per PROMPTS.md step: what was built, what was tested, wh
 - Built and ran the app in Vercel mode: all screens return 200 with no errors. vitest passes all 28 tests against the snapshot.
 
 **Left**
-- Connect the Vercel project, turn on Vercel Authentication and check the live deployment.
+- **Done:** David created the Vercel project (root `app/web`) and turned on Vercel Authentication for all deployments. He checked that it builds, that the Money view shows A$106,048, and that a signed-out browser can't open it.
+- The Vercel connector can't reach the "dfeinberg-ctrl's projects" workspace (403 even after approval), so Claude can't read builds or logs yet. Reconnecting it with that workspace granted would fix it.
 
 ## 2026-12-15 · Web app on fake data (step 11 started early, David's go-ahead)
 
