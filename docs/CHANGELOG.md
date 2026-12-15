@@ -19,7 +19,9 @@ Newest first. One entry per PROMPTS.md step: what was built, what was tested, wh
 - vitest: 31 pass. tsc is clean and next build works. Creatives, Insights and Ads return 200 with no page errors.
 
 **Left**
-- David's consent before any ad text goes to Anthropic's API. Sign in with `ant auth login`, or put ANTHROPIC_API_KEY in `.env`; never paste it in chat. Also: who the real copy approver is (the placeholder is "Compliance reviewer").
+- **Done:** On 2026-12-15 David agreed to send ad text (never borrower data) to Anthropic's API. To run it on the Mac, sign in with `ant auth login` (or put ANTHROPIC_API_KEY in `.env`; never paste it in chat), then run: `python -m fixtures.generate` → `dbt build` → `python -m ai.tagging` → `dbt build` → `python -m ai.monday_report` → snapshot. Regenerating the fixtures overwrites the AI tags with fake ones.
+- The cloud session has a `paid2daymarketing` environment that allows api.anthropic.com, but it couldn't save a key, so the real Claude runs haven't happened yet.
+- Still open: who approves AI copy for real (the placeholder is "Compliance reviewer").
 - Meta ads carry no text in the fixtures, so the tagger has only the name. Real video tags need transcripts.
 - The app can't save tag corrections or approvals yet (step 11). Search terms to add or block aren't in the report yet.
 
