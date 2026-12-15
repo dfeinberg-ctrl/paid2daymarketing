@@ -1,3 +1,11 @@
+-- keyword_history holds one row per edit: join only the latest, or spend multiplies.
+with h as (
+    select
+        *,
+        row_number() over (partition by id order by modification_time desc) as version_rank
+    from {{ source('apple_search_ads', 'keyword_history') }}
+)
+
 select
     cast(r.id as {{ dbt.type_string() }}) as keyword_id,
     h.text as keyword,
@@ -8,4 +16,4 @@ select
     r.taps as clicks,
     r.new_downloads as downloads
 from {{ source('apple_search_ads', 'keyword_report') }} as r
-left join {{ source('apple_search_ads', 'keyword_history') }} as h on r.id = h.id
+left join h on r.id = h.id and h.version_rank = 1

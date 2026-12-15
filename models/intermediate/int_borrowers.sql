@@ -28,11 +28,12 @@ select
     v.advances,
     v.fees,
     v.net_value,
-    v.fees_90d,
-    v.net_value_90d,
+    -- Null until the borrower has had a full 90 days, so recent cohorts don't read as low return.
+    case when {{ is_90d_mature('b.funded_on') }} then v.fees_90d end as fees_90d,
+    case when {{ is_90d_mature('b.funded_on') }} then v.net_value_90d end as net_value_90d,
     v.has_arrears,
     -- Rule 6: never target or win back these borrowers.
     b.is_hardship or v.max_consecutive_advances >= 3 as is_excluded_from_marketing
 from {{ ref('stg_loan_ledger__borrowers') }} as b
 inner join v on b.borrower_id = v.borrower_id
-left join {{ ref('int_attribution') }} as t on b.borrower_id = t.borrower_id
+left join {{ ref('int_borrower_attribution') }} as t on b.borrower_id = t.borrower_id

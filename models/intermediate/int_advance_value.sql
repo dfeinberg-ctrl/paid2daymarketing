@@ -23,4 +23,4 @@ select
     a.consecutive_advance_n
 from {{ ref('stg_loan_ledger__advances') }} as a
 inner join {{ ref('stg_loan_ledger__borrowers') }} as b on a.borrower_id = b.borrower_id
-left join {{ ref('int_attribution') }} as t on a.borrower_id = t.borrower_id
+left join {{ ref('int_borrower_attribution') }} as t on a.borrower_id = t.borrower_id

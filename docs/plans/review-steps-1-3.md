@@ -23,6 +23,8 @@ The privacy rules mostly hold. No mart has a borrower ID or a personal field, an
 
 ## Must-fix before real data
 
+**Status (15 Dec): M1–M4 fixed. See the 15 Dec entry in `docs/CHANGELOG.md`. Not yet compiled on BigQuery.**
+
 ### M1. Ad spend multiplies when an ad, keyword or campaign changes
 - **Where:** `models/staging/stg_tiktok__ad_stats.sql:11`, `stg_snapchat__ad_stats.sql:9`, `stg_apple_search_ads__keyword_stats.sql:11`, `models/intermediate/int_ad_performance_daily.sql:12-13, 25-26`, `models/marts/mart_search_terms.sql:7`.
 - **What's wrong:** Daily spend is joined to "history" tables (Fivetran `ad_history`, `keyword_history`) and to the Google Ads transfer tables `ads_Campaign`, `ads_Ad` and `ads_Keyword`. In real life these hold one row per *version* of an ad. Google's tables hold one row per day, every day. The join repeats each day's spend once for every version.

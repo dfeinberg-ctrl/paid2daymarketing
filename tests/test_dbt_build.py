@@ -46,3 +46,15 @@ def test_dbt_build_passes_on_fixtures():
         .fetchone()
     )
     assert (spend, funded, fees) == (106048, 1875, 48750)
+    # The organic split is modelled, so totals can't catch a skewed split: pin SEO cost per
+    # SEO-funded borrower on the fixtures (docs/looker-studio.md). Re-baseline with real data.
+    organic = next(p for p in paths if p.stem == "mart_organic_daily")
+    (seo_cac,) = (
+        duckdb.connect()
+        .execute(
+            "select round(sum(cost) / sum(funded), 2) from read_csv(?) where source = 'seo_web'",
+            [str(organic)],
+        )
+        .fetchone()
+    )
+    assert seo_cac == 71.89

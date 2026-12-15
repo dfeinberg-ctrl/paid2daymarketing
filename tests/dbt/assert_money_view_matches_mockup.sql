@@ -1,15 +1,15 @@
 -- Paid channels reconcile to docs/mockup/Main.dc.html (spend, downloads, signed up, funded, fees).
 -- Fixture-only: delete or re-baseline when real data replaces the fixtures.
 with expected as (
-    select * from (values
-        ('apple_search_ads', 7423, 1361, 844, 276, 7176),
-        ('google_app', 15907, 3608, 1615, 382, 9932),
-        ('meta', 44541, 4521, 2613, 797, 20722),
-        ('tiktok', 8484, 833, 444, 125, 3250),
-        ('snapchat', 8484, 902, 451, 119, 3094),
-        ('affiliates', 5302, 215, 142, 49, 1274),
-        ('google_search', 15907, 577, 373, 127, 3302)
-    ) as t (channel, spend, downloads, signed_up, funded, fees)
+    -- union all rather than VALUES, which BigQuery doesn't support.
+    select 'apple_search_ads' as channel, 7423 as spend, 1361 as downloads, 844 as signed_up,
+        276 as funded, 7176 as fees
+    union all select 'google_app', 15907, 3608, 1615, 382, 9932
+    union all select 'meta', 44541, 4521, 2613, 797, 20722
+    union all select 'tiktok', 8484, 833, 444, 125, 3250
+    union all select 'snapchat', 8484, 902, 451, 119, 3094
+    union all select 'affiliates', 5302, 215, 142, 49, 1274
+    union all select 'google_search', 15907, 577, 373, 127, 3302
 ),
 
 m as (

@@ -15,7 +15,7 @@ conv as (
 value as (
     select t.channel, t.keyword, sum(b.fees) as fees, sum(b.net_value) as net_value
     from {{ ref('int_borrowers') }} as b
-    inner join {{ ref('int_attribution') }} as t on b.borrower_id = t.borrower_id
+    inner join {{ ref('int_borrower_attribution') }} as t on b.borrower_id = t.borrower_id
     where t.keyword is not null group by 1, 2
 )
 

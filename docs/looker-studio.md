@@ -19,14 +19,14 @@ This writes five CSVs: `mart_money_view`, `mart_funnel`, `mart_organic_daily`, `
 In Looker Studio, go to **Create → Data source → File Upload** and upload each CSV as its own data source, named after the file. Check these field types:
 - `date_day`: Date (YYYYMMDD). Set the report's default date range to *Custom: 1–30 Nov 2026*.
 - Money columns (`spend`, `fees*`, `net_value*`, `cost`, `seo_cost`, `paid_spend`): Currency (AUD).
-- `is_paid`: Boolean.
+- `is_paid`, `is_90d_mature`: Boolean.
 
 Add these **calculated fields**. Ratios are computed here, never summed. The marts hold plain totals only.
 
 | Data source | Field | Formula |
 |---|---|---|
 | mart_money_view | Cost per funded | `SUM(spend) / SUM(funded)` |
-| mart_money_view | 90-day return per A$1 | `SUM(net_value_90d) / SUM(spend)` (net value, rule 8) |
+| mart_money_view | 90-day return per A$1 | `SUM(net_value_90d) / SUM(CASE WHEN is_90d_mature THEN spend END)` (net value, rule 8; only days 90+ days old) |
 | mart_money_view | Payback months | `SUM(spend) / SUM(funded) / 11.67` |
 | mart_money_view | Status | `CASE WHEN SUM(spend)/SUM(funded) <= 59.67 THEN "Within" WHEN SUM(spend)/SUM(funded) <= 59.67*1.25 THEN "Up to 25% over" ELSE "Over" END` |
 | mart_funnel | Step rate | `SUM(people) / SUM(previous_stage_people)` |
@@ -45,7 +45,7 @@ The 11.67 and 59.67 figures are `monthly_fees_per_funded` and `media_cac_allowan
 - **Bar chart:** Cost per funded by `channel_name` (filter `is_paid = true`), with a reference line at 59.67 labelled "Media allowance".
 - **Scorecard:** Blended CAC, from mart_blended_cac.
 
-**Expected on the fake data:** A$106,048 spend, 1,875 funded, A$56.56 cost per funded, A$48,750 fees, 4.8 months payback, blended CAC A$48.69. Channel rows match Main.dc.html. Return per A$1 is **A$0.23**, not the mockup's A$0.88. Two reasons: ours is net value at the placeholder loss, funding and fee rates, and it isn't yet a true 90-day figure. Borrowers funded late in the month have had only days, not 90, so it understates (see `docs/plans/review-steps-1-3.md`, M3).
+**Expected on the fake data:** A$106,048 spend, 1,875 funded, A$56.56 cost per funded, A$48,750 fees, 4.8 months payback, blended CAC A$48.69. Channel rows match Main.dc.html. Return per A$1 shows **null** ("not yet"): with one month of data no borrower is 90 days old. Set the field's "Missing data" display to *not yet*.
 
 ## 4. Page: Funnel
 

@@ -21,7 +21,9 @@ singular as (
         sum(case when channel = 'organic' then 1 else 0 end) as organic,
         sum(case when channel = 'apple_search_ads' then 1 else 0 end) as asa,
         sum(case when channel in ('google_search', 'affiliates') then 1 else 0 end) as paid_web
-    from {{ ref('int_attribution') }} group by 1
+    from {{ ref('int_attribution') }}
+    where install_on is not null  -- a sign-in on a second phone is not an install
+    group by 1
 ),
 
 ga4 as (

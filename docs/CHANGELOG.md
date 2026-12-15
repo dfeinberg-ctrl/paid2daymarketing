@@ -2,6 +2,26 @@
 
 Newest first. One entry per PROMPTS.md step: what was built, what was tested, what's left.
 
+## 2026-12-15 · Fixes: the review's four must-fix bugs
+
+**Fixed** (`docs/plans/review-steps-1-3.md`, M1–M4)
+- **M1, spend counted twice.** Staging now keeps only the latest version of each ad or keyword: `_DATA_DATE = _LATEST_DATE` for the Google Ads transfer tables, and the newest `updated_at` / `modification_time` for the Fivetran history tables (TikTok, Snapchat, Apple Search Ads).
+- **M2, a borrower with two phones counted twice.** New `int_borrower_attribution`: one row per borrower, from the device that reached first advance funded. Every ledger join uses it. The organic install split now counts only devices with an install, because a sign-in on a second phone isn't an install.
+- **M3, "90-day" value that wasn't 90 days.** 90-day fees and net value are null until a borrower is 90 days past funding (as of the latest advance in the ledger). The money view has an `is_90d_mature` flag, and return per A$1 divides by spend on mature days only. With one month of fake data, every 90-day figure now reads "not yet". Ads return works the same way.
+- **M4, BigQuery syntax.** `union distinct` instead of a plain `union`, the day counter cast to an integer, and the mockup test's `values` list rewritten as `union all`.
+
+**Fake data now includes the cases that hide these bugs:** an older version of one TikTok ad, one Snapchat ad and one Apple keyword; two daily snapshots of the Google Ads campaign, ad and keyword tables; and 52 funded borrowers who sign in on a second phone. Against this data the old code failed the mockup check on all 7 channels.
+
+**Tested**
+- `dbt build`: 55 pass. New: one attribution row per borrower; 90-day value null until mature.
+- `pytest`: 41 pass. The export test now also pins SEO cost per funded at A$71.89, which catches a skewed organic split that the totals can't.
+- Each new check was confirmed to fail on the old code.
+
+**Left**
+- BigQuery syntax is fixed but not yet compiled on BigQuery. That's the first check in step 4.
+- With a single month of data, no fake borrower reaches 90 days, so the case where a borrower is old enough and does get a value isn't tested yet. It needs a second fixture month or a cohort test.
+- The review's should-fix items (S1–S7) are still open.
+
 ## 2026-12-14 · Step 3: first screens on fake data (data side done; Looker pages still to build)
 
 **Built**
@@ -19,8 +39,8 @@ Newest first. One entry per PROMPTS.md step: what was built, what was tested, wh
 
 **Left**
 - Build the three Looker Studio pages from `docs/looker-studio.md` (needs David signed in to Google) and check them against the expected figures. Tick step 3 in PROMPTS.md after that.
-- 90-day return per A$1 shows A$0.23 against the mockup's A$0.88. Ours is net value at the placeholder rates, and the 90-day window doesn't wait for borrowers to reach 90 days, so it is really a return over 28 days or less (review M3). Send the real credit loss, funding cost and payment fee rates.
-- Independent review of steps 1–3 found 4 must-fix issues before real data (spend double-counted on ad edits, borrowers double-counted across devices, the 90-day window, BigQuery syntax): `docs/plans/review-steps-1-3.md`. Not fixed yet; they wait for David's go-ahead.
+- 90-day return per A$1 showed A$0.23; it was really a return over 28 days or less (review M3, fixed 15 Dec: it now reads "not yet" until borrowers are 90 days old). Send the real credit loss, funding cost and payment fee rates.
+- Independent review of steps 1–3 found 4 must-fix issues before real data (spend double-counted on ad edits, borrowers double-counted across devices, the 90-day window, BigQuery syntax): `docs/plans/review-steps-1-3.md`. Fixed 15 Dec (see above).
 - Draft plans for steps 4–7 written for review: `docs/plans/`.
 - Decide on Looker Studio data location before real data: it can't be pinned to Sydney.
 - Brand search trend against paid spend waits for real Search Console data (step 5).

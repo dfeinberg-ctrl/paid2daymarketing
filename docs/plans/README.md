@@ -20,12 +20,11 @@ These are in code that's already built. The fake data is too tidy to show them, 
 3. **The "90-day return" isn't 90 days.** It counts every borrower, including ones funded yesterday. The A$0.23 return per A$1 is really a return over 28 days or less.
 4. **Some SQL won't run on BigQuery.** A plain `union` and a `values` list both need rewriting before step 4.
 
-I checked 1–4 against the code and data. The fixes change how money is counted, so I haven't made them without your go-ahead. They come to about half a day, plus fake-data cases that would have caught each one.
+**Fixed 15 Dec** after your go-ahead, with fake-data cases that catch each one (`docs/CHANGELOG.md`).
 
 ## Decisions only you can make
 
 **Now**
-- Fix the review's must-fix items before step 4? (Recommended: yes.)
 - Real rates for credit loss, funding cost and payment fees. Every return and payback figure depends on them.
 - Should payback use fees (4.8 months, the CLAUDE.md definition) or net value (about 9.6 months at the placeholder rates)? Rule 8 points to net value.
 

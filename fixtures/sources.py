@@ -10,6 +10,7 @@ import random
 import uuid
 import zlib
 from collections import Counter
+from datetime import timedelta
 
 from fixtures.generate import (
     AS_OF,
@@ -175,14 +176,28 @@ def google_ads(rng, search: Channel, app: Channel) -> dict:
         for cid, d in days
     ]
     return {
-        "google_ads/ads_Campaign": camp_rows,
+        "google_ads/ads_Campaign": _daily_snapshots(camp_rows),
         "google_ads/ads_CampaignBasicStats": campaign_stats,
-        "google_ads/ads_Ad": ads,
+        "google_ads/ads_Ad": _daily_snapshots(ads),
         "google_ads/ads_AdBasicStats": ad_stats,
-        "google_ads/ads_Keyword": kws,
+        "google_ads/ads_Keyword": _daily_snapshots(kws),
         "google_ads/ads_KeywordBasicStats": kw_stats,
         "google_ads/ads_SearchQueryStats": terms,
     }
+
+
+def _daily_snapshots(rows: list[dict]) -> list[dict]:
+    """The Google Ads transfer re-writes dimension tables every day; _LATEST_DATE marks the
+    newest copy. Two days are enough to break any join that doesn't filter to the latest."""
+    days = ("2026-11-29", "2026-11-30")
+    return [{**r, "_DATA_DATE": d, "_LATEST_DATE": days[-1]} for d in days for r in rows]
+
+
+def _older_version(rows: list[dict], at_key: str, at: str, name_key: str) -> list[dict]:
+    """Fivetran history tables keep one row per edit. Prepend an older version of the first
+    row, renamed, so any join that doesn't pick the latest version double counts spend."""
+    old = {**rows[0], at_key: at, name_key: f"{rows[0][name_key]} (old)"}
+    return [old, *rows]
 
 
 def _search_terms(rng, u: Unit, cid, ad_group_id, aid, crit_id) -> list[dict]:
@@ -288,7 +303,12 @@ def tiktok(rng, c: Channel) -> dict:
                     "clicks": clicks,
                 }
             )
-    return {"tiktok_ads/ad_report_daily": report, "tiktok_ads/ad_history": ads}
+    return {
+        "tiktok_ads/ad_report_daily": report,
+        "tiktok_ads/ad_history": _older_version(
+            ads, "updated_at", "2026-10-20 09:00:00", "ad_name"
+        ),
+    }
 
 
 def snapchat(rng, c: Channel) -> dict:
@@ -299,6 +319,7 @@ def snapchat(rng, c: Channel) -> dict:
         ads.append(
             {
                 "id": aid,
+                "updated_at": "2026-10-28 09:00:00",
                 "name": u.name,
                 "creative_id": creative_id,
                 "ad_squad_id": _snap_uuid("squad"),
@@ -325,7 +346,7 @@ def snapchat(rng, c: Channel) -> dict:
             )
     return {
         "snapchat_ads/ad_daily_report": report,
-        "snapchat_ads/ad_history": ads,
+        "snapchat_ads/ad_history": _older_version(ads, "updated_at", "2026-10-20 09:00:00", "name"),
         "snapchat_ads/creative_history": creatives,
     }
 
@@ -344,6 +365,7 @@ def apple_search_ads(rng, c: Channel) -> dict:
         keywords.append(
             {
                 "id": kw_id,
+                "modification_time": "2026-10-28T09:00:00.000",
                 "text": u.name,
                 "match_type": u.match_type,
                 "ad_group_id": "1500000001",
@@ -376,7 +398,9 @@ def apple_search_ads(rng, c: Channel) -> dict:
                 }
             )
     return {
-        "apple_search_ads/keyword_history": keywords,
+        "apple_search_ads/keyword_history": _older_version(
+            keywords, "modification_time", "2026-10-20T09:00:00.000", "text"
+        ),
         "apple_search_ads/keyword_report": report,
         "apple_search_ads/search_term_report": terms,
     }
@@ -450,7 +474,31 @@ def singular(rng, people: list[Person]) -> dict:
                     else "",
                 }
             )
+        if len(p.times) == len(EVENT_NAMES) and zlib.crc32(p.device_id.encode()) % 40 == 0:
+            rows.append(_second_phone(p))
     return {"singular/attributed_events": rows}
+
+
+def _second_phone(p: Person) -> dict:
+    """A funded borrower who later signs in on a new phone: a second device with the same
+    borrower ID, so ledger joins must pick one device per borrower.
+    shortcut: "login" is our event name; check the app's real event names in step 6."""
+    return {
+        "event_utc_timestamp": (p.times[-1] + timedelta(days=1)).isoformat(timespec="seconds"),
+        "event_name": "login",
+        "device_id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"second-phone/{p.device_id}")),
+        "custom_user_id": p.user_id,
+        "platform": p.platform,
+        "partner_name": "Organic",
+        "campaign_name": "",
+        "ad_id": "",
+        "ad_name": "",
+        "keyword": "",
+        "search_term": "",
+        "is_organic": True,
+        "is_modelled": False,
+        "referrer": "",
+    }
 
 
 def _campaign_name(p: Person) -> str:

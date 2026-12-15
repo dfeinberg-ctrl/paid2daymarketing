@@ -39,11 +39,15 @@ select
     c.channel_name,
     c.sort_order,
     c.is_paid,
+    -- 90-day value is null on days less than 90 days old; return per A$1 uses spend on mature days only.
+    {{ is_90d_mature('f.date_day') }} as is_90d_mature,
     {% for col in ['spend', 'impressions', 'clicks', 'downloads', 'modelled_downloads',
-                   'signed_up', 'funded', 'fees', 'net_value', 'fees_90d', 'net_value_90d',
+                   'signed_up', 'funded', 'fees', 'net_value',
                    'borrowers_in_arrears', 'borrowers_in_hardship'] %}
-    sum(f.{{ col }}) as {{ col }}{% if not loop.last %},{% endif %}
+    sum(f.{{ col }}) as {{ col }},
     {% endfor %}
+    case when {{ is_90d_mature('f.date_day') }} then sum(f.fees_90d) end as fees_90d,
+    case when {{ is_90d_mature('f.date_day') }} then sum(f.net_value_90d) end as net_value_90d
 from facts as f
 inner join {{ ref('channels') }} as c on f.channel = c.channel
-group by 1, 2, 3, 4, 5
+group by 1, 2, 3, 4, 5, 6
