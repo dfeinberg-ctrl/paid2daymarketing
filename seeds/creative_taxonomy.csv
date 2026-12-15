@@ -1,0 +1,33 @@
+tag_group,tag,label
+angle,bills_before_payday,Bills before payday
+angle,surprise_expense,"Surprise expense (car, vet, school)"
+angle,fixed_fee,"Fixed fee, no interest (fee shown)"
+angle,speed,Speed
+angle,budgeting_control,Budgeting and control
+angle,cheaper_than_overdraft,Cheaper than overdraft or card fees
+persona,nurse_aged_care,Nurse or aged care
+persona,teacher,Teacher
+persona,emergency_services,Police or emergency services
+persona,transport_logistics,Transport or logistics
+persona,cleaner_security,Cleaner or security
+persona,parent,Parent
+persona,none,No persona on screen
+hook,question,Question
+hook,pain_callout,Pain call-out
+hook,skit_pov,Skit or POV
+hook,screen_recording,App screen recording
+hook,testimonial,Testimonial
+hook,number_led,Number-led
+format,talking_head,Talking head
+format,green_screen,Green screen
+format,app_demo,App demo
+format,static_image,Static image
+format,carousel,Carousel
+format,asset_group,Asset group (mixed)
+length,under_15s,Under 15s
+length,15_30s,15–30s
+length,over_30s,Over 30s
+length,not_video,Not a video
+tone,relief,Relief
+tone,control,Control
+tone,frustration,Frustration

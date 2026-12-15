@@ -1,4 +1,4 @@
-"""Copy only the mart_* tables and two reference seeds into app/web/data/marts.duckdb.
+"""Copy only the mart_* and ai_* tables and two seeds into app/web/data/marts.duckdb.
 
 The deployed app ships this file, so no staging table (even fake borrower rows) leaves the Mac.
 Run from the repo root after `dbt build`:  uv run python app/web/scripts/snapshot.py
@@ -21,6 +21,7 @@ marts = [
     for r in con.execute(
         "select table_name from information_schema.tables "
         "where table_catalog = 'src' and (table_name like 'mart\\_%' escape '\\' "
+        "or table_name like 'ai\\_%' escape '\\' "
         "or table_name in ('channels', 'funnel_benchmarks'))"
     ).fetchall()
 ]

@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { BTN, CHANGES, GHOST } from "./data";
+import { BTN, GHOST } from "./data";
 
 const PRIMARY = { ...BTN, border: "none", background: "var(--blue)", color: "#fff" } as const;
 
 // Rule 5: the decision is recorded on this page only; nothing reaches an ad platform.
-export function Changes() {
+export function Changes({ changes }: { changes: string[] }) {
   const [done, setDone] = useState<Record<number, "Approved" | "Skipped">>({});
   return (
     <>
-      {CHANGES.map((c, i) => (
+      {changes.map((c, i) => (
         <div
           key={i}
           style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, padding: "12px 0", borderTop: "1px solid #f1f5f9" }}
@@ -20,7 +20,7 @@ export function Changes() {
           </span>
           {done[i] ? (
             <span role="status" className={done[i] === "Approved" ? "badge b-good" : "badge b-grey"}>
-              {done[i]} (demo: nothing changes)
+              {done[i]} (recorded on this page only: nothing changes)
             </span>
           ) : (
             <>

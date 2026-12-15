@@ -106,3 +106,13 @@ sources:
     meta: {external_location: "fixtures/seo_cost/{name}.csv"}
     tables:
       - name: monthly
+
+  - name: ai
+    description: >
+      Written by ai/tagging.py (creative_tags) and by reviewers (tag_corrections). Locally the
+      fixture CSVs stand in for the tagger; on BigQuery this is the p2d_ai dataset.
+    schema: p2d_ai
+    meta: {external_location: "fixtures/ai/{name}.csv"}
+    tables:
+      - name: creative_tags
+      - name: tag_corrections

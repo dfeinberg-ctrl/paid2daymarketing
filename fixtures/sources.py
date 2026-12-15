@@ -727,3 +727,63 @@ def seo_cost() -> dict:
             {"month": month, "item": "SEO tools", "cost_aud": "400.00"},
         ]
     }
+
+
+# --- AI tagger output ----------------------------------------------------------------------
+# What ai/tagging.py would write for each ad, so the scoring models have tags to rank. One tag
+# per group (ai/taxonomy.py): angle, persona, hook, format, length, tone.
+FAKE_TAGS = {
+    "gapp_ag_bills": "bills_before_payday none pain_callout asset_group not_video relief",
+    "gapp_ag_surprise": "surprise_expense none question asset_group not_video relief",
+    "gapp_ag_fixed_fee": "fixed_fee none number_led asset_group not_video control",
+    "meta_rent_due": "bills_before_payday parent pain_callout talking_head under_15s relief",
+    "meta_car_broke": (
+        "surprise_expense transport_logistics skit_pov talking_head 15_30s frustration"
+    ),
+    "meta_overdraft": "cheaper_than_overdraft none question talking_head 15_30s frustration",
+    "meta_carousel_bills": "bills_before_payday none number_led carousel not_video control",
+    "meta_fixed_fee": "fixed_fee none number_led static_image not_video control",
+    "meta_school_costs": "surprise_expense parent pain_callout talking_head 15_30s relief",
+    "tt_cash_minutes": "speed none screen_recording app_demo under_15s relief",
+    "tt_aged_care_day": "budgeting_control nurse_aged_care skit_pov talking_head over_30s control",
+    "sc_budget_nurse": "budgeting_control nurse_aged_care testimonial green_screen 15_30s control",
+    "sc_bills_tuesday": "bills_before_payday none pain_callout talking_head under_15s frustration",
+}
+TAG_GROUPS = ("angle", "persona", "hook", "format", "length", "tone")
+
+
+def ai_tables(channels: list[Channel]) -> dict:
+    """The tagger's output for every ad, and one reviewer correction to show they override."""
+    from ai.taxonomy import TAXONOMY
+
+    tags = []
+    for c in channels:
+        for u in c.units:
+            if u.id not in FAKE_TAGS:
+                continue
+            for i, (group, tag) in enumerate(zip(TAG_GROUPS, FAKE_TAGS[u.id].split(), strict=True)):
+                assert tag in TAXONOMY[group], (u.id, group, tag)
+                tags.append(
+                    {
+                        "ad_id": ad_id(c.key, u),
+                        "channel": c.key,
+                        "tag_group": group,
+                        "tag": tag,
+                        "confidence": f"{0.95 - 0.05 * (i % 4):.2f}",
+                        "model": "fixture",
+                        "tagged_at": "2026-12-01 09:00:00",
+                    }
+                )
+    snap = next(c for c in channels if c.key == "snapchat")
+    bills = next(u for u in snap.units if u.id == "sc_bills_tuesday")
+    corrections = [
+        {
+            "ad_id": ad_id("snapchat", bills),
+            "tag_group": "tone",
+            "tag": "relief",
+            "corrected_by": "Growth marketer",
+            "corrected_at": "2026-12-02 10:00:00",
+            "note": "Ends on the relief beat, not the frustration",
+        }
+    ]
+    return {"ai/creative_tags": tags, "ai/tag_corrections": corrections}

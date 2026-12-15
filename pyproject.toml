@@ -3,7 +3,9 @@ name = "paid2day-growth"
 version = "0.1.0"
 description = "Paid2Day growth intelligence: ties marketing spend to funded borrowers and fee revenue."
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "anthropic>=2.21.0",
+]
 
 [dependency-groups]
 dev = [

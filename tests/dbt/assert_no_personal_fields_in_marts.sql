@@ -12,6 +12,10 @@
 -- depends_on: {{ ref('mart_retention') }}
 -- depends_on: {{ ref('mart_search_terms') }}
 -- depends_on: {{ ref('mart_seo_pages') }}
+-- depends_on: {{ ref('mart_creative_tags') }}
+-- depends_on: {{ ref('mart_creative_performance') }}
+-- depends_on: {{ ref('mart_tag_performance') }}
+-- depends_on: {{ ref('mart_creative_fatigue') }}
 {% set bad = ['first_name', 'last_name', 'full_name', 'surname', 'dob', 'birth', 'address',
               'street', 'email', 'phone', 'mobile', 'postcode', 'passport', 'licence',
               'tax_file', 'employer_name', 'income', 'borrower_id', 'device_id', 'user_id'] %}

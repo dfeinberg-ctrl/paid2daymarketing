@@ -37,7 +37,7 @@ Do these in any order as each approval comes through. Start the slow ones first:
 - [ ] **8. Send "funded" back to the platforms**
   > Plan the server-side send-backs of funded events with expected-net-revenue values: Meta Conversions API (within its 7-day window), Google's conversion upload, TikTok Events API, Snap Conversions API, and Singular postbacks. Follow CLAUDE.md rule 1 exactly. Dry-run mode first; I approve before anything is sent live.
 
-- [ ] **9. Monday AI report and creative tagging**
+- [ ] **9. Monday AI report and creative tagging** (built on fake data 2026-12-15; real tags once the ad connectors land)
   > Build the weekly job in ai/: tag every live ad and search headline (angle, persona, hook, format, tone) with confidence, and write the Monday report as in docs/mockup/Insights.dc.html, with an organic section. It suggests; it never changes spend or publishes copy.
 
 - [ ] **10. Persona layer**
@@ -50,7 +50,7 @@ Do these in any order as each approval comes through. Start the slow ones first:
 - [ ] **14.** Retention and HubSpot lifecycle results (Retention.dc.html).
 
 ## Phase 3: optimisation (months 4–5)
-- [ ] **15.** Creative library with tag corrections (Creatives.dc.html).
+- [ ] **15.** Creative library with tag corrections (Creatives.dc.html). (Built on fake data 2026-12-15; in-app correction saving waits for step 11.)
 - [ ] **16.** Experiments: geo holdouts and A/B readouts (Experiments.dc.html).
 - [ ] **17.** Borrower journeys (Journeys.dc.html).
 - [ ] **18.** Budget planner, only after 2–3 months of real data per channel (Planner.dc.html).

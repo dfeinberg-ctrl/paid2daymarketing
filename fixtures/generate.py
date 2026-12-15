@@ -649,6 +649,7 @@ def build(months: list[Month] = MONTHS) -> dict[str, list[dict]]:
                 continue  # one copy of each ad, keyword and campaign, from the first month
             tables.setdefault(name, []).extend(rows)
     MONTH = NOVEMBER
+    tables |= sources.ai_tables(CHANNELS)
     return tables
 
 
@@ -663,6 +664,10 @@ def write(tables: dict[str, list[dict]], out: Path = OUT) -> None:
 
 
 if __name__ == "__main__":
-    t = build()
-    write(t)
+    # `python -m` runs this file as __main__, a second copy beside the fixtures.generate that
+    # fixtures.sources imports; use that copy so both see the same MONTH.
+    from fixtures import generate as g
+
+    t = g.build()
+    g.write(t)
     print(f"wrote {len(t)} tables, {sum(map(len, t.values())):,} rows to {OUT}")

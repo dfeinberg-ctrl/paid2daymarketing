@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: mart_creative_tags
+    description: >
+      One row per ad per tag group (angle, persona, hook, format, length, tone). A reviewer's
+      correction overrides the tagger and reads as confidence 1.0.
+    columns:
+      - name: ad_id
+        data_tests: [not_null]
+      - name: tag_label
+        description: Null means the tag isn't in seeds/creative_taxonomy.csv.
+        data_tests: [not_null]
+  - name: mart_creative_performance
+    description: >
+      One row per ad over the trailing window (var creative_window_days): funnel rates, cost per
+      funded with an 80% range, net value and repeat rate, guardrail rates, verdict and fatigue.
+    columns:
+      - name: ad_id
+        data_tests: [not_null, unique]
+      - name: verdict
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['Scale', 'Keep', 'Stop', 'Barred', 'Not enough data']}
+  - name: mart_tag_performance
+    description: >
+      What resonates: one row per tag per channel (and 'all'), shrunk toward the channel's cost
+      per funded, with a range and a verdict. Barred = its borrowers show worse arrears or
+      hardship / 3+ advances than the channel (rule 6), so it can't be "best".
+    columns:
+      - name: verdict
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['Scale', 'Keep', 'Stop', 'Barred', 'Not enough data']}
+  - name: mart_creative_fatigue
+    description: Click-through, last 14 days vs the 14 before, per ad; is_fatigued on a 20%+ fall.
+
+unit_tests:
+  - name: tag_verdicts_find_planted_patterns
+    description: >
+      A wins on cost (Scale), B loses (Stop), C is one small ad (Not enough data), D is cheap but
+      its borrowers fall into arrears, so the guardrail bars it.
+    model: mart_tag_performance
+    given:
+      - input: ref('int_creative_window')
+        format: sql
+        rows: |
+          select * from (values
+            ('meta', 'a1', 4000.0, 100, 100, 2, 5),
+            ('meta', 'a2', 4000.0, 100, 100, 2, 5),
+            ('meta', 'a3', 12000.0, 100, 100, 2, 5),
+            ('meta', 'a4', 12000.0, 100, 100, 2, 5),
+            ('meta', 'a5', 1000.0, 10, 10, 0, 0),
+            ('meta', 'a6', 3000.0, 50, 50, 10, 2),
+            ('meta', 'a7', 3000.0, 50, 50, 10, 2)
+          ) as t(channel, ad_id, spend, funded, borrowers, in_arrears, excluded)
+          cross join lateral (select
+            cast(null as varchar) as ad_name, cast(null as varchar) as ad_text,
+            100000 as impressions, 1000 as clicks, 500 as downloads, 300 as signed_up,
+            0.0 as fees, 0.0 as net_value, 0 as repeat_borrowers) as x
+      - input: ref('mart_creative_tags')
+        rows:
+          - {ad_id: a1, tag_group: hook, tag: A}
+          - {ad_id: a2, tag_group: hook, tag: A}
+          - {ad_id: a3, tag_group: hook, tag: B}
+          - {ad_id: a4, tag_group: hook, tag: B}
+          - {ad_id: a5, tag_group: hook, tag: C}
+          - {ad_id: a6, tag_group: hook, tag: D}
+          - {ad_id: a7, tag_group: hook, tag: D}
+      - input: ref('creative_taxonomy')
+        rows:
+          - {tag_group: hook, tag: A, label: Hook A}
+    expect:
+      rows:
+        - {tag: A, channel: meta, verdict: Scale}
+        - {tag: B, channel: meta, verdict: Stop}
+        - {tag: C, channel: meta, verdict: Not enough data}
+        - {tag: D, channel: meta, verdict: Barred}
+        - {tag: A, channel: all, verdict: Scale}
+        - {tag: B, channel: all, verdict: Stop}
+        - {tag: C, channel: all, verdict: Not enough data}
+        - {tag: D, channel: all, verdict: Barred}

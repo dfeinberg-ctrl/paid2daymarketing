@@ -1,4 +1,5 @@
 import { adsView, VERDICT_MIN_FUNDED, type Verdict } from "@/lib/queries/ads";
+import { creativeLibrary, GROUP_LABEL, tagCards } from "@/lib/queries/creatives";
 import { MEDIA_ALLOWANCE } from "@/lib/config";
 import { aud0, aud2, int, pct } from "@/lib/format";
 import { FakeDataNote, PageHeader } from "@/components/ui";
@@ -25,13 +26,6 @@ function VerdictBadge({ v }: { v: Verdict }) {
   );
 }
 
-// Tag cards need the AI creative tags (step 15); nothing in the marts backs them yet.
-const SAMPLE_TAGS = [
-  { label: "BEST TAG", value: "Persona: nurse", sub: "A$38 per funded · 72 funded · 4 videos" },
-  { label: "BEST ANGLE", value: "Bills before payday", sub: "A$44 per funded · 180 funded · 9 videos" },
-  { label: "WORST HOOK", value: 'Speed ("cash in minutes")', sub: "Top click rate, but A$81 per funded" },
-];
-
 export default async function AdsPage({
   searchParams,
 }: {
@@ -39,6 +33,13 @@ export default async function AdsPage({
 }) {
   const { month, all } = await pickMonth((await searchParams).month);
   const v = await adsView(month);
+  // Tag cards: the creative engine's last 90 days, not the picked month (lib/queries/creatives.ts).
+  const { best, angle, worstHook } = tagCards((await creativeLibrary()).tags);
+  const cards = [
+    { label: "BEST TAG", t: best },
+    { label: "BEST ANGLE", t: angle },
+    { label: "WORST HOOK", t: worstHook },
+  ];
   const over = (cpf: number | null) => cpf !== null && cpf > MEDIA_ALLOWANCE * 1.25;
 
   return (
@@ -56,13 +57,19 @@ export default async function AdsPage({
       </FakeDataNote>
 
       <div className="kpis">
-        {SAMPLE_TAGS.map((t) => (
-          <div className="kpi" key={t.label}>
+        {cards.map(({ label, t }) => (
+          <div className="kpi" key={label}>
             <div className="kpi-label" style={{ fontWeight: 600, color: "var(--blue-ink)" }}>
-              {t.label} · <span style={{ color: "var(--rust)" }}>sample</span>
+              {label} · last 90 days
             </div>
-            <div style={{ fontSize: 18, fontWeight: 700, marginTop: 6 }}>{t.value}</div>
-            <div className="kpi-sub">{t.sub}</div>
+            <div style={{ fontSize: 18, fontWeight: 700, marginTop: 6 }}>
+              {t ? `${GROUP_LABEL[t.tag_group]}: ${t.tag_label}` : "Not enough data yet"}
+            </div>
+            <div className="kpi-sub">
+              {t
+                ? `${aud0(t.cpf_shrunk)} per funded (likely ${aud0(t.cpf_low)}–${aud0(t.cpf_high)}) · ${int(t.funded)} funded · ${t.n_creatives} creatives`
+                : "Needs 30 funded across 2+ creatives"}
+            </div>
           </div>
         ))}
       </div>
@@ -71,7 +78,7 @@ export default async function AdsPage({
         <h2 id="ads-h">Ads</h2>
         <p className="sub">
           Ranked on cost per funded. A verdict appears only after {VERDICT_MIN_FUNDED} funded borrowers.
-          AI tags arrive with the creative library (step 15).
+          Tags and what resonates: Creative library.
         </p>
         <div className="tablewrap">
           <table className="t">

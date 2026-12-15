@@ -2,6 +2,27 @@
 
 Newest first. One entry per PROMPTS.md step: what was built, what was tested, what's left.
 
+## 2026-12-15 · Creative engine: AI tagging, what resonates, Monday report (steps 9 and 15 early, fake data)
+
+**Built**
+- **Tags.** `seeds/creative_taxonomy.csv` lists every allowed tag (angle, persona, hook, format, length, tone). `ai/tagging.py` asks Claude to tag each ad from its name and text only, with a confidence; `--dry-run` shows exactly what would be sent. Reviewer corrections (`ai.tag_corrections`) override AI tags in `mart_creative_tags`. The fixtures stand in for tagger output and hold one sample correction.
+- **Scoring (dbt, last 90 days).** `mart_creative_performance` (per ad) and `mart_tag_performance` (per tag, per channel and overall). Each has click rate, click→download, download→funded, cost per funded with an 80% range, net value per funded, 2nd-advance rate, arrears and hardship/3+ rates. A tag's cost is pulled toward its channel's as if it had 30 more funded borrowers at the channel's cost.
+- **Verdicts** (`macros/creative_verdict.sql`): Not enough data under 30 funded (tags also need 2+ creatives). **Barred** if its borrowers' arrears beat the channel by 2+ points, or hardship/3+ advances by 3+ points (rule 6). Otherwise Scale when the whole range beats the channel, Stop when the whole range is worse, else Keep. `mart_creative_fatigue` flags a 20%+ fall in click rate over two weeks.
+- **Monday report.** `ai/monday_report.py` takes every figure and verdict from the marts; Claude (or `--no-llm` templates) only words the one-liner, three changes, two briefs and the headlines. Every draft goes through `ai/compliance.py`, which blocks "no credit check", "free", promised approval, and "no interest" without the fee. Every draft is saved as needs approval by the Compliance reviewer. Output goes to `ai_monday_report` and `ai_drafts`.
+- **Screens.** Creative library and Monday AI insights are now live; the Ads page tag cards use real tags. The app snapshot now copies the `ai_*` tables too.
+- **Claude calls** (`ai/llm.py`): `claude-opus-5-5` with structured JSON output and server-side fallback on refusals turned on.
+- **Fixed:** `python -m fixtures.generate` wrote November twice and no August for the ad platforms; it loaded the module twice. pytest wasn't affected.
+
+**Tested**
+- dbt: 71 checks pass, including a unit test that plants a winner, a loser, a thin tag and a cheap-but-in-arrears tag, then checks Scale / Stop / Not enough data / Barred.
+- pytest: 52 pass, with no API calls. Covered: compliance blocks, the tagger sends only ad text, its schema allows only the taxonomy, drafts need approval, barred ads stay out of "what's working", and `--no-llm` never calls Claude.
+- vitest: 31 pass. tsc is clean and next build works. Creatives, Insights and Ads return 200 with no page errors.
+
+**Left**
+- David's consent before any ad text goes to Anthropic's API. Sign in with `ant auth login`, or put ANTHROPIC_API_KEY in `.env`; never paste it in chat. Also: who the real copy approver is (the placeholder is "Compliance reviewer").
+- Meta ads carry no text in the fixtures, so the tagger has only the name. Real video tags need transcripts.
+- The app can't save tag corrections or approvals yet (step 11). Search terms to add or block aren't in the report yet.
+
 ## 2026-12-15 · Web app deployable to Vercel (Sydney), fake data only
 
 **Built**

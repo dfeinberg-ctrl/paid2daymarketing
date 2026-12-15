@@ -17,8 +17,8 @@ export const SECTIONS: { title: string; screens: Screen[] }[] = [
     title: "Creative",
     screens: [
       { href: "/ads", label: "Ads & keywords", live: true, mockup: "Ads.dc.html" },
-      { href: "/creatives", label: "Creative library", live: false, mockup: "Creatives.dc.html", step: "15" },
-      { href: "/insights", label: "Monday AI insights", live: false, mockup: "Insights.dc.html", step: "9" },
+      { href: "/creatives", label: "Creative library", live: true, mockup: "Creatives.dc.html", step: "15" },
+      { href: "/insights", label: "Monday AI insights", live: true, mockup: "Insights.dc.html", step: "9" },
     ],
   },
   {

@@ -94,3 +94,36 @@ def test_dbt_build_passes_on_fixtures():
         ).fetchone()
         assert hits == 0, f"{table}.{col} holds {hits} values that look like an email or phone"
     con.close()
+
+    # Creative engine (steps 9/15): the planted fixtures give known verdicts, the guardrail keeps
+    # barred creatives out of "what's working", and the offline report calls no API.
+    from ai import llm, monday_report
+
+    con = duckdb.connect(str(export.DB))
+    verdict = dict(con.execute("select ad_name, verdict from mart_creative_performance").fetchall())
+    assert verdict["Rent's due Thursday, pay's Friday"] == "Scale"
+    assert verdict["Cash in minutes"] == "Stop"
+    assert verdict["Budget like a nurse"] == "Not enough data"
+    corrected = con.execute(
+        "select tag, ai_tag from mart_creative_tags where is_corrected"
+    ).fetchall()
+    assert corrected == [("relief", "frustration")]
+
+    def no_api(*a, **k):
+        raise AssertionError("--no-llm must not call Claude")
+
+    real, llm.ask_json = llm.ask_json, no_api
+    try:
+        report, drafts = monday_report.run(con, use_llm=False)
+    finally:
+        llm.ask_json = real
+    working = " ".join(p["lead"] for p in report["working"])
+    assert "Rent's due" in working
+    barred = con.execute(
+        "select ad_name from mart_creative_performance where verdict = 'Barred' and ad_name "
+        "is not null"
+    ).fetchall()
+    assert barred and not any(n in working for (n,) in barred)
+    assert len(report["changes"]) == 3
+    assert {d["approval_status"] for d in drafts} == {"needs_approval"}
+    con.close()

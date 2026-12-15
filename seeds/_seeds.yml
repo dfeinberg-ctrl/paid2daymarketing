@@ -13,3 +13,10 @@ seeds:
     columns:
       - name: stage
         data_tests: [unique, not_null]
+  - name: creative_taxonomy
+    description: >
+      Every creative tag the tagger may use, with its label (ai/taxonomy.py reads this file).
+      Add a tag here, not in code.
+    columns:
+      - name: label
+        data_tests: [not_null]

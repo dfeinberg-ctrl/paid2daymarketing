@@ -35,6 +35,12 @@ vars:
   persona_min_show: 30       # rule 2: hide groups under 30 funded borrowers
   persona_min_recommend: 50  # rule 2: no recommendation under 50
   persona_min_rate_count: 5  # rule 2: no arrears or hardship rate on 1-4 borrowers
+  # Creative engine (step 9/15).
+  creative_window_days: 90   # trailing window the tag and creative scores use
+  tag_prior_funded: 30       # shrink a tag's cost per funded toward its channel's, as if 30 funded
+  creative_min_funded: 30    # no verdict below this many funded
+  guardrail_arrears_pts: 0.02   # bar a tag whose arrears rate beats its channel's by 2+ points
+  guardrail_excluded_pts: 0.03  # or whose hardship/3+ advances share beats it by 3+ points
 
 flags:
   send_anonymous_usage_stats: false  # dbt must not call home (CLAUDE.md: connect to nothing)
