@@ -1,5 +1,6 @@
 """The one place the AI layer calls Claude. Only ad text and aggregate tag figures are sent,
-never borrower data (rules 1-4). Credentials: `ant auth login`, or ANTHROPIC_API_KEY in .env.
+never borrower data (rules 1-4). Credentials: `ant auth login`, or ANTHROPIC_API_KEY in .env
+and `uv run --env-file .env ...`.
 """
 
 import json
