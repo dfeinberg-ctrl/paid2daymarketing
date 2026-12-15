@@ -22,10 +22,10 @@ export const PLATFORMS: { id: string; name: string; note: string }[] = [
 ];
 
 export const USERS: { user: string; role: "Admin" | "Editor" | "Read-only" | "Approver"; access: string; last: string }[] = [
-  { user: "David Feinberg", role: "Admin", access: "Everything, incl. settings and users", last: "Today" },
-  { user: "Steven", role: "Admin", access: "Everything, incl. settings and users", last: "Yesterday" },
+  { user: "Owner (CRO)", role: "Admin", access: "Everything, incl. settings and users", last: "Today" },
+  { user: "Second owner", role: "Admin", access: "Everything, incl. settings and users", last: "Yesterday" },
   { user: "Growth marketer", role: "Editor", access: "All screens; can propose budget changes", last: "Today" },
-  { user: "Agency (TDMC)", role: "Read-only", access: "Funded data only – no persona or borrower detail", last: "2 days ago" },
+  { user: "Agency", role: "Read-only", access: "Funded data only – no persona or borrower detail", last: "2 days ago" },
   { user: "Compliance reviewer", role: "Approver", access: "Compliance queue; approves copy and budget changes", last: "Today" },
 ];
 

@@ -20,7 +20,7 @@ Newest first. One entry per PROMPTS.md step: what was built, what was tested, wh
 - No cohort is old enough for 6- or 12-month lifetime value, so Retention shows 90-day fees.
 - In the fake data, the August cohort's arrears are 5.7%, above the 3% limit. The screens flag it.
 - `FIXED_COST_PER_FUNDED` and the 3% arrears limit should move into `lib/config.ts`.
-- Settings still shows the mockup's staff names. That's waiting on David.
+- Settings now shows role labels, not staff names (David's choice).
 
 ## 2026-12-15 · Fake data: a second month (August 2026)
 
