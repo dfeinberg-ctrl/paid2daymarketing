@@ -2,6 +2,19 @@
 
 Newest first. One entry per PROMPTS.md step: what was built, what was tested, what's left.
 
+## 2026-12-15 · Web app deployable to Vercel (Sydney), fake data only
+
+**Built**
+- `app/web/scripts/snapshot.py` copies only the 11 marts and 2 reference seeds into `app/web/data/marts.duckdb` (3 MB). The app ships this file, so no staging table leaves the Mac, not even the fake borrower rows.
+- `lib/db.ts` reads the snapshot when it runs on Vercel. `vercel.json` pins the functions to Sydney (syd1), and `package.json` pins Node 22.
+- Git and the large-file hook have one exception each, for the snapshot.
+
+**Tested**
+- Built and ran the app in Vercel mode: all screens return 200 with no errors. vitest passes all 28 tests against the snapshot.
+
+**Left**
+- Connect the Vercel project, turn on Vercel Authentication and check the live deployment.
+
 ## 2026-12-15 · Web app on fake data (step 11 started early, David's go-ahead)
 
 **Built**

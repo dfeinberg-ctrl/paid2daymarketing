@@ -26,4 +26,5 @@ dist/
 # Fixture CSVs are rebuilt by `uv run python -m fixtures.generate` (about 11 MB).
 fixtures/**/*.csv
 *.duckdb
+!app/web/data/marts.duckdb
 *.tsbuildinfo

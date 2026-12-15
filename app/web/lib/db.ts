@@ -3,8 +3,12 @@ import { DuckDBInstance } from "@duckdb/node-api";
 
 // Phase 1: the local DuckDB file `dbt build` writes from the fake fixtures. Never a live source.
 // Step 4 swaps this one function for a BigQuery client; the marts keep the same columns.
+// On Vercel there's no dbt build: read the marts-only snapshot shipped with the app (data/).
 const DB_PATH =
-  process.env.P2D_DUCKDB_PATH ?? path.resolve(process.cwd(), "../../target/p2d_local.duckdb");
+  process.env.P2D_DUCKDB_PATH ??
+  (process.env.VERCEL
+    ? path.join(process.cwd(), "data/marts.duckdb")
+    : path.resolve(process.cwd(), "../../target/p2d_local.duckdb"));
 
 export type Cell = string | number | boolean | null;
 export type Row = Record<string, Cell>;
@@ -12,7 +16,11 @@ export type Row = Record<string, Cell>;
 let instance: Promise<DuckDBInstance> | undefined;
 
 function db(): Promise<DuckDBInstance> {
-  instance ??= DuckDBInstance.fromCache(DB_PATH, { access_mode: "READ_ONLY" });
+  instance ??= DuckDBInstance.fromCache(DB_PATH, {
+    access_mode: "READ_ONLY",
+    // Serverless file systems are read-only except /tmp.
+    ...(process.env.VERCEL ? { home_directory: "/tmp", temp_directory: "/tmp" } : {}),
+  });
   return instance;
 }
 

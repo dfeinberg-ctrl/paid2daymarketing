@@ -5,6 +5,7 @@ repos:
       - id: detect-private-key
       - id: check-added-large-files
         args: ["--maxkb=1024"]
+        exclude: ^app/web/data/marts\.duckdb$  # fake marts snapshot the deployed app reads (~3 MB)
       - id: check-yaml
       - id: check-toml
       - id: check-merge-conflict
