@@ -2,6 +2,19 @@
 
 Newest first. One entry per PROMPTS.md step: what was built, what was tested, what's left.
 
+## 2026-12-15 · Weekly Monday report on GitHub Actions (fake data)
+
+**Built**
+- `.github/workflows/monday-report.yml` runs every Monday at about 6:30am Sydney time, or on demand. It generates the fake data, runs dbt build, Claude tagging, dbt build again and the Monday report, then commits the app snapshot to `main`, which makes Vercel redeploy. The key comes only from the `ANTHROPIC_API_KEY` repository secret. With no secret, it falls back to `--no-llm`.
+
+**Tested**
+- A test checks that the workflow reads the key from the secret and contains no key. The steps are the same commands that passed locally. The workflow itself hasn't run on GitHub yet.
+
+**Left**
+- David adds the `ANTHROPIC_API_KEY` secret, then starts it from the Actions tab.
+- GitHub's runners aren't in Australia, so this job is for fake data only. It moves to Google Cloud (Sydney, Secret Manager) before real data arrives in step 4.
+- Each run commits about 3 MB to the repo; once the job moves, store the snapshot outside git.
+
 ## 2026-12-15 · Creative engine: AI tagging, what resonates, Monday report (steps 9 and 15 early, fake data)
 
 **Built**

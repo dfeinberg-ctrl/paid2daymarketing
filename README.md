@@ -21,6 +21,8 @@ uv run python app/web/scripts/snapshot.py          # marts + report into the app
 uv run python -m app.looker.export                 # CSVs for Looker Studio; see docs/looker-studio.md
 ```
 
+**Weekly Monday report on GitHub.** `.github/workflows/monday-report.yml` runs every Monday morning (Sydney) and from the Actions tab ("Run workflow"). It builds the fake data, has Claude tag the ads and word the report, then commits `app/web/data/marts.duckdb`, which redeploys the Vercel app. Put the Claude API key in GitHub: Settings → Secrets and variables → Actions → `ANTHROPIC_API_KEY`. With no key, it runs the template wording instead. It runs fake data only: real data stays in Australia, so the job moves to Google Cloud in Sydney before step 4.
+
 ## Account checklist (start the slow ones today)
 
 | Item | Who | Time to get | Needed for step |

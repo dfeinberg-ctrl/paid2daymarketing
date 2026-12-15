@@ -45,3 +45,9 @@ def test_dbt_profile_is_sydney_and_keyless() -> None:
     assert "location: australia-southeast1" in profile
     assert "keyfile" not in profile
     assert "method: oauth" in profile
+
+
+def test_monday_workflow_reads_the_key_from_a_secret():
+    wf = (ROOT / ".github/workflows/monday-report.yml").read_text()
+    assert "${{ secrets.ANTHROPIC_API_KEY }}" in wf
+    assert "sk-ant" not in wf

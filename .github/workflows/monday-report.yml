@@ -1,0 +1,54 @@
+# Weekly creative tagging and Monday report on the FAKE fixtures; the result ships to the Vercel app.
+# Real data stays in Australia (CLAUDE.md): before step 4 connects real data, this job moves to
+# Google Cloud in Sydney with the key in Secret Manager, and this workflow only runs fake data.
+# Only ad text and aggregate figures go to Claude; every draft is saved as "needs approval".
+name: Monday report
+
+on:
+  schedule:
+    - cron: "37 19 * * 0" # Sunday 19:37 UTC = Monday ~6:37am Sydney (AEDT), 5:37am (AEST)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write # commit the app's data snapshot
+
+concurrency:
+  group: monday-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DBT_PROFILES_DIR: .
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run python -m fixtures.generate
+      - run: uv run dbt build
+      - name: Tag creatives with Claude
+        if: env.ANTHROPIC_API_KEY != ''  # pragma: allowlist secret
+        run: |
+          uv run python -m ai.tagging
+          uv run dbt build
+      - name: Monday report
+        run: |  # pragma: allowlist secret
+          if [ -n "$ANTHROPIC_API_KEY" ]; then  # pragma: allowlist secret
+            uv run python -m ai.monday_report
+          else
+            echo "::warning::No ANTHROPIC_API_KEY secret: template wording, fake tags"
+            uv run python -m ai.monday_report --no-llm
+          fi
+      - run: uv run python app/web/scripts/snapshot.py
+      - name: Commit the snapshot (Vercel redeploys)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/web/data/marts.duckdb
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Monday report: refresh app snapshot"
+          git pull --rebase origin main
+          git push origin HEAD:main
