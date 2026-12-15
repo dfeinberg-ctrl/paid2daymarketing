@@ -1,0 +1,14 @@
+/* Classes from docs/mockup/Compliance.dc.html that globals.css doesn't have. */
+.lnk { background: none; border: none; padding: 0; min-height: 44px; font: 600 14px Inter, sans-serif; color: var(--blue); text-align: left; cursor: pointer; white-space: normal; }
+.sel th, .sel td { background: var(--blue-bg); }
+.hl { background: #fde68a; color: #78350f; border-radius: 3px; padding: 1px 2px; font-weight: 600; }
+.ckOk { color: var(--blue-ink); font-weight: 600; }
+.ckBad { color: #7c2d12; font-weight: 700; }
+.kl { font-size: 12px; font-weight: 600; color: var(--ink-2); margin: 0; }
+.kv { font-size: 26px; font-weight: 700; margin-top: 4px; }
+.btn { min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--line-2); background: #fff; color: var(--ink); font: 600 14px Inter, sans-serif; cursor: pointer; }
+.btnOk { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btnBad { border-color: var(--rust); color: #7c2d12; }
+.ph { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border-radius: 999px; background: #f1f5f9; color: var(--ink); font-size: 13px; margin: 6px 6px 0 0; }
+.ph button { border: none; background: none; width: 24px; height: 24px; border-radius: 999px; color: var(--ink-2); font-size: 15px; cursor: pointer; }
+.input { display: block; width: 100%; min-height: 44px; margin-top: 4px; border: 1px solid var(--line-2); border-radius: 8px; padding: 0 10px; font: 400 14px Inter, sans-serif; }

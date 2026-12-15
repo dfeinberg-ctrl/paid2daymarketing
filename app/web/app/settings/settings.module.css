@@ -1,0 +1,14 @@
+/* Classes from docs/mockup/Settings.dc.html that globals.css doesn't have. */
+.mu { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px 20px; }
+.lb { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; padding: 0; }
+.in { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 8px; background: #fff; font: 500 15px Inter, sans-serif; color: var(--ink); }
+.calc { min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; background: var(--blue-bg); border: 1px solid #dbeafe; font-weight: 700; font-size: 15px; color: var(--blue-ink); }
+.chk { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; }
+.chk input { width: 18px; height: 18px; accent-color: var(--blue); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.row:first-child { border-top: none; }
+.sw { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; min-width: 150px; padding: 0 6px; border: none; background: none; font: 500 14px Inter, sans-serif; cursor: pointer; }
+.trk { display: inline-flex; align-items: center; width: 44px; height: 24px; border-radius: 999px; padding: 2px; }
+.knb { width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+.fs { border: none; margin: 18px 0 0; padding: 0; }
