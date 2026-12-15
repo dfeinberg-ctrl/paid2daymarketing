@@ -29,6 +29,8 @@ describe("organic view", () => {
     const v = await organicView(toMonth("2026-11"));
     expect(v.pages[0].landing_page).toBe("/fees");
     expect(v.pages.every((p) => p.is_modelled)).toBe(true);
+    const seo = v.sources.find((s) => s.source === "seo_web")!;
+    expect(r2(v.pages.reduce((a, p) => a + p.funded, 0))).toBe(r2(seo.funded)); // one month, not two
   });
 
   it("August has its own organic mix", async () => {

@@ -2,10 +2,9 @@ import { adsView, VERDICT_MIN_FUNDED, type Verdict } from "@/lib/queries/ads";
 import { MEDIA_ALLOWANCE } from "@/lib/config";
 import { aud0, aud2, int, pct } from "@/lib/format";
 import { FakeDataNote, PageHeader } from "@/components/ui";
+import { pickMonth } from "@/lib/period";
 
 export const dynamic = "force-dynamic";
-
-const PERIOD = "August and November 2026 combined";
 
 const DASHED = { background: "#f8fafc", color: "var(--ink-2)", border: "1px dashed var(--ink-3)" };
 const VERDICT_STYLE: Record<Verdict, { cls: string; style?: React.CSSProperties }> = {
@@ -33,23 +32,27 @@ const SAMPLE_TAGS = [
   { label: "WORST HOOK", value: 'Speed ("cash in minutes")', sub: "Top click rate, but A$81 per funded" },
 ];
 
-export default async function AdsPage() {
-  const v = await adsView();
+export default async function AdsPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { month, all } = await pickMonth((await searchParams).month);
+  const v = await adsView(month);
   const over = (cpf: number | null) => cpf !== null && cpf > MEDIA_ALLOWANCE * 1.25;
 
   return (
     <>
       <PageHeader
         title="Ads & keywords"
-        subtitle="Which ads, words and creators produce funded borrowers – ranked on cost per funded, not clicks"
-      >
-        <span className="pill" aria-current="true">
-          {PERIOD}
-        </span>
-      </PageHeader>
+        subtitle={`Which ads, words and creators produce funded borrowers – ranked on cost per funded, not clicks – ${month.label}`}
+        href="/ads"
+        month={month}
+        months={all}
+      />
       <FakeDataNote>
-        The ad and keyword marts have no date yet, so every figure covers {PERIOD}; there is no month
-        picker on this screen.
+        Spend and conversions fall in the month they happened; fees and net value come from the
+        borrowers first funded that month.
       </FakeDataNote>
 
       <div className="kpis">

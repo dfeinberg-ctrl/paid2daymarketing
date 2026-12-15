@@ -150,8 +150,7 @@ export default async function OrganicPage({
       <section className="card" aria-labelledby="pg-h">
         <h2 id="pg-h">SEO landing pages, ranked by funded borrowers</h2>
         <p className="sub">
-          All months in the data (August and November 2026): the landing-page mart has no date yet.
-          Installs, funded and fees are the SEO totals split by store-badge clicks, so every row is
+          {month.label}. Installs, funded and fees are the SEO totals split by store-badge clicks, so every row is
           modelled.
         </p>
         <div className="tablewrap">

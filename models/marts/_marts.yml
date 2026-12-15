@@ -23,10 +23,10 @@ models:
   - name: mart_retention
     description: Share of each cohort borrowing in each month after their first advance.
   - name: mart_ads
-    description: One row per ad, Google App and social.
+    description: One row per ad per month, Google App and social.
     columns:
       - name: ad_id
-        data_tests: [unique, not_null]
+        data_tests: [not_null]
   - name: mart_keywords
     description: Google Search and Apple Search Ads keywords.
     columns:

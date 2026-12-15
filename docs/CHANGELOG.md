@@ -2,6 +2,26 @@
 
 Newest first. One entry per PROMPTS.md step: what was built, what was tested, what's left.
 
+## 2026-12-15 · Web app on fake data (step 11 started early, David's go-ahead)
+
+**Built**
+- `app/web/`: a Next.js + TypeScript app that runs on David's Mac and reads the local dbt DuckDB file read-only. `README.md` there says how to run it. There's no sign-in and no hosting yet; step 11 adds both, hosted in Australia.
+- **Live screens on the marts:** Money view, Funnel, Cohort payback, Retention, SEO & organic, Ads & keywords and Personas. Each has a month picker (Personas shows all cohorts together).
+- **Sample screens, each with a banner:** Monday AI insights, Creative library, Borrower journeys, Budget planner, Experiments, Alerts & data health, Compliance queue and Settings. They use the mockup's figures until their step is built. Live figures that aren't in a mart yet are labelled "sample" in place.
+- **`mart_ads`, `mart_keywords`, `mart_search_terms` and `mart_seo_pages` now have a `month_start` column.** Before this, both fake months added together. Spend and conversions count in the month they happened; fees and net value come from the borrowers first funded that month. In Looker, use `month_start` as the date dimension for SEO pages.
+
+**Tested**
+- dbt build: 58 checks pass. pytest: 42 pass.
+- The web app: tsc is clean, vitest passes 28 tests, and next build succeeds. The tests check figures against the marts; November matches the mockup (for example A$106,048 spend, A$56.56 per funded, "Rent's due Thursday" A$6,120 and 148 funded).
+- All 15 screens were screenshotted with no page errors.
+
+**Left**
+- Per-channel funnel rates differ from the mockup by up to 0.2 points, and Affiliates payback shows 9.3 months against the mockup's 9.2. The totals match.
+- No cohort is old enough for 6- or 12-month lifetime value, so Retention shows 90-day fees.
+- In the fake data, the August cohort's arrears are 5.7%, above the 3% limit. The screens flag it.
+- `FIXED_COST_PER_FUNDED` and the 3% arrears limit should move into `lib/config.ts`.
+- Settings still shows the mockup's staff names. That's waiting on David.
+
 ## 2026-12-15 · Fake data: a second month (August 2026)
 
 **Built**

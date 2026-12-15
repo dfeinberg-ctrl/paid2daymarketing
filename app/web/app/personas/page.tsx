@@ -24,7 +24,7 @@ const VERDICT: Record<PersonaVerdict, { cls: string; text: string; style?: React
   Keep: { cls: "b-grey", text: "Keep" },
   Watch: { cls: "b-warn", text: "Watch" },
   "No verdict": { cls: "", text: `Under ${PERSONA_MIN_RECOMMEND} – no verdict`, style: DASHED },
-  Hidden: { cls: "", text: HIDDEN, style: DASHED },
+  Hidden: { cls: "", text: "Hidden", style: DASHED },
 };
 
 const name = (r: PersonaRow | undefined) =>

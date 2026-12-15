@@ -60,7 +60,7 @@ The 11.67 and 59.67 figures are `monthly_fees_per_funded` and `media_cac_allowan
 - **Scorecards** (mart_blended_cac): Paid CAC, Blended CAC, Organic funded `SUM(organic_funded)`.
 - **Bar chart** (mart_organic_daily): `SUM(installs)` and `SUM(funded)` by `source`.
 - **Scorecard** (mart_organic_daily, filter `source = seo_web`): SEO cost per funded. **Expected: A$71.89.**
-- **Table** (mart_seo_pages): `landing_page`, `query_group`, clicks, store clicks, installs, funded, fees, sorted by funded descending. Rows with `is_modelled = true` are an estimated split, so label them "modelled".
+- **Table** (mart_seo_pages): set `month_start` as the date-range dimension so the page's date control filters it. Columns `landing_page`, `query_group`, clicks, store clicks, installs, funded, fees, sorted by funded descending. Rows with `is_modelled = true` are an estimated split, so label them "modelled".
 - **Time series** (mart_blended_cac): `paid_funded` and `organic_funded` by day.
 
 Not built yet: brand search trend against paid spend. That needs real Search Console data by day (step 5).

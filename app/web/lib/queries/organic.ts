@@ -32,7 +32,7 @@ export type OrganicView = {
   seoCost: number;
   seoCostPerFunded: number | null;
   sources: SourceRow[];
-  pages: SeoPageRow[]; // all months: mart_seo_pages has no date
+  pages: SeoPageRow[];
   days: DayRow[];
 };
 
@@ -67,7 +67,8 @@ export async function organicView(month: Month): Promise<OrganicView> {
 
   const pages = await query<SeoPageRow>(
     `select landing_page, query_group, clicks, store_clicks, installs, funded, fees, is_modelled
-     from mart_seo_pages order by funded desc`,
+     from mart_seo_pages where month_start = $1 order by funded desc`,
+    [month.start],
   );
 
   return {

@@ -1,8 +1,6 @@
 import { query } from "@/lib/db";
 import { MEDIA_ALLOWANCE } from "@/lib/config";
-
-// mart_ads, mart_keywords and mart_search_terms have no date column: every figure here covers
-// all the data the marts hold, not one month.
+import type { Month } from "@/lib/period";
 
 export type Verdict = "Scale" | "Keep" | "Stop" | "Cut bid" | "Not enough data" | "Block + compliance";
 
@@ -50,12 +48,14 @@ export function verdict(funded: number | null, cpf: number | null, over: "Stop" 
 
 const NAMES = `(select distinct channel, channel_name from mart_money_view)`;
 
-export async function adsView(): Promise<{ ads: AdRow[]; keywords: KeywordRow[] }> {
+export async function adsView(month: Month): Promise<{ ads: AdRow[]; keywords: KeywordRow[] }> {
   const ads = await query<Omit<AdRow, "verdict">>(
     `select a.channel, n.channel_name, a.ad_id, a.ad_name, a.spend, a.ctr, a.cost_per_download,
         a.funded, a.cost_per_funded, a.net_return_90d_per_aud
      from mart_ads as a left join ${NAMES} as n using (channel)
+     where a.month_start = $1
      order by a.cost_per_funded nulls last, a.spend desc`,
+    [month.start],
   );
 
   // Keywords, then the Google search terms behind them that aren't the keyword itself.
@@ -63,12 +63,14 @@ export async function adsView(): Promise<{ ads: AdRow[]; keywords: KeywordRow[] 
     `select n.channel_name, k.keyword, null as search_term, k.is_brand, k.spend, k.signed_up,
         k.funded, k.cost_per_funded
      from mart_keywords as k left join ${NAMES} as n using (channel)
+     where k.month_start = $1
      union all
      select n.channel_name, s.keyword, s.search_term, s.is_brand, s.spend, s.signed_up, s.funded,
         s.cost_per_funded
      from mart_search_terms as s left join ${NAMES} as n using (channel)
-     where s.search_term <> s.keyword
+     where s.search_term <> s.keyword and s.month_start = $1
      order by cost_per_funded nulls last, spend desc`,
+    [month.start],
   );
 
   return {

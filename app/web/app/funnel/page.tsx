@@ -84,7 +84,7 @@ export default async function FunnelPage({
           value={pct(dlToFunded)}
           sub={dlToFunded ? `1 in ${dec1(1 / dlToFunded)} downloads` : undefined}
         />
-        <Kpi label="Click → funded" value={pct(ratio(funded, clicks))} sub="Click Click assumed 2–5%" />
+        <Kpi label="Click → funded" value={pct(ratio(funded, clicks))} sub="Model assumes 2–5%" />
       </div>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start" }}>
