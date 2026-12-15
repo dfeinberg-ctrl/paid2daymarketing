@@ -2,7 +2,7 @@
 -- shortcut: column names are ours until the real Singular export is checked in step 6.
 select
     cast(event_utc_timestamp as timestamp) as event_at,
-    cast(cast(event_utc_timestamp as timestamp) as date) as date_day,
+    {{ sydney_date('cast(event_utc_timestamp as timestamp)') }} as date_day,  -- UTC in, Sydney day out
     case when event_name = '__INSTALL__' then 'install' else event_name end as event_name,
     device_id,
     nullif(cast(custom_user_id as {{ dbt.type_string() }}), '') as borrower_id,

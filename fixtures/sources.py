@@ -10,7 +10,8 @@ import random
 import uuid
 import zlib
 from collections import Counter
-from datetime import timedelta
+from datetime import UTC, timedelta
+from zoneinfo import ZoneInfo
 
 from fixtures.generate import (
     AS_OF,
@@ -437,6 +438,14 @@ EVENT_NAMES = [
 ]
 
 
+SYDNEY = ZoneInfo("Australia/Sydney")
+
+
+def _utc(t) -> str:
+    """People's times are Sydney local; Singular exports UTC."""
+    return t.replace(tzinfo=SYDNEY).astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%S")
+
+
 def singular(rng, people: list[Person]) -> dict:
     """One row per attributed event.
 
@@ -456,7 +465,7 @@ def singular(rng, people: list[Person]) -> dict:
         for i, t in enumerate(p.times):
             rows.append(
                 {
-                    "event_utc_timestamp": t.isoformat(timespec="seconds"),
+                    "event_utc_timestamp": _utc(t),
                     "event_name": EVENT_NAMES[i],
                     "device_id": p.device_id,
                     "custom_user_id": p.user_id if i >= STAGES.index("signed_up") else "",
@@ -476,7 +485,32 @@ def singular(rng, people: list[Person]) -> dict:
             )
         if len(p.times) == len(EVENT_NAMES) and zlib.crc32(p.device_id.encode()) % 40 == 0:
             rows.append(_second_phone(p))
+    rows += _unknown_partner_installs()
     return {"singular/attributed_events": rows}
+
+
+def _unknown_partner_installs() -> list[dict]:
+    """Three installs from a network the channel mapping doesn't know, so they must surface as
+    channel "other" rather than drop out of the money view and funnel."""
+    return [
+        {
+            "event_utc_timestamp": f"2026-11-{10 + i}T02:00:00",
+            "event_name": "__INSTALL__",
+            "device_id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"unknown-partner/{i}")),
+            "custom_user_id": "",
+            "platform": "android",
+            "partner_name": "NewNetwork",
+            "campaign_name": "NN | Test",
+            "ad_id": "",
+            "ad_name": "",
+            "keyword": "",
+            "search_term": "",
+            "is_organic": False,
+            "is_modelled": False,
+            "referrer": "",
+        }
+        for i in range(3)
+    ]
 
 
 def _second_phone(p: Person) -> dict:
@@ -484,7 +518,7 @@ def _second_phone(p: Person) -> dict:
     borrower ID, so ledger joins must pick one device per borrower.
     shortcut: "login" is our event name; check the app's real event names in step 6."""
     return {
-        "event_utc_timestamp": (p.times[-1] + timedelta(days=1)).isoformat(timespec="seconds"),
+        "event_utc_timestamp": _utc(p.times[-1] + timedelta(days=1)),
         "event_name": "login",
         "device_id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"second-phone/{p.device_id}")),
         "custom_user_id": p.user_id,

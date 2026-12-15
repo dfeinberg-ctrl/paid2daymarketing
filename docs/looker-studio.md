@@ -40,7 +40,7 @@ The 11.67 and 59.67 figures are `monthly_fees_per_funded` and `media_cac_allowan
 ## 3. Page: Money view
 
 - **Filter controls:** date range; drop-down on `channel_name`.
-- **Scorecards** (filter `is_paid = true`): Media spend `SUM(spend)`, Funded `SUM(funded)`, Cost per funded, Fee revenue `SUM(fees)`, Payback months.
+- **Scorecards** (filter `is_paid = true`): Media spend `SUM(spend)`, Funded `SUM(funded)`, Cost per funded, Fees to date `SUM(fees)` (label it "Fees to date from borrowers funded in period": it grows as they borrow again, so it won't match finance's monthly fee income), Payback months.
 - **Table** by `channel_name`, sorted by `sort_order`, with no filter so the Organic row shows: Spend, Downloads, Signed up, Funded, Cost per funded, Fees, 90-day return per A$1, Payback months, Status. Turn on the summary row.
 - **Bar chart:** Cost per funded by `channel_name` (filter `is_paid = true`), with a reference line at 59.67 labelled "Media allowance".
 - **Scorecard:** Blended CAC, from mart_blended_cac.
@@ -52,7 +52,8 @@ The 11.67 and 59.67 figures are `monthly_fees_per_funded` and `media_cac_allowan
 - **Filter control:** drop-down on `channel_name`.
 - **Table** by `stage_order` and `stage_label`: People `SUM(people)`, Share of clicks (as a bar), Step rate, `benchmark_low`, `benchmark_high`. Set the benchmark columns to *Min*, not Sum, since they repeat on every row.
 - **Pivot table:** rows `channel_name`, columns `stage_label`, value Step rate. This gives the "Drop-off by channel" view.
-- **Expected:** 53,358 clicks → 12,017 downloads → 6,482 signed up → 4,213 bank connected → 1,875 funded. Bank connected step 65.0%.
+- **Expected, with the channel filter set to the seven paid channels** (as in Funnel.dc.html): 53,358 clicks → 12,017 downloads → 6,482 signed up → 4,213 bank connected → 1,875 funded. Bank connected step 65.0%. With no filter, organic and Other are included too (15,120 installs, 2,299 funded).
+- **Other (unmapped partner):** installs from an ad network the channel mapping doesn't know show here instead of disappearing. The fake data has 3, from "NewNetwork". On real data, any row here means a partner needs adding to `stg_singular__events`.
 
 ## 5. Page: SEO & organic
 

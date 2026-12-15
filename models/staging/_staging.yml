@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: stg_singular__events
+    columns:
+      - name: channel
+        description: Every channel the partner mapping produces must exist in seeds/channels.csv, or its rows drop out of the money view and funnel.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('channels')
+                field: channel

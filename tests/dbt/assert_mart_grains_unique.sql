@@ -1,9 +1,19 @@
--- One row per grain in the marts the dashboards sum over.
-select 'mart_money_view' as mart, count(*) as n from {{ ref('mart_money_view') }}
-group by date_day, channel having count(*) > 1
-union all
-select 'mart_funnel', count(*) from {{ ref('mart_funnel') }}
-group by date_day, channel, stage having count(*) > 1
-union all
-select 'mart_organic_daily', count(*) from {{ ref('mart_organic_daily') }}
-group by date_day, source having count(*) > 1
+-- One row per grain in every mart, so dashboards never sum a row twice.
+{% set grains = {
+    'mart_money_view': 'date_day, channel',
+    'mart_funnel': 'date_day, channel, stage',
+    'mart_organic_daily': 'date_day, source',
+    'mart_blended_cac': 'date_day',
+    'mart_ads': 'channel, ad_id',
+    'mart_keywords': 'channel, keyword',
+    'mart_search_terms': 'channel, keyword, search_term',
+    'mart_seo_pages': 'landing_page, query_group',
+    'mart_cohort_payback': 'cohort_month, channel',
+    'mart_retention': 'cohort_month, channel, month_number',
+    'mart_personas': 'dimension, value',
+} %}
+{% for mart, grain in grains.items() %}
+select '{{ mart }}' as mart, count(*) as n from {{ ref(mart) }}
+group by {{ grain }} having count(*) > 1
+{% if not loop.last %}union all{% endif %}
+{% endfor %}

@@ -58,3 +58,20 @@ def test_dbt_build_passes_on_fixtures():
         .fetchone()
     )
     assert seo_cac == 71.89
+
+    # Rule 4 by value, not just column name: no mart text value looks like an email or an
+    # Australian phone number, whatever the column is called.
+    con = duckdb.connect(str(export.DB), read_only=True)
+    text_cols = con.execute(
+        "select table_name, column_name from information_schema.columns "
+        "where table_name like 'mart_%' and data_type = 'VARCHAR'"
+    ).fetchall()
+    assert text_cols
+    for table, col in text_cols:
+        (hits,) = con.execute(
+            f'select count(*) from main."{table}" '  # noqa: S608 (names from the catalog)
+            f'where regexp_matches("{col}", ?) or regexp_matches("{col}", ?)',
+            [r"[^@\s]+@[^@\s]+\.[a-z]{2,}", r"(\+?61|\b0)4\d{2} ?\d{3} ?\d{3}"],
+        ).fetchone()
+        assert hits == 0, f"{table}.{col} holds {hits} values that look like an email or phone"
+    con.close()

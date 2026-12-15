@@ -34,6 +34,7 @@ vars:
   persona_terms: ["nurse", "teacher", "aged care", "carer", "tradie", "driver", "hospitality", "retail"]
   persona_min_show: 30       # rule 2: hide groups under 30 funded borrowers
   persona_min_recommend: 50  # rule 2: no recommendation under 50
+  persona_min_rate_count: 5  # rule 2: no arrears or hardship rate on 1-4 borrowers
 
 flags:
   send_anonymous_usage_stats: false  # dbt must not call home (CLAUDE.md: connect to nothing)

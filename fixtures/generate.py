@@ -12,6 +12,7 @@ from __future__ import annotations
 import csv
 import random
 import uuid
+import zlib
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -300,6 +301,13 @@ ANZSCO = [  # minor/unit group code, name, typical ANZSIC division
     ("431", "Hospitality Workers", "H Accommodation and Food Services"),
     ("741", "Storepersons", "I Transport, Postal and Warehousing"),
 ]
+# Rare occupations so the persona rules (CLAUDE.md rule 2) are exercised: paramedics are under 30
+# funded borrowers (hidden, and hairdressers hidden with them so 9 can't be worked out by
+# subtraction); hairdressers' industry is 30-49 (shown, never recommended on).
+RARE_ANZSCO = [
+    (5, ("4111", "Ambulance Officers and Paramedics", "Q Health Care and Social Assistance")),
+    (22, ("3911", "Hairdressers", "S Other Services")),
+]
 PAY_CYCLES = [("weekly", 30, 7), ("fortnightly", 55, 14), ("monthly", 15, 28)]
 
 
@@ -510,7 +518,8 @@ def make_ledger(rng: random.Random, people: list[Person]):
     funded = [p for p in people if p.depth == 7]
     by_channel: dict[str, list[dict]] = {}
     for p in funded:
-        occ = rng.choice(ANZSCO)
+        occ = rng.choice(ANZSCO)  # always draw, so the rng stream doesn't shift
+        occ = _rare_occupation(p.user_id) or occ
         cycle, _, term = rng.choices(PAY_CYCLES, weights=[w for _, w, _ in PAY_CYCLES])[0]
         sa4 = rng.choice(SA4)
         hardship = rng.random() < 0.015
@@ -538,6 +547,12 @@ def make_ledger(rng: random.Random, people: list[Person]):
     for a in advances:
         a["fee_aud"] = f"{a['amount_aud'] * FEE_RATE:.2f}"
     return borrowers, advances
+
+
+def _rare_occupation(user_id: str):
+    """Hash-based, so it draws nothing from rng and every other fixture value stays put."""
+    bucket = zlib.crc32(user_id.encode()) % 1000
+    return next((occ for upto, occ in RARE_ANZSCO if bucket < upto), None)
 
 
 def _advances(rng, p: Person, term: int, hardship: bool) -> list[dict]:

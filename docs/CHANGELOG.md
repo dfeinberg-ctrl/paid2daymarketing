@@ -2,6 +2,36 @@
 
 Newest first. One entry per PROMPTS.md step: what was built, what was tested, what's left.
 
+## 2026-12-15 · Fixes: the review's seven should-fix items
+
+**Fixed** (`docs/plans/review-steps-1-3.md`, S1–S7)
+- **S1, UTC days.** Singular's UTC timestamps are now put on the Sydney day (`sydney_date` macro, BigQuery and DuckDB), matching ad spend and the ledger. Previously about half of events landed a day early. The ledger's `funded_at` is assumed to be Sydney time until step 6 confirms it.
+- **S2, persona leaks (rule 2).** If the hidden groups in a dimension add up to fewer than 30, the next-smallest group is hidden too, so a hidden group can't be worked out by subtraction. Organic sub-counts under 30 and arrears or hardship rates on 1–4 borrowers are blank. Nothing is recommended on a hidden group.
+- **S3, unknown ad partners.** A new "Other (unmapped partner)" channel, so installs from a partner the mapping doesn't know show on the Money view and Funnel instead of disappearing. A test fails if staging ever produces a channel that isn't in `seeds/channels.csv`.
+- **S4, organic split.** Shares are per month (and GA4's SEO share per month), not all-time. Paid web installs come off the matching platform (iOS from the App Store, Android from Play). A test fails on negative organic installs.
+- **S5, "Fee revenue".** Relabelled "Fees to date from borrowers funded in period" in the mart docs and the Looker guide: it grows as those borrowers borrow again, so it won't match finance's monthly fee income.
+- **S6, funding cost.** Runs for the days actually outstanding: to the repaid date, or for an open advance to its due date or the as-of date, whichever is later. Late payers now cost more to fund. Expected credit loss is still a flat 2%; whether it should rise with arrears is David's call.
+- **S7, tests that couldn't fail.**
+  - Persona rules are checked against a fresh count from `int_borrowers`, including the subtraction leak.
+  - Spend reconciles to the **raw** platform reports, not staging. With the TikTok bug put back, paid spend shows A$110,248 against A$106,048 raw.
+  - Grain checks cover all 11 marts, up from 3.
+  - Masked IDs must be `P2D-` plus five digits (`P2D-ABCDE` fails).
+  - Every text value in every mart is scanned for emails and Australian phone numbers, not just the column names.
+
+**Fake data now also includes** true UTC times in Singular; 3 installs from an unknown partner ("NewNetwork"); 9 paramedics (hidden); and 45 hairdressers, hidden as occupations to protect the 9 but shown under their own industry (30–49 borrowers: shown, never recommended). The random stream is unchanged, so every other value is the same.
+
+**Tested**
+- `dbt build`: 59 pass. `pytest`: 41 pass.
+- The new tests failed on the old code where the fake data can show the problem: dates (S1), unknown partners (S3), personas (38 failures, S2), and funding cost (29 late repayments, S6).
+- The Looker guide's figures are all unchanged: A$106,048 spend, 1,875 funded, A$56.56 per funded, 4.8 months payback, A$48.69 blended, A$71.89 SEO.
+
+**Also corrected:** the Looker guide's expected funnel figures only hold with the filter set to the seven paid channels. With no filter, organic and Other are included.
+
+**Left**
+- **Needs a second month of fake data:** S4's per-month shares and M3's "mature" case can only be exercised with one. The no-negative-installs test also passes trivially today.
+- **Decisions for David:** should credit loss rise with arrears, and is the ledger's `funded_at` in Sydney time?
+- **Not yet compiled on BigQuery:** the new macros, `sydney_date` and `is_masked_id`, have BigQuery versions. They're checked in step 4.
+
 ## 2026-12-15 · Fixes: the review's four must-fix bugs
 
 **Fixed** (`docs/plans/review-steps-1-3.md`, M1–M4)
@@ -20,7 +50,7 @@ Newest first. One entry per PROMPTS.md step: what was built, what was tested, wh
 **Left**
 - BigQuery syntax is fixed but not yet compiled on BigQuery. That's the first check in step 4.
 - With a single month of data, no fake borrower reaches 90 days, so the case where a borrower is old enough and does get a value isn't tested yet. It needs a second fixture month or a cohort test.
-- The review's should-fix items (S1–S7) are still open.
+- The review's should-fix items (S1–S7): fixed, see above.
 
 ## 2026-12-14 · Step 3: first screens on fake data (data side done; Looker pages still to build)
 

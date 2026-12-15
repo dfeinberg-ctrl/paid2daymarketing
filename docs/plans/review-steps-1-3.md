@@ -53,6 +53,8 @@ The privacy rules mostly hold. No mart has a borrower ID or a personal field, an
 
 ## Should-fix
 
+**Status (15 Dec): S1–S7 fixed. See `docs/CHANGELOG.md`. Open: credit loss by arrears and the ledger's time zone (decisions for David), and a second fixture month to exercise per-month shares.**
+
 ### S1. Days are cut at midnight UTC, not Sydney
 - **Where:** `models/staging/stg_singular__events.sql:5`, `stg_loan_ledger__borrowers.sql:6`.
 - **What's wrong:** Singular timestamps are UTC (`event_utc_timestamp`). The date is taken straight from UTC. Ad spend is reported in the account's Australian day. Anything from midnight to 11am Sydney time is put on the previous day. So daily cost per funded pairs one day's spend with partly the previous day's results.

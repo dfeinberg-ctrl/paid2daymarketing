@@ -6,6 +6,11 @@ models:
     columns:
       - name: channel
         data_tests: [not_null]
+      - name: fees
+        description: >
+          Fees to date from borrowers first funded on this day, not fee income earned on this day.
+          It keeps growing as those borrowers take more advances, so it won't match finance's
+          monthly fee income. net_value is the same, at expected net revenue.
   - name: mart_funnel
     description: Day x channel x stage, impressions to first advance funded.
     columns:
