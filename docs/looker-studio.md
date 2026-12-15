@@ -45,7 +45,7 @@ The 11.67 and 59.67 figures are `monthly_fees_per_funded` and `media_cac_allowan
 - **Bar chart:** Cost per funded by `channel_name` (filter `is_paid = true`), with a reference line at 59.67 labelled "Media allowance".
 - **Scorecard:** Blended CAC, from mart_blended_cac.
 
-**Expected on the fake data:** A$106,048 spend, 1,875 funded, A$56.56 cost per funded, A$48,750 fees, 4.8 months payback, blended CAC A$48.69. Channel rows match Main.dc.html. Return per A$1 shows **null** ("not yet"): with one month of data no borrower is 90 days old. Set the field's "Missing data" display to *not yet*.
+**Expected on the fake data:** A$106,048 spend, 1,875 funded, A$56.56 cost per funded, A$48,750 fees, 4.8 months payback, blended CAC A$48.69. Channel rows match Main.dc.html. Return per A$1 shows **null** ("not yet"): no November borrower is 90 days old yet. Set the field's "Missing data" display to *not yet*. The fake data also has an August 2026 month (same paid totals, its own organic mix). Set the date range to *1–31 Aug 2026* to see mature 90-day figures: return per A$1 on the paid channels is A$0.35.
 
 ## 4. Page: Funnel
 

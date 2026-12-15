@@ -42,7 +42,8 @@ PEOPLE_TABLES = ("loan_ledger/", "singular/")  # here even a bare "name" column 
 
 @pytest.fixture(scope="module")
 def t():
-    return generate.build()
+    """November alone: the month the mockup's numbers describe."""
+    return generate.build([generate.NOVEMBER])
 
 
 def channel_of(row) -> str | None:
@@ -241,3 +242,14 @@ def test_app_store_search_minus_search_ads_is_organic_search(t):
     )
     asa = sum(r["new_downloads"] for r in t["apple_search_ads/keyword_report"])
     assert store_search - asa == generate.ORGANIC["app_store_search"][0]
+
+
+def test_both_months_build_with_unique_borrowers():
+    full = generate.build()
+    ids = [b["borrower_id"] for b in full["loan_ledger/borrowers"]]
+    assert len(ids) == len(set(ids))
+    months = {b["funded_at"][:7] for b in full["loan_ledger/borrowers"]}
+    assert months == {"2026-08", "2026-11"}
+    # Dimension tables keep one copy, from November.
+    nov = generate.build([generate.NOVEMBER])
+    assert full["google_ads/ads_Ad"] == nov["google_ads/ads_Ad"]

@@ -13,9 +13,8 @@ from collections import Counter
 from datetime import UTC, timedelta
 from zoneinfo import ZoneInfo
 
+from fixtures import generate as g
 from fixtures.generate import (
-    AS_OF,
-    DAYS,
     STAGES,
     Channel,
     Person,
@@ -25,6 +24,19 @@ from fixtures.generate import (
 )
 
 GOOGLE_CUSTOMER_ID = 1234567890
+# Ad, keyword and campaign tables: kept from the first month only, as the real snapshots and
+# history tables hold one current copy rather than one per month.
+DIMENSION_TABLES = {
+    "google_ads/ads_Campaign",
+    "google_ads/ads_Ad",
+    "google_ads/ads_Keyword",
+    "facebook_ads/ad_history",
+    "facebook_ads/creative_history",
+    "tiktok_ads/ad_history",
+    "snapchat_ads/ad_history",
+    "snapchat_ads/creative_history",
+    "apple_search_ads/keyword_history",
+}
 APP_APPLE_ID = 6400000000
 PLAY_PACKAGE = "au.com.paytime.paid2day"
 SITE = "https://paid2day.com.au"
@@ -64,8 +76,8 @@ def ad_id(channel: str, u: Unit) -> str:
 
 
 def _daily(rng: random.Random, total: int) -> list[int]:
-    """Split a monthly integer total into 30 uneven daily parts that sum exactly."""
-    return apportion(total, [rng.uniform(0.6, 1.4) for _ in range(DAYS)])
+    """Split a monthly integer total into uneven daily parts that sum exactly."""
+    return apportion(total, [rng.uniform(0.6, 1.4) for _ in range(g.MONTH.days)])
 
 
 def _unit_days(rng, u: Unit, spend_scale: int):
@@ -73,7 +85,7 @@ def _unit_days(rng, u: Unit, spend_scale: int):
     spend = _daily(rng, u.spend * spend_scale)
     imps = _daily(rng, u.impressions)
     clicks = _daily(rng, u.clicks)
-    for d in range(DAYS):
+    for d in range(g.MONTH.days):
         yield day(d), spend[d], imps[d], clicks[d]
 
 
@@ -412,7 +424,7 @@ def affiliates(c: Channel) -> dict:
     return {
         "affiliates/monthly_upload": [
             {
-                "month": "2026-11",
+                "month": f"{g.MONTH.start:%Y-%m}",
                 "partner": u.name,
                 "spend_aud": f"{u.spend:.2f}",
                 "impressions": u.impressions,
@@ -485,7 +497,8 @@ def singular(rng, people: list[Person]) -> dict:
             )
         if len(p.times) == len(EVENT_NAMES) and zlib.crc32(p.device_id.encode()) % 40 == 0:
             rows.append(_second_phone(p))
-    rows += _unknown_partner_installs()
+    if g.MONTH is g.NOVEMBER:
+        rows += _unknown_partner_installs()
     return {"singular/attributed_events": rows}
 
 
@@ -575,7 +588,7 @@ def search_console(rng) -> dict:
     for q, page, imps, clicks, pos in entries:
         for device, share in [("MOBILE", 0.78), ("DESKTOP", 0.22)]:
             di, dc = _daily(rng, round(imps * share)), _daily(rng, round(clicks * share))
-            for d in range(DAYS):
+            for d in range(g.MONTH.days):
                 rows.append(
                     {
                         "data_date": day(d).isoformat(),
@@ -615,7 +628,7 @@ def ga4_sessions(rng, people: list[Person]) -> dict:
             clicked = i < badge
             rows.append(
                 {
-                    "event_date": day(rng.randrange(DAYS)).strftime("%Y%m%d"),
+                    "event_date": day(rng.randrange(g.MONTH.days)).strftime("%Y%m%d"),
                     "user_pseudo_id": f"{rng.getrandbits(31)}.{rng.getrandbits(31)}",
                     "ga_session_id": rng.getrandbits(31),
                     "session_source": source,
@@ -699,15 +712,18 @@ def google_play(rng, people: list[Person]) -> dict:
                 "Store listing conversion rate": f"{n / visitors:.4f}",
             }
         )
-    return {f"google_play/store_performance_{PLAY_PACKAGE}_{AS_OF:%Y%m}_traffic_source": rows}
+    return {
+        f"google_play/store_performance_{PLAY_PACKAGE}_{g.MONTH.start:%Y%m}_traffic_source": rows
+    }
 
 
 def seo_cost() -> dict:
     """Monthly SEO spend from a Google Sheet, so SEO gets a cost per funded."""
+    month = f"{g.MONTH.start:%Y-%m}"
     return {
         "seo_cost/monthly": [
-            {"month": "2026-11", "item": "Content writing", "cost_aud": "3000.00"},
-            {"month": "2026-11", "item": "SEO agency retainer", "cost_aud": "2500.00"},
-            {"month": "2026-11", "item": "SEO tools", "cost_aud": "400.00"},
+            {"month": month, "item": "Content writing", "cost_aud": "3000.00"},
+            {"month": month, "item": "SEO agency retainer", "cost_aud": "2500.00"},
+            {"month": month, "item": "SEO tools", "cost_aud": "400.00"},
         ]
     }

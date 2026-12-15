@@ -2,6 +2,26 @@
 
 Newest first. One entry per PROMPTS.md step: what was built, what was tested, what's left.
 
+## 2026-12-15 · Fake data: a second month (August 2026)
+
+**Built**
+- The generator now builds two months. November is byte-for-byte what it was, so every mockup figure holds.
+- **August 2026 (31 days)** has its own seed and people. Its organic mix is different (420 SEO, 1,000 App Store search, 300 browse, 640 Play search, 310 explore, 210 referral, 120 direct).
+- August keeps November's paid totals per channel. Its fees aren't pinned to the mockup's A$26 per funded, because August borrowers have had three more months to borrow again: A$76,340 fees to date against November's A$48,750.
+- Borrower IDs never repeat across months. Ad, keyword and campaign tables keep one copy, as the real snapshots do. The Google Play export gets one file per month, and affiliates and SEO cost one row set per month.
+- The "Other (unmapped partner)" installs stay November-only.
+- **Rare occupations retuned** for twice the borrowers: 24 paramedics, still hidden, and 34 hairdressers. Hairdressers are hidden as an occupation to protect the paramedics, but shown under their own industry (30–49 borrowers: shown, never recommended).
+
+**Tested**
+- `dbt build`: 59 pass. `pytest`: 42 pass, including a new test for unique IDs across months.
+- The mockup checks (dbt test, exported totals and SEO A$71.89) now filter to November.
+- New checks:
+  - Every paid day in August is 90-day mature, and its 90-day return per A$1 is A$0.35.
+  - The organic split recovers August's own mix exactly. With one month, this couldn't fail.
+
+**Left**
+- Paid volumes in August copy November's. Month-on-month trends will look flat on paid channels until real data arrives.
+
 ## 2026-12-15 · Fixes: the review's seven should-fix items
 
 **Fixed** (`docs/plans/review-steps-1-3.md`, S1–S7)

@@ -40,7 +40,7 @@ def test_dbt_build_passes_on_fixtures():
         duckdb.connect()
         .execute(
             "select round(sum(spend), 2), sum(funded), round(sum(fees), 2) "
-            "from read_csv(?) where is_paid",
+            "from read_csv(?) where is_paid and date_day >= '2026-11-01'",
             [str(paths[0])],
         )
         .fetchone()
@@ -52,12 +52,31 @@ def test_dbt_build_passes_on_fixtures():
     (seo_cac,) = (
         duckdb.connect()
         .execute(
-            "select round(sum(cost) / sum(funded), 2) from read_csv(?) where source = 'seo_web'",
+            "select round(sum(cost) / sum(funded), 2) from read_csv(?) "
+            "where source = 'seo_web' and date_day >= '2026-11-01'",
             [str(organic)],
         )
         .fetchone()
     )
     assert seo_cac == 71.89
+
+    # August is 90+ days old by the ledger's as-of date: every paid day there is mature and
+    # has a 90-day return, and the organic split recovers August's own mix.
+    con = duckdb.connect(str(export.DB), read_only=True)
+    (immature, ret) = con.execute(
+        "select count(*) filter (where not is_90d_mature), "
+        "sum(net_value_90d) / sum(spend) from mart_money_view "
+        "where is_paid and date_day < '2026-09-01'"
+    ).fetchone()
+    assert immature == 0 and ret is not None and ret > 0
+    split = dict(
+        con.execute(
+            "select source, round(sum(installs)) from mart_organic_daily "
+            "where date_day < '2026-09-01' group by 1"
+        ).fetchall()
+    )
+    assert split == {k: n for k, (n, _) in generate.ORGANIC_AUGUST.items()}
+    con.close()
 
     # Rule 4 by value, not just column name: no mart text value looks like an email or an
     # Australian phone number, whatever the column is called.

@@ -1,4 +1,5 @@
-"""Fake fixtures for one month (November 2026) that reproduce the mockup's Base case.
+"""Fake fixtures for two months: November 2026 reproduces the mockup's Base case; August 2026
+is an older month, so its borrowers are 90+ days old by the ledger's as-of date.
 
 Run: uv run python -m fixtures.generate   (writes CSVs under fixtures/<source>/)
 
@@ -19,9 +20,7 @@ from pathlib import Path
 
 SEED = 20261130
 OUT = Path(__file__).resolve().parent
-MONTH_START = date(2026, 11, 1)
-DAYS = 30
-AS_OF = date(2026, 11, 30)
+AS_OF = date(2026, 11, 30)  # the loan ledger's as-of date, for every month
 FEE_RATE = 0.05
 FEES_PER_FUNDED = 26  # Main.dc.html: fees to date = A$26 x funded, every channel
 
@@ -272,6 +271,16 @@ ORGANIC = {  # source: (installs, platform: ios / android / split)
     "referral": (150, "split"),
     "direct": (150, "split"),
 }
+# August: a different organic mix, so per-month organic shares are exercised.
+ORGANIC_AUGUST = {
+    "seo_web": (420, "split"),
+    "app_store_search": (1_000, "ios"),
+    "app_store_browse": (300, "ios"),
+    "play_search": (640, "android"),
+    "play_explore": (310, "android"),
+    "referral": (210, "split"),
+    "direct": (120, "split"),
+}
 ORGANIC_RATES = [0.80, 0.86, 0.66, 0.65, 0.60, 0.92, 0.85]  # install -> each next stage
 
 AGE_BANDS = [("18-24", 18), ("25-34", 38), ("35-44", 25), ("45-54", 13), ("55+", 6)]
@@ -306,8 +315,27 @@ ANZSCO = [  # minor/unit group code, name, typical ANZSIC division
 # subtraction); hairdressers' industry is 30-49 (shown, never recommended on).
 RARE_ANZSCO = [
     (5, ("4111", "Ambulance Officers and Paramedics", "Q Health Care and Social Assistance")),
-    (22, ("3911", "Hairdressers", "S Other Services")),
+    (14, ("3911", "Hairdressers", "S Other Services")),
 ]
+
+
+@dataclass(frozen=True)
+class Month:
+    start: date
+    days: int
+    seed: int
+    organic: dict
+
+    @property
+    def end(self) -> date:
+        return self.start + timedelta(days=self.days - 1)
+
+
+NOVEMBER = Month(date(2026, 11, 1), 30, SEED, ORGANIC)
+AUGUST = Month(date(2026, 8, 1), 31, 20260831, ORGANIC_AUGUST)
+# November first: its rng stream, borrower IDs and mockup numbers stay exactly as before.
+MONTHS = [NOVEMBER, AUGUST]
+MONTH = NOVEMBER  # the month being built; build() sets it, day() and sources read it
 PAY_CYCLES = [("weekly", 30, 7), ("fortnightly", 55, 14), ("monthly", 15, 28)]
 
 
@@ -324,7 +352,7 @@ def apportion(total: int, weights: list[float]) -> list[int]:
 
 
 def day(i: int) -> date:
-    return MONTH_START + timedelta(days=i)
+    return MONTH.start + timedelta(days=i)
 
 
 # --- channel and unit numbers -------------------------------------------------------------
@@ -426,9 +454,10 @@ class Person:
     times: list[datetime] = field(default_factory=list)
 
 
-def make_people(rng: random.Random) -> list[Person]:
+def make_people(rng: random.Random, taken: set[str] = frozenset()) -> list[Person]:
     counts = stage_counts()
-    ids = iter(rng.sample(range(10_000, 100_000), 20_000))
+    # Drop IDs an earlier month used; the draw itself is unchanged so November stays put.
+    ids = (i for i in rng.sample(range(10_000, 100_000), 20_000) if f"P2D-{i}" not in taken)
     people: list[Person] = []
     for c in CHANNELS:
         pre_signup, post_signup, chan = [], [], []
@@ -460,7 +489,7 @@ def make_people(rng: random.Random) -> list[Person]:
             [2, 1],
         )
         people += chan + post_signup + pre_signup
-    for source, (n, plat) in ORGANIC.items():
+    for source, (n, plat) in MONTH.organic.items():
         for i in range(n):
             platform = plat if plat != "split" else ("ios" if i % 2 else "android")
             p = Person(_uuid(rng), platform, "Organic", f"organic_{source}", None, 0)
@@ -497,12 +526,12 @@ def _uuid(rng) -> str:
 
 
 def _times(rng, p: Person) -> None:
-    """Install time and one time per later stage; everything lands inside November."""
+    """Install time and one time per later stage; everything lands inside the month."""
     lags = [timedelta(minutes=rng.randint(2, 30))] * min(p.depth, 3)
     lags += [timedelta(hours=rng.randint(1, 30)) for _ in range(max(p.depth - 3, 0))]
     span = sum(lags, timedelta())
-    latest = datetime.combine(AS_OF, datetime.max.time()) - span
-    start = datetime.combine(MONTH_START, datetime.min.time())
+    latest = datetime.combine(MONTH.end, datetime.max.time()) - span
+    start = datetime.combine(MONTH.start, datetime.min.time())
     t = start + (latest - start) * rng.random()
     p.times = [t]
     for lag in lags:
@@ -540,9 +569,9 @@ def make_ledger(rng: random.Random, people: list[Person]):
         mine = _advances(rng, p, term, hardship)
         by_channel.setdefault(p.channel, []).extend(mine)
         advances += mine
-    for key, rows in by_channel.items():  # paid channels: fees hit Main.dc.html exactly
+    for key, rows in by_channel.items():  # November's paid channels: fees hit Main.dc.html
         chan = next((c for c in CHANNELS if c.key == key), None)
-        if chan:
+        if chan and MONTH is NOVEMBER:
             _set_total_amount(rows, round(FEES_PER_FUNDED / FEE_RATE) * chan.funded)
     for a in advances:
         a["fee_aud"] = f"{a['amount_aud'] * FEE_RATE:.2f}"
@@ -598,16 +627,28 @@ def _set_total_amount(rows: list[dict], target: int) -> None:
 # --- build and write ------------------------------------------------------------------------
 
 
-def build() -> dict[str, list[dict]]:
-    """All fixture tables as {"<source>/<table>": rows}. Deterministic for SEED."""
-    rng = random.Random(SEED)
-    fill_units()
-    people = make_people(rng)
-    borrowers, advances = make_ledger(rng, people)
-    tables = {"loan_ledger/borrowers": borrowers, "loan_ledger/advances": advances}
+def build(months: list[Month] = MONTHS) -> dict[str, list[dict]]:
+    """All fixture tables as {"<source>/<table>": rows}, every month's rows appended.
+    Deterministic: each month has its own seed. Paid channels repeat November's totals."""
+    global MONTH
     from fixtures import sources  # platform-shaped tables live apart from the business logic
 
-    tables |= sources.tables(rng, CHANNELS, people)
+    fill_units()
+    tables: dict[str, list[dict]] = {}
+    taken: set[str] = set()
+    for m in months:
+        MONTH = m
+        rng = random.Random(m.seed)
+        people = make_people(rng, taken)
+        taken |= {p.user_id for p in people if p.user_id}
+        borrowers, advances = make_ledger(rng, people)
+        month = {"loan_ledger/borrowers": borrowers, "loan_ledger/advances": advances}
+        month |= sources.tables(rng, CHANNELS, people)
+        for name, rows in month.items():
+            if name in tables and name in sources.DIMENSION_TABLES:
+                continue  # one copy of each ad, keyword and campaign, from the first month
+            tables.setdefault(name, []).extend(rows)
+    MONTH = NOVEMBER
     return tables
 
 

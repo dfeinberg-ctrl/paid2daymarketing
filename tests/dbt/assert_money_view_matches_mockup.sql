@@ -1,4 +1,5 @@
--- Paid channels reconcile to docs/mockup/Main.dc.html (spend, downloads, signed up, funded, fees).
+-- November's paid channels reconcile to docs/mockup/Main.dc.html (spend, downloads, signed up,
+-- funded, fees). The August fixture month is left out.
 -- Fixture-only: delete or re-baseline when real data replaces the fixtures.
 with expected as (
     -- union all rather than VALUES, which BigQuery doesn't support.
@@ -15,7 +16,9 @@ with expected as (
 m as (
     select channel, sum(spend) as spend, sum(downloads) as downloads,
         sum(signed_up) as signed_up, sum(funded) as funded, sum(fees) as fees
-    from {{ ref('mart_money_view') }} group by 1
+    from {{ ref('mart_money_view') }}
+    where date_day between '2026-11-01' and '2026-11-30'
+    group by 1
 )
 
 select e.channel, m.spend, m.downloads, m.signed_up, m.funded, m.fees
